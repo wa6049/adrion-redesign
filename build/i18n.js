@@ -111,6 +111,8 @@ function rule(k, lang, T) {
     return `${m[1]} ${plural(m[1], lang, w[key])}`;
   }
   if ((m = k.match(/^€([\d,]+) per person, based on a private group of (\d+)$/))) return lang === 'hr' ? `${num(m[1])} € po osobi, za privatnu grupu od ${m[2]} osoba` : `${num(m[1])} € pro Person bei einer privaten Gruppe von ${m[2]} Personen`;
+  if ((m = k.match(/^Day (\d+)$/))) return (lang === 'hr' ? 'Dan ' : 'Tag ') + m[1];
+  if ((m = k.match(/^(\d+)–(\d+) guests$/))) return lang === 'hr' ? `${m[1]}–${m[2]} gostiju` : `${m[1]}–${m[2]} Gäste`;
   if ((m = k.match(/^Map — (.+)$/))) { const t = T(m[1]); return t == null ? null : (lang === 'hr' ? 'Karta — ' : 'Karte — ') + t; }
   if ((m = k.match(/^Locations in (.+)$/))) { const t = T(m[1]); return t == null ? null : (lang === 'hr' ? 'Lokacije: ' : 'Orte: ') + t; }
   if ((m = k.match(/^Route map: (.+)$/))) { const parts = m[1].split(', ').map((x) => T(x)); return parts.includes(null) ? null : (lang === 'hr' ? 'Karta rute: ' : 'Routenkarte: ') + parts.join(', '); }
