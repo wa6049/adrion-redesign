@@ -520,3 +520,5 @@ mark.ax-pending { background: rgba(212, 175, 55, 0.16); color: inherit; border: 
    synthesized small-caps of the old Fraunces setting is switched off. */
 :root { --font-display: "Marcellus SC", "Marcellus", Georgia, serif; }
 h1, h2, h3, .s-prompt, .s-name, .confirm__title, .ax-card__title, [class*="ax-"] h1, [class*="ax-"] h2 { font-variant-caps: normal !important; }
+/* Marcellus has no italic: keep emphasised words upright instead of a faked slant */
+h1 em, h2 em, h3 em, .ax-card__title em { font-style: normal; opacity: 0.72; }
