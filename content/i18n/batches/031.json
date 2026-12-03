@@ -1,0 +1,173 @@
+{
+"ids": {},
+"extra": {
+"Agency details": [
+"Podaci o agenciji",
+"Impressum"
+],
+"Terms of business": [
+"Opći uvjeti",
+"Geschäftsbedingungen"
+],
+"Cancellation and refunds": [
+"Otkazivanje i povrat",
+"Rücktritt und Erstattungen"
+],
+"Written complaints": [
+"Pisani prigovor",
+"Schriftliche Beschwerden"
+],
+"Insurance and insolvency protection": [
+"Osiguranje i jamčevina",
+"Versicherung und Insolvenzabsicherung"
+],
+"Privacy": [
+"Privatnost",
+"Datenschutz"
+],
+"Cookies": [
+"Kolačići",
+"Cookies"
+],
+"Cookie settings": [
+"Postavke kolačića",
+"Cookie-Einstellungen"
+],
+"Adrion custom travel agency d.o.o. · turistička agencija (travel agency) · Radnička cesta 80, 10000 Zagreb, Croatia": [
+"Adrion custom travel agency d.o.o. · turistička agencija · Radnička cesta 80, 10000 Zagreb, Hrvatska",
+"Adrion custom travel agency d.o.o. · turistička agencija (Reiseagentur) · Radnička cesta 80, 10000 Zagreb, Kroatien"
+],
+"Your privacy settings": [
+"Vaše postavke privatnosti",
+"Ihre Datenschutzeinstellungen"
+],
+"Necessary technologies help the website work. You can decide whether to allow analytics and load optional external content.": [
+"Nužne tehnologije omogućuju rad weba. Odlučujete hoćete li dopustiti analitiku i učitavanje neobveznih vanjskih sadržaja.",
+"Notwendige Technologien ermöglichen den Betrieb der Website. Sie entscheiden, ob Sie die Reichweitenanalyse zulassen und optionale externe Inhalte laden möchten."
+],
+"Reject optional": [
+"Odbij neobvezno",
+"Optionale ablehnen"
+],
+"Accept all": [
+"Prihvati sve",
+"Alle akzeptieren"
+],
+"Customise": [
+"Prilagodi",
+"Anpassen"
+],
+"Necessary": [
+"Nužno",
+"Notwendig"
+],
+"Analytics": [
+"Analitika",
+"Reichweitenanalyse"
+],
+"External content": [
+"Vanjski sadržaj",
+"Externe Inhalte"
+],
+"Save choices": [
+"Spremi odabir",
+"Auswahl speichern"
+],
+"Load map": [
+"Učitaj kartu",
+"Karte laden"
+],
+"Load yacht search": [
+"Učitaj tražilicu plovila",
+"Yachtsuche laden"
+],
+"Load accommodation search": [
+"Učitaj tražilicu smještaja",
+"Unterkunftssuche laden"
+],
+"Loading this content connects your browser to the provider named alongside the search or map. You can also ask Adrion directly about availability.": [
+"Otvaranjem ovog sadržaja vaš se preglednik povezuje s pružateljem navedenim uz tražilicu ili kartu. Dostupnost možete provjeriti i izravnim upitom Adrionu.",
+"Beim Laden stellt Ihr Browser eine Verbindung zum Anbieter der Suche oder Karte her, der an dieser Stelle genannt wird. Sie können die Verfügbarkeit auch direkt bei Adrion erfragen."
+],
+"Enquire with Adrion": [
+"Pošalji upit Adrionu",
+"Bei Adrion anfragen"
+],
+"This is a non-binding travel proposal. If the itinerary suits you, ask us for the final offer.": [
+"Ovo je neobvezujući prijedlog putovanja. Ako vam program odgovara, zatražite konačnu ponudu.",
+"Dies ist ein unverbindlicher Reisevorschlag. Wenn Ihnen das Programm zusagt, fordern Sie unser endgültiges Angebot an."
+],
+"We have received your enquiry. Your travel advisor will reply by {{rok}}.": [
+"Vaš je upit zaprimljen. Osobno ćemo vam se javiti do {{rok}}.",
+"Ihre Anfrage ist eingegangen. Ihre persönliche Reiseberatung meldet sich bis {{rok}}."
+],
+"Your enquiry could not be sent. Please try again or email info@adriondmc.com.": [
+"Slanje upita nije uspjelo. Pokušajte ponovno ili pišite na info@adriondmc.com.",
+"Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@adriondmc.com."
+],
+"Discover Croatia on a private journey or day tour. Transfers, charters and accommodation can also be booked individually or as part of your journey.": [
+"Privatna putovanja i jednodnevni izleti po Hrvatskoj. Transfere, plovila i smještaj možete rezervirati zasebno ili uključiti u svoje putovanje.",
+"Entdecken Sie Kroatien auf privaten Rundreisen und Tagesausflügen. Transfers, Charter und Unterkünfte können Sie einzeln oder als Teil Ihrer Reise buchen."
+],
+"Your offer identifies the contracting provider, Adrion’s role and who receives your payment.": [
+"U vašoj ponudi navodimo ugovornog pružatelja, ulogu Adriona i primatelja uplate.",
+"In Ihrem Angebot finden Sie den Vertragspartner, die Rolle von Adrion und den Zahlungsempfänger."
+],
+"We use these details to answer your enquiry and prepare your proposal. Read our privacy notice.": [
+"Podatke koristimo da odgovorimo na vaš upit i pripremimo ponudu. Pročitajte našu obavijest o privatnosti.",
+"Wir verwenden Ihre Angaben, um Ihre Anfrage zu beantworten und Ihr Angebot vorzubereiten. Lesen Sie unsere Datenschutzhinweise."
+],
+"Reject optional / Accept all / Customise / Save choices": [
+"Odbij neobvezno / Prihvati sve / Prilagodi / Spremi odabir",
+"Optionale ablehnen / Alle akzeptieren / Anpassen / Auswahl speichern"
+],
+"Request Your Journey": [
+"Zatraži prijedlog putovanja",
+"Reise anfragen"
+],
+"Request a Transfer": [
+"Zatraži transfer",
+"Transfer anfragen"
+],
+"Enquire About This Day Tour": [
+"Provjeri termin izleta",
+"Tagesausflug anfragen"
+],
+"Enquire About a Charter": [
+"Provjeri dostupnost plovila",
+"Charter anfragen"
+],
+"Enquire About a Stay": [
+"Provjeri dostupnost smještaja",
+"Unterkunft anfragen"
+],
+"Send an Enquiry": [
+"Pošalji neobvezujući upit",
+"Unverbindliche Anfrage senden"
+],
+"Request the Final Offer": [
+"Zatraži konačnu ponudu",
+"Endgültiges Angebot anfordern"
+],
+"Order with Obligation to Pay": [
+"Narudžba s obvezom plaćanja",
+"Zahlungspflichtig bestellen"
+],
+"Pay Deposit of {{iznos}}": [
+"Plati predujam od {{iznos}}",
+"Anzahlung von {{iznos}} bezahlen"
+],
+"Pay Balance of {{iznos}}": [
+"Plati ostatak od {{iznos}}",
+"Restbetrag von {{iznos}} bezahlen"
+],
+"We use these details to answer your enquiry and prepare your proposal.": [
+"Podatke koristimo da odgovorimo na vaš upit i pripremimo ponudu.",
+"Wir verwenden Ihre Angaben, um Ihre Anfrage zu beantworten und Ihr Angebot vorzubereiten."
+],
+"Read our privacy notice.": [
+"Pročitajte našu obavijest o privatnosti.",
+"Lesen Sie unsere Datenschutzhinweise."
+]
+}
+}

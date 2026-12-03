@@ -13,13 +13,32 @@
   // resolves the inquiry page both on the live server and in the file:// preview copy
   const inquireUrl = () => { const a = $('nav.bar a[href*="inquire"]'); return a ? a.getAttribute('href') : '/inquire'; };
 
-  /* ---------- Cookie notice ---------- */
+  /* ---------- Consent: Reject optional / Customise / Accept all (approved texts) ---------- */
+  const readConsent = () => {
+    const v = store.get('adrion-consent');
+    if (v === 'accept') return { analytics: true, external: true };
+    if (v === 'decline') return { analytics: false, external: false };
+    try { return v ? JSON.parse(v) : null; } catch (e) { return null; }
+  };
+  window.axConsent = () => readConsent() || { analytics: false, external: false };
   const cookie = $('aside.cookie');
   if (cookie) {
-    if (!store.get('adrion-consent')) cookie.hidden = false;
-    $$('button', cookie).forEach((b) => b.addEventListener('click', () => {
-      store.set('adrion-consent', b.classList.contains('accept') ? 'accept' : 'decline');
-      cookie.hidden = true;
+    const opts = $('.ax-ck__opts', cookie), save = $('[data-ck-act="save"]', cookie), custom = $('[data-ck-act="custom"]', cookie);
+    const setOpen = (on) => { if (opts) opts.hidden = !on; if (save) save.hidden = !on; if (custom) custom.hidden = on; };
+    const commit = (c) => { store.set('adrion-consent', JSON.stringify(c)); cookie.hidden = true; document.dispatchEvent(new CustomEvent('ax-consent', { detail: c })); };
+    if (!readConsent()) cookie.hidden = false;
+    $$('[data-ck-act]', cookie).forEach((b) => b.addEventListener('click', () => {
+      const a = b.dataset.ckAct;
+      if (a === 'accept') commit({ analytics: true, external: true });
+      else if (a === 'reject') commit({ analytics: false, external: false });
+      else if (a === 'custom') { setOpen(true); const first = $('[data-ck="analytics"]', cookie); if (first) first.focus(); }
+      else if (a === 'save') commit({ analytics: !!$('[data-ck="analytics"]', cookie).checked, external: !!$('[data-ck="external"]', cookie).checked });
+    }));
+    $$('[data-cookie-settings]').forEach((l) => l.addEventListener('click', (e) => {
+      e.preventDefault();
+      const c = window.axConsent();
+      $$('[data-ck]', cookie).forEach((cb) => { cb.checked = !!c[cb.dataset.ck]; });
+      setOpen(true); cookie.hidden = false;
     }));
   }
 
@@ -301,7 +320,16 @@
     const io = 'IntersectionObserver' in window ? new IntersectionObserver((ents) => {
       ents.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); draw(e.target); } });
     }, { rootMargin: '300px' }) : null;
-    maps.forEach((m) => (io ? io.observe(m) : draw(m)));
+    // Map tiles come from an outside provider, so they load only with consent for external content or a click on "Load map"
+    const gate = (m) => {
+      const g = m.parentNode.querySelector('.ax-mapgate');
+      const go = () => { if (g) g.remove(); io ? io.observe(m) : draw(m); };
+      if (window.axConsent().external || !g) return go();
+      g.hidden = false;
+      $('button', g).addEventListener('click', () => { g.remove(); draw(m); });
+      document.addEventListener('ax-consent', (e) => { if (e.detail.external && g.isConnected) go(); });
+    };
+    maps.forEach(gate);
   }
 
   /* ---------- Charter: Booking Manager live availability (same integration as the live site) ---------- */

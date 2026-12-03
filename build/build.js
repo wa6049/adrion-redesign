@@ -286,8 +286,21 @@ function common(doc, p) {
     const label = legalGroup.querySelector('.group-label').outerHTML;
     const names = UI.footer;
     const links = LEGAL_ORDER.map((k, i) => `<a href="/${k}" class="${cls}">${esc(names[i])}</a>`).join(' ');
-    legalGroup.innerHTML = label + ' ' + links + ` <a href="/cookies" class="${cls}">${esc(names[7])}</a>`;
+    legalGroup.innerHTML = label + ' ' + links + ` <a href="/cookies" class="${cls}" data-cookie-settings>${esc(names[7])}</a>`;
   }
+  // cookie banner with the approved three choices (Reject optional, Customise, Accept all)
+  const ck = doc.querySelector('aside.cookie');
+  if (ck) {
+    const C = UI.consent;
+    const sv = ([...ck.classList].find((c) => c.startsWith('svelte-')) || '');
+    ck.setAttribute('aria-label', C[0]);
+    ck.innerHTML = `<div class="cookie__inner ${sv}"><div class="ax-ck"><p class="ax-ck__title">${esc(C[0])}</p><p class="cookie__text ${sv}">${esc(C[1])} <a href="/cookies" class="${sv}">${esc(UI.footer[6])}</a></p>`
+      + `<div class="ax-ck__opts" hidden><label><input type="checkbox" checked disabled> <span>${esc(C[5])}</span></label><label><input type="checkbox" data-ck="analytics"> <span>${esc(C[6])}</span></label><label><input type="checkbox" data-ck="external"> <span>${esc(C[7])}</span></label></div></div>`
+      + `<div class="cookie__actions ${sv}"><button type="button" class="decline ${sv}" data-ck-act="reject">${esc(C[2])}</button><button type="button" class="decline ax-ck__custom ${sv}" data-ck-act="custom">${esc(C[4])}</button><button type="button" class="decline ax-ck__save ${sv}" data-ck-act="save" hidden>${esc(C[8])}</button><button type="button" class="accept ${sv}" data-ck-act="accept">${esc(C[3])}</button></div></div>`;
+  }
+  // company line under the copyright, from the approved UI texts
+  const copyEl = [...doc.querySelectorAll('footer p, footer span, footer div')].find((e) => /^©/.test(text(e)) && !e.querySelector('p, div'));
+  if (copyEl && !doc.querySelector('.ax-footline')) copyEl.insertAdjacentHTML('afterend', `<p class="ax-footline">${esc(UI.footerLine)}</p>`);
   // current page marker in nav
   doc.querySelectorAll('nav.bar .nav a, .overlay__list a').forEach((a) => {
     const h = a.getAttribute('href');
@@ -298,8 +311,7 @@ function common(doc, p) {
   if (tog) { tog.setAttribute('type', 'button'); tog.setAttribute('aria-label', 'Open menu'); tog.setAttribute('aria-expanded', 'false'); tog.setAttribute('aria-controls', 'site-menu'); }
   const ov = doc.querySelector('.overlay');
   if (ov) { ov.setAttribute('id', 'site-menu'); }
-  const ck = doc.querySelector('aside.cookie');
-  if (ck) { ck.setAttribute('hidden', ''); ck.setAttribute('aria-label', 'Cookie notice'); }
+  if (ck) ck.setAttribute('hidden', '');
   doc.querySelectorAll('button:not([type])').forEach((b) => b.setAttribute('type', b.closest('form') ? 'submit' : 'button'));
   // every page gets exactly one <main> landmark (journey pages had none)
   const mc = doc.querySelector('#main-content');
@@ -453,8 +465,30 @@ function upgradeRegion(doc, slug, ld) {
   ld.push(crumbs([['Home', '/'], ['Destinations', '/destinations'], [REGIONS[slug].name, '/destinations/' + slug]]));
 }
 
+
+/* Location photos from Wikimedia Commons named in Tomislav's photo table (Katalog/Fotografije-i-prava.csv), credited as the licence requires */
+const COMMONS = {
+  cetina: { file: 'Cetina_near_Zadvarje_VP01.jpg', caption: 'The Cetina near Zadvarje', author: 'Vid Pogačnik', lic: 'CC BY-SA 4.0', licUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', ratio: '3 / 2' },
+  salona: { file: 'Salona_-_amphitheatre.JPG', caption: 'The amphitheatre of Salona', author: 'Pudelek (Marcin Szala)', lic: 'CC BY-SA 3.0', licUrl: 'https://creativecommons.org/licenses/by-sa/3.0/', ratio: '3 / 2' },
+  parenzana: { file: 'Galleria_della_ex_ferrovia_Parenzana,_oggi_ciclabile.jpg', caption: 'A tunnel on the Parenzana, the old railway that is now a cycle path', author: 'Cascafico', lic: 'CC BY-SA 4.0', licUrl: 'https://creativecommons.org/licenses/by-sa/4.0/', ratio: '3 / 4' },
+};
+const COMMONS_ON = {
+  '/destinations/spirit-of-cetina-experience': 'cetina', '/destinations/omis-poljica-cetina-experience': 'cetina',
+  '/destinations/split-salona-trogir-experience': 'salona',
+  '/destinations/istria-signature-journey': 'parenzana', '/destinations/istria-extended-weekend': 'parenzana', '/destinations/istria-kvarner-grand-tour': 'parenzana',
+};
+function commonsFigure(key) {
+  const c = COMMONS[key];
+  const file = encodeURIComponent(c.file);
+  const src = (w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${file}?width=${w}`;
+  return `<figure class="ax-commons ax-reveal" style="--r:${c.ratio}"><span class="ax-media"><img class="ax-img" src="${src(1200)}" srcset="${src(800)} 800w, ${src(1200)} 1200w, ${src(1800)} 1800w" sizes="(max-width: 760px) 100vw, 760px" width="1200" height="${c.ratio === '3 / 4' ? 1600 : 800}" alt="${esc(c.caption)}" loading="lazy" decoding="async"></span><figcaption>${esc(c.caption)}. Photo: <a href="https://commons.wikimedia.org/wiki/File:${file}" rel="noopener">${esc(c.author)}</a>, <a href="${c.licUrl}" rel="license noopener">${c.lic}</a>, via Wikimedia Commons</figcaption></figure>`;
+}
+
 function upgradeJourney(doc, j, ld) {
   const czCta = doc.querySelector('.cta-wrap a.cta');
+  if (czCta) czCta.textContent = j.group === 'One-day' ? UI.cta.Izlet : UI.cta.Putovanje;
+  const cmn = COMMONS_ON[j.path] && doc.querySelector('section.itin');
+  if (cmn) insertBefore(doc, cmn, commonsFigure(COMMONS_ON[j.path]));
   if (czCta && /€/.test(j.price || '')) czCta.insertAdjacentHTML('afterend', `<a class="ax-czlink" href="/customise?j=${encodeURIComponent(j.path)}">Customise this journey and see the price</a>`);
 
   const sw = doc.querySelector('header.hero .slides');
@@ -477,6 +511,7 @@ function upgradeJourney(doc, j, ld) {
     canvas.setAttribute('data-points', JSON.stringify(pts));
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', 'Route map: ' + j.points.join(', '));
+    canvas.insertAdjacentHTML('afterend', `<div class="ax-mapgate" hidden><p>${esc(UI.embed[3])}</p><button type="button">${esc(UI.embed[0])}</button></div>`);
     insertAfter(doc, canvas, `<div class="map-legend svelte-13da2aa" hidden aria-hidden="true"><span class="map-legend__label svelte-13da2aa">${esc(j.title)}</span><span class="map-legend__days svelte-13da2aa">${esc(durationOf(j))}</span><span class="map-legend__summary svelte-13da2aa">${esc(j.points.join(' → '))}</span></div>`);
   }
   // moments from the journey (lightbox over the photographs already on the page)
@@ -612,6 +647,7 @@ function upgradeInquire(doc) {
   form.setAttribute('aria-describedby', 'ef-status');
   const foot = form.querySelector('.form-footer');
   (foot || form).insertAdjacentHTML('afterend', '<p class="ax-form-status" id="ef-status" role="status" aria-live="polite"></p>');
+  form.insertAdjacentHTML('beforeend', `<p class="ax-form-privacy">${esc(UI.contact.replace(/ Read our privacy notice\.$/, ''))} <a href="/privacy">Read our privacy notice.</a></p>`);
   const email = form.querySelector('input[type="email"]');
   if (email) email.setAttribute('autocomplete', 'email');
 }
