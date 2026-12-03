@@ -722,8 +722,9 @@ function galleryMain() {
 
 
 /* ------------------------------------------------------------------ legal pages (from Tomislav's Adrion-web package) */
-const LEGAL = require(path.join(ROOT, 'content/legal-texts.json')).en;
-const COMPANY = require(path.join(ROOT, 'content/company-data.json')).en;
+const LEGAL_ALL = require(path.join(ROOT, 'content/legal-texts.json'));
+const LEGAL = LEGAL_ALL.en;
+const COMPANY_ALL = require(path.join(ROOT, 'content/company-data.json'));
 const UI = require(path.join(ROOT, 'content/ui-text-en.json'));
 const LEGAL_ORDER = ['impressum', 'terms', 'cancellation', 'complaints', 'travel-protection', 'privacy', 'cookies'];
 const FIELD_LABEL = {
@@ -731,6 +732,10 @@ const FIELD_LABEL = {
   uplata_kapitala: 'share capital paid-in statement', ostali_racuni: 'other bank accounts', fotografska_prava: 'photo credits',
   tehnicki_primatelji: 'technical recipients', rokovi_obrade: 'retention periods', medunarodni_prijenosi: 'transfers outside the EEA',
   popis_tehnologija: 'list of technologies on this website',
+};
+const I18N_FIELD = {
+  hr: { telefon: 'službeni telefon', radno_vrijeme: 'radno vrijeme', telefaks: 'izjava o telefaksu', voditelj: 'voditelj poslovnice', uplata_kapitala: 'uplata temeljnog kapitala', ostali_racuni: 'ostali računi', fotografska_prava: 'autori fotografija', tehnicki_primatelji: 'tehnički primatelji', rokovi_obrade: 'rokovi čuvanja', medunarodni_prijenosi: 'prijenosi izvan EGP-a', popis_tehnologija: 'popis tehnologija na webu' },
+  de: { telefon: 'offizielle Telefonnummer', radno_vrijeme: 'Erreichbarkeit', telefaks: 'Angabe zum Telefax', voditelj: 'Leitung der Reiseagentur', uplata_kapitala: 'Einzahlung des Stammkapitals', ostali_racuni: 'weitere Bankkonten', fotografska_prava: 'Bildnachweise', tehnicki_primatelji: 'technische Empfänger', rokovi_obrade: 'Speicherfristen', medunarodni_prijenosi: 'Übermittlungen außerhalb des EWR', popis_tehnologija: 'Liste der eingesetzten Technologien' },
 };
 const PENDING = new Set();
 function legalInline(raw) {
@@ -746,14 +751,16 @@ function legalInline(raw) {
   }
   return out + esc(raw.slice(last));
 }
-function legalBody(key) {
+const PENDING_WORD = { en: 'Pending', hr: 'Čeka potvrdu', de: 'Ausstehend' };
+function legalBody(key, lang = 'en') {
   const parts = [];
-  for (const [kind, raw] of LEGAL[key].blocks) {
+  const COMPANY = COMPANY_ALL[lang];
+  for (const [kind, raw] of LEGAL_ALL[lang][key].blocks) {
     let html = legalInline(raw).replace(/\{\{([a-z_]+)\}\}/g, (_, f) => {
       const v = COMPANY[f];
       if (typeof v === 'string') return esc(v.trim());
       PENDING.add(f);
-      return `<mark class="ax-pending" title="Waiting for Adrion to confirm this detail">Pending: ${esc(FIELD_LABEL[f] || f)}</mark>`;
+      return `<mark class="ax-pending" title="Waiting for Adrion to confirm this detail">${PENDING_WORD[lang]}: ${esc((lang === 'en' ? FIELD_LABEL : I18N_FIELD[lang])[f] || f)}</mark>`;
     });
     if (!html.replace(/<[^>]+>/g, '').trim()) continue;
     parts.push(kind === 'h' ? `<h2>${html}</h2>` : `<p>${html}</p>`);
@@ -871,3 +878,42 @@ write(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}
 write(path.join(OUT, 'image-manifest.txt'), Object.keys(DIMS).concat(['/apple-touch-icon.png', '/icons/favicon-32.png', '/site.webmanifest', '/og/default.jpg']).join('\n') + '\n');
 
 console.log(`Built ${written.length} pages + 404 into ${path.relative(process.cwd(), OUT)}/ · gallery: ${GALLERY.length} photographs (${UNSPLASH.length} from Unsplash) · images from ${IMG_BASE || 'local'}`);
+
+/* ------------------------------------------------------------------ Croatian and German versions */
+{
+  const I18N = require('./i18n');
+  const LANGS = ['hr', 'de'];
+  const MISSING_PAGE = new Map();
+  const dir = path.join(ROOT, 'content/i18n');
+  fs.mkdirSync(dir, { recursive: true });
+  const fileOf = (p) => path.join(OUT, p === '/' ? 'index.html' : p.slice(1) + '/index.html');
+  const pages = written.filter((p) => fs.existsSync(fileOf(p)));
+  if (process.argv.includes('--extract')) {
+    const count = new Map();
+    for (const p of pages) for (const k of I18N.extract(fs.readFileSync(fileOf(p), 'utf8'))) { const e = count.get(k) || { n: 0, pages: new Set() }; e.n++; e.pages.add(p); count.set(k, e); }
+    const out = [...count.entries()].map(([k, e]) => ({ k, n: e.n, p: [...e.pages].slice(0, 3) }));
+    fs.writeFileSync(path.join(dir, 'source-en.json'), JSON.stringify(out, null, 1));
+    console.log('Extracted ' + out.length + ' strings');
+  }
+  for (const lang of LANGS) {
+    const f = path.join(dir, lang + '.json');
+    const dict = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
+    const missing = new Set();
+    for (const p of pages) {
+      const before = new Set(missing);
+      const key = p.slice(1);
+      let html = I18N.translate(fs.readFileSync(fileOf(p), 'utf8'), lang, dict, LEGAL_ALL[lang][key] ? new Set() : missing, p);
+      if (LEGAL_ALL[lang][key]) {
+        html = html.replace(/(<article class="prose[^"]*">)[\s\S]*?(<\/article>)/, (m, a, b) => a + legalBody(key, lang) + b)
+          .replace(/<h1([^>]*)>[\s\S]*?<\/h1>/, (m, a) => `<h1${a}>${esc(LEGAL_ALL[lang][key].title)}</h1>`);
+      }
+      for (const k of missing) if (!before.has(k) && !MISSING_PAGE.has(k)) MISSING_PAGE.set(k, p);
+      html = I18N.languageLinks(html, lang, p);
+      write(path.join(OUT, I18N.localPath(lang, p).slice(1), 'index.html'), html);
+    }
+    fs.writeFileSync(path.join(dir, 'missing-' + lang + '.json'), JSON.stringify([...missing], null, 1));
+    if (lang === 'hr') fs.writeFileSync(path.join(dir, 'missing-pages.json'), JSON.stringify(Object.fromEntries([...MISSING_PAGE]), null, 0));
+    console.log(`${lang}: ${pages.length} pages, ${missing.size} strings still in English`);
+  }
+  for (const p of pages) fs.writeFileSync(fileOf(p), I18N.languageLinks(fs.readFileSync(fileOf(p), 'utf8'), 'en', p));
+}
