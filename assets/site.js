@@ -220,7 +220,10 @@
       };
       // load coarse-to-fine so scrubbing works early: every 16th frame, then 8th, 4th, 2nd, all
       const order = []; const seen = new Set();
-      [16, 8, 4, 2, 1].forEach((st) => { for (let i = 0; i < N; i += st) if (!seen.has(i)) { seen.add(i); order.push(i); } });
+      // phones and data-saver: every 3rd frame is enough for a smooth scrub and cuts the download to a third
+      const lite = innerWidth < 820 || (navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || '')));
+      const finest = lite ? 3 : 1;
+      [24, 12, 6, 3, 1].filter((st) => st >= finest && (st % finest === 0)).forEach((st) => { for (let i = 0; i < N; i += st) if (!seen.has(i)) { seen.add(i); order.push(i); } });
       let q = 0; const PAR = 6;
       const next = () => { if (q >= order.length) return; const i = order[q++]; const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => { if (Math.abs(i - want) < 20) { shown = -1; reqZ(); } next(); }; im.src = url(i); frames[i] = im; };
       for (let k = 0; k < PAR; k++) next();
