@@ -17,9 +17,11 @@ const OUT = path.join(ROOT, 'dist');
 const ORIGIN = 'https://www.adriondmc.com';
 const { transfersMain } = require('./transfers');
 const { customiseMain } = require('./customise');
+const { TIER } = require('./catalog');
+const { finderMain } = require('./finder');
 const IMG_BASE = process.env.IMG_BASE !== undefined ? process.env.IMG_BASE : ORIGIN;
 const VERSION = '2026-10-20';
-const ASSET_V = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets/enhance.css')) + fs.readFileSync(path.join(ROOT, 'assets/site.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.css')) + fs.readFileSync(path.join(ROOT, 'assets/customise.js')) + fs.readFileSync(path.join(ROOT, 'assets/customise.css'))).digest('hex').slice(0, 10);
+const ASSET_V = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets/enhance.css')) + fs.readFileSync(path.join(ROOT, 'assets/site.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.css')) + fs.readFileSync(path.join(ROOT, 'assets/customise.js')) + fs.readFileSync(path.join(ROOT, 'assets/customise.css')) + fs.readFileSync(path.join(ROOT, 'assets/finder.js')) + fs.readFileSync(path.join(ROOT, 'assets/finder.css'))).digest('hex').slice(0, 10);
 
 // One official phone number across the site (Tomislav, 3 Dec 2026): +385 91 604 6578 replaces +385 99 512 1707
 const PHONE = { display: '+385 91 604 6578', tel: '+385916046578' };
@@ -200,9 +202,12 @@ function mosaic(items, group) {
 function strip({ id, kicker, title, lede = '', items, more = '', moreText = 'View the full gallery', cls = '' }) {
   return `<section class="ax-section ax-strip ${cls}" aria-labelledby="${id}"><div class="ax-wrap"><header class="ax-head ax-reveal"><div><span class="ax-kicker">${esc(kicker)}</span><h2 id="${id}">${esc(title)}</h2>${lede ? `<p>${esc(lede)}</p>` : ''}</div>${more ? `<a class="ax-more" href="${more}">${esc(moreText)} <span aria-hidden="true">→</span></a>` : ''}</header><div class="ax-reveal">${mosaic(items, id)}</div></div></section>`;
 }
+const TIER_NAME = { signature: 'Signature', classic: 'Classic', reserve: 'Reserve' };
+const tierMark = (t) => (t ? `<span class="ax-tier ax-tier--${t}">${TIER_NAME[t]}</span>` : '');
 function journeyCard(j, { tall = false } = {}) {
   const r = j.region ? REGIONS[j.region].short : '';
-  return `<li><a class="ax-card${tall ? ' ax-card--tall' : ''}" href="${j.path}"><span class="ax-media ax-card__media">${img(j.slides[0], { alt: '', sizes: '(max-width: 620px) 100vw, (max-width: 900px) 50vw, 33vw' })}</span>`
+  const t = TIER[j.path] || '';
+  return `<li><a class="ax-card${tall ? ' ax-card--tall' : ''}${t ? ' ax-card--' + t : ''}" href="${j.path}"><span class="ax-media ax-card__media">${img(j.slides[0], { alt: '', sizes: '(max-width: 620px) 100vw, (max-width: 900px) 50vw, 33vw' })}${tierMark(t)}</span>`
     + `<span class="ax-card__kicker">${esc([r, durationOf(j)].filter(Boolean).join(' · '))}</span><span class="ax-card__title">${esc(j.cardTitle || j.title)}</span>`
     + `<span class="ax-card__meta"><span>${esc(shortPrice(j))}</span><span class="ax-arrow" aria-hidden="true">→</span></span></a></li>`;
 }
@@ -275,7 +280,7 @@ function common(doc, p) {
   const ovDest = [...doc.querySelectorAll('.overlay__list li')].find((li) => li.querySelector('a[href="/destinations"]'));
   if (ovDest) { const li = ovDest.cloneNode(true); const a = li.querySelector('a'); a.setAttribute('href', '/customise'); a.textContent = 'Customise'; ovDest.parentNode.insertBefore(li, ovDest.nextSibling); }
   const footDest = [...doc.querySelectorAll('footer a')].find((a) => a.getAttribute('href') === '/destinations');
-  if (footDest) { const c = footDest.cloneNode(true); c.setAttribute('href', '/customise'); c.textContent = 'Customise your journey'; footDest.parentNode.insertBefore(c, footDest.nextSibling); }
+  if (footDest) { const c = footDest.cloneNode(true); c.setAttribute('href', '/customise'); c.textContent = 'Customise your journey'; footDest.parentNode.insertBefore(c, footDest.nextSibling); const f = footDest.cloneNode(true); f.setAttribute('href', '/journeys'); f.textContent = 'Journeys and day tours'; footDest.parentNode.insertBefore(f, footDest.nextSibling); }
   const footJournal = [...doc.querySelectorAll('footer a')].find((a) => a.getAttribute('href') === '/journal');
   if (footJournal) { const g = footJournal.cloneNode(true); g.setAttribute('href', '/gallery'); g.textContent = 'Gallery'; footJournal.parentNode.insertBefore(g, footJournal.nextSibling); }
   // footer legal group: all seven legal pages plus cookie settings
@@ -428,6 +433,9 @@ function upgradeHomeIntro(doc, { drone = false } = {}) {
 }
 
 function upgradeDestinations(doc, ld) {
+  const dh = doc.querySelector('main header');
+  if (dh && !doc.querySelector('.ax-browse')) dh.insertAdjacentHTML('beforeend', `<p class="ax-browse"><a href="/journeys?type=multi">Multi-day journeys</a><a href="/journeys?type=day">Day tours</a><a href="/journeys">Browse all with filters</a></p>`);
+
   const stage = doc.querySelector('.stage-map .stage');
   if (stage) {
     const data = {};
@@ -455,7 +463,8 @@ function upgradeRegion(doc, slug, ld) {
     a.insertBefore(t, a.firstChild);
     const jt = a.querySelector('.ax-jtext');
     jt.appendChild(name);
-    jt.insertAdjacentHTML('beforeend', `<span class="ax-jkick">${esc(durationOf(j))}</span>`);
+    const tr = TIER[j.path];
+    jt.insertAdjacentHTML('beforeend', `<span class="ax-jkick">${tr ? `<span class="ax-tier ax-tier--${tr} ax-tier--inline">${TIER_NAME[tr]}</span>` : ''}${esc(durationOf(j))}</span>`);
   });
   const foot = doc.querySelector('main .wrap .foot');
   const items = galleryFor({ region: slug, n: 12, prefer: [] });
@@ -895,6 +904,17 @@ if (PENDING.size) console.log('Legal pages waiting for company data: ' + [...PEN
   write(path.join(OUT, 'gallery/index.html'), render('/gallery', shell, { main: galleryMain(), title, metas, links, ld, as: '/gallery' }));
   written.push('/gallery');
 }
+/* journeys: the finder over every journey and day tour */
+{
+  const shell = parseHTML('<!doctype html><html><head></head><body>' + CAP.pages['/fleet'].body.replace(/<!--[\s\S]*?-->/g, '') + '</body></html>').document;
+  const title = 'Journeys and Day Tours in Croatia — Adrion Custom Travel Agency';
+  const desc = 'All private Adrion journeys and day tours in Croatia in one place. Filter by region, length, style and interests such as cycling, wine, sailing, adventure and archaeology.';
+  const metas = [`<meta name="description" content="${esc(desc)}">`, `<meta property="og:title" content="${esc(title)}">`, `<meta property="og:description" content="${esc(desc)}">`, `<meta property="og:url" content="${ORIGIN}/journeys">`, '<meta property="og:type" content="website">', '<meta property="og:locale" content="en_US">', '<meta name="theme-color" content="#0a0a0a">'];
+  const links = CAP.pages['/fleet'].head.links.filter((l) => !/alternate|canonical/.test(l)).concat([`<link rel="canonical" href="${ORIGIN}/journeys">`]);
+  const main = finderMain({ journeys, D, durationOf, journeyCard, TIER, REGIONS, esc }).split('__V__').join(ASSET_V);
+  write(path.join(OUT, 'journeys/index.html'), render('/journeys', shell, { main, title, metas, links, ld: [crumbs([['Home', '/'], ['Destinations', '/destinations'], ['Journeys and day tours', '/journeys']])], as: '/journeys' }));
+  written.push('/journeys');
+}
 /* customise: the journey price calculator */
 {
   const shell = parseHTML('<!doctype html><html><head></head><body>' + CAP.pages['/fleet'].body.replace(/<!--[\s\S]*?-->/g, '') + '</body></html>').document;
@@ -930,7 +950,7 @@ if (PENDING.size) console.log('Legal pages waiting for company data: ' + [...PEN
 }
 /* CSS + JS assets (original stylesheets kept at their original paths) */
 for (const f of CSS_FILES) write(path.join(OUT, f.url), f.css);
-for (const f of ['enhance.css', 'site.js', 'transfers.css', 'transfers.js', 'customise.css', 'customise.js']) fs.copyFileSync(path.join(ROOT, 'assets', f), (fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true }), path.join(OUT, 'assets', f)));
+for (const f of ['enhance.css', 'site.js', 'transfers.css', 'transfers.js', 'customise.css', 'customise.js', 'finder.css', 'finder.js']) fs.copyFileSync(path.join(ROOT, 'assets', f), (fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true }), path.join(OUT, 'assets', f)));
 /* sitemap + robots */
 write(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${written.map((p) => `<url><loc>${ORIGIN}${p === '/' ? '/' : p}</loc><lastmod>${VERSION}</lastmod>${p === '/gallery' ? GALLERY.slice(0, 200).map((g) => `<image:image><image:loc>${esc(fullUrl(g.src))}</image:loc></image:image>`).join('') : ''}</url>`).join('\n')}\n</urlset>\n`);
 write(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);

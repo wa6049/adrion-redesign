@@ -43,6 +43,7 @@ const SEASONS = [
   { id: 'high', name: 'High summer', months: 'July and August', mult: 1.15 },
 ];
 
+const { TIER } = require('./catalog');
 const DEFAULT_JOURNEY = '/destinations/central-dalmatia-signature-land-and-sea';
 
 function buildData(journeys, D, durationOf, text) {
@@ -60,7 +61,7 @@ function buildData(journeys, D, durationOf, text) {
     const nd = parseInt(durationOf(j), 10);
     list.push({
       id: j.path, title: j.cardTitle || j.title, region: j.region,
-      tier: j.group === 'Signature' || /signature/i.test(j.title) ? 'signature' : 'classic',
+      tier: TIER[j.path] === 'signature' ? 'signature' : 'classic',
       oneDay, days: oneDay ? 1 : nd || days.length || 1,
       base: +m[1].replace(/,/g, ''), nref: oneDay ? 6 : 5,
       img: j.slides[0] || '', acts, incl,

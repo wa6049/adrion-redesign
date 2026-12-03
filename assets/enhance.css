@@ -557,3 +557,19 @@ aside.cookie [hidden] { display: none !important; }
 .ax-commons figcaption a { color: var(--ink-2, #bdb9b0); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 560px) { .ax-mapgate { flex-direction: column; align-items: stretch; } }
+
+/* tiers: each one reads differently at a glance (Classic light, Signature black and gold, Reserve deep green) */
+.ax-card__media { position: relative; }
+.ax-tier { position: absolute; left: 12px; top: 12px; z-index: 1; font-family: var(--font-display); font-size: 12.5px; letter-spacing: 0.14em; line-height: 1; padding: 7px 10px 6px; border-radius: 3px; }
+.ax-tier--classic { background: rgba(244, 239, 227, 0.92); color: #1c1914; }
+.ax-tier--signature { background: rgba(8, 8, 8, 0.78); color: #d4af37; box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.7); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.ax-tier--reserve { background: rgba(13, 35, 30, 0.88); color: #e6c766; box-shadow: inset 0 0 0 1px rgba(230, 199, 102, 0.45), inset 0 0 0 3px rgba(13, 35, 30, 0.88), inset 0 0 0 4px rgba(230, 199, 102, 0.35); }
+.ax-card--signature .ax-card__media { box-shadow: inset 0 -2px 0 #d4af37; }
+.ax-card--signature .ax-card__media img { position: relative; z-index: 0; }
+.ax-card--classic .ax-card__media::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(244, 239, 227, 0.28); pointer-events: none; }
+.ax-tier--inline { position: static; display: inline-block; font-size: 10.5px; padding: 4px 7px 3px; margin-right: 10px; vertical-align: 1px; }
+/* destinations: ways into the finder */
+.ax-browse { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 0; }
+.ax-browse a { font-size: 13.5px; color: var(--ink-1); border: 1px solid rgba(250, 247, 240, 0.22); border-radius: 999px; padding: 8px 15px; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
+.ax-browse a:hover { border-color: #d4af37; color: #d4af37; }
+.ax-browse a:last-child { border-color: rgba(212, 175, 55, 0.6); }
