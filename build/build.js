@@ -595,6 +595,33 @@ function upgradeCharter(doc) {
   if (searchH) insertBefore(doc, searchH, `<div class="ax-bleed ax-reveal" style="margin:clamp(40px,6vw,72px) auto">${mosaic(water, 'charter')}</div>`);
   const form = doc.querySelector('form.search');
   if (form) { form.setAttribute('data-bm', '8264'); form.setAttribute('aria-label', 'Search charter availability'); }
+
+  // Tomislav: Signature charters sold separately and as an add-on. Final document: say who the guest books with and pays,
+  // list deposit, fuel, crew, berth, cleaning and other charges, and load the partner search only with consent.
+  const tw = doc.querySelector('section.twoways');
+  if (tw) {
+    const h = tw.querySelector('.twoways__title'); if (h) h.textContent = 'Three ways to experience Croatia by sea';
+    const grid = tw.querySelector('.twoways__grid');
+    const idxCls = (tw.querySelector('.way__idx') || { getAttribute: () => '' }).getAttribute('class') || 'way__idx';
+    const bodyCls = (tw.querySelector('.way__body') || { getAttribute: () => '' }).getAttribute('class') || 'way__body';
+    tw.querySelectorAll('.way__idx').forEach((el, i) => { el.textContent = '0' + (i + 2); });
+    if (grid) grid.insertBefore(frag(doc, `<div class="way ax-way--signature"><span class="ax-media ax-waymedia">${img('/img/moments/yacht-3.webp', { alt: 'A private yacht chosen by Adrion', sizes: '(max-width: 760px) 100vw, 380px' })}${tierMark('signature')}</span><span class="${idxCls}">01</span> <h3 class="way__name">Adrion Signature charter</h3> <p class="${bodyCls}">A boat we choose ourselves, with a crew we know, a route planned around your days and Adrion looking after everything ashore. Book it on its own, or add it to any journey.</p><p class="ax-way__status"><mark class="ax-pending">In preparation</mark> <a href="/inquire?source=charter-signature">Ask about Signature charters</a></p></div>`), grid.firstChild);
+    grid.classList.add('ax-ways3');
+  }
+  const searchH2 = [...doc.querySelectorAll('main article.prose > h2')].find((x) => /search/i.test(text(x)));
+  if (searchH2) {
+    const P = '<mark class="ax-pending">Pending</mark>';
+    insertBefore(doc, searchH2.previousElementSibling && searchH2.previousElementSibling.classList.contains('ax-bleed') ? searchH2.previousElementSibling : searchH2, `<section class="ax-whobook ax-reveal" aria-labelledby="whobook-h"><h2 id="whobook-h">Who you book with</h2><p class="ax-whobook__lede">Before you commit, your offer names the provider, Adrion's role and the terms for that boat.</p><div class="ax-whobook__scroll"><table><thead><tr><th scope="col"><span class="ax-sr">Question</span></th><th scope="col">Adrion Signature charter</th><th scope="col">Any boat from the live search</th></tr></thead><tbody>`
+      + `<tr><th scope="row">Who chooses the boat</th><td>Adrion, from operators we work with</td><td>You, from the charter fleet</td></tr>`
+      + `<tr><th scope="row">Who provides it</th><td>The boat's operator, named in your offer</td><td>The charter company that owns the boat, named in each result and offer. The search tool comes from Booking Manager, which is not the provider.</td></tr>`
+      + `<tr><th scope="row">Who you book with and pay</th><td>${P}</td><td>${P}</td></tr>`
+      + `<tr><th scope="row">Listed in your offer</th><td colspan="2">Security deposit and how it is returned, fuel, crew, berths, final cleaning, tourist tax and the APA (advance for fuel, food and harbour fees), wherever they apply</td></tr>`
+      + `<tr><th scope="row">How to start</th><td><a href="/inquire?source=charter-signature">Enquire About a Charter</a></td><td>Search below</td></tr>`
+      + `</tbody></table></div></section>`);
+  }
+  if (form) form.insertAdjacentHTML('afterend', `<div class="ax-mapgate ax-bmgate" hidden><p>${esc(UI.embed[3])}</p><button type="button" data-bm-load>${esc(UI.embed[1])}</button><a href="/inquire?source=charter-search">${esc(UI.embed[4])}</a></div>`);
+  const note = doc.querySelector('main p.note');
+  if (note) note.insertAdjacentHTML('afterend', `<p class="ax-charter-cta"><a class="ax-btn-gold" href="/inquire?source=charter">${esc(UI.cta.Charter)}</a></p>`);
 }
 
 function upgradeStays(doc) {

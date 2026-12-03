@@ -339,7 +339,15 @@
     const val = (id) => { const el = $('#' + id, cform); return el ? el.value.trim() : ''; };
     const dmy = (iso) => { if (!iso) return ''; const [y, m, d] = iso.split('-'); return d + '.' + m + '.' + y; };
     let frame = null;
+    // The fleet search comes from an outside provider: it opens only with consent to external content, or after "Load yacht search"
+    const bmGate = cform.parentNode.querySelector('.ax-bmgate');
+    let pending = null;
+    if (bmGate) $('[data-bm-load]', bmGate).addEventListener('click', () => { bmGate.hidden = true; if (pending) { const p = pending; pending = null; realOpen(p); } });
     const open = (extra) => {
+      if (!window.axConsent().external && bmGate && !frame) { pending = extra; bmGate.hidden = false; bmGate.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); return; }
+      realOpen(extra);
+    };
+    const realOpen = (extra) => {
       const p = ['companyid=' + encodeURIComponent(company), 'setlang=en'].concat(extra);
       const url = 'https://www.booking-manager.com/wbm2/page.html?' + p.join('&');
       if (!frame) {
