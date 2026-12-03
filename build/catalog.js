@@ -17,4 +17,11 @@ for (const f of ['Izleti.csv', 'Visednevni-programi-HR-EN-DE.csv']) {
     TIER[p] = /^Signature/.test(t) ? 'signature' : /^Classic/.test(t) ? 'classic' : '';
   }
 }
-module.exports = { TIER, ID };
+// Prices published on the site so far, per person for 4, 5 and 6 guests (Prethodno-objavljene-cijene.csv; compare only, not a valid price list)
+const GROUP = {};
+for (const r of rd('Prethodno-objavljene-cijene.csv')) {
+  const p = URLS[r.ID]; if (!p) continue;
+  const n = (k) => +(r[k] || '').replace(/[^\d]/g, '') || 0;
+  GROUP[p] = { 4: n('4 gosta, EUR/os.'), 5: n('5 gostiju, EUR/os.'), 6: n('6 gostiju, EUR/os.'), from: n('Početna / navedena') };
+}
+module.exports = { TIER, ID, GROUP };

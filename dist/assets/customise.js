@@ -29,7 +29,14 @@
   /* ---------- the price ---------- */
   function compute() {
     const j = J[state.journey], st = ST[state.style], sea = SEA[state.season], N = state.guests;
-    const basePP = j.base * (0.72 + (0.28 * j.nref) / N);
+    // Per-person price for the group size. Where the site published prices for 4, 5 and 6 guests, use them exactly;
+    // other sizes follow a fixed part (vehicle, host) shared by the group plus a part per guest, fitted to those prices.
+    let basePP;
+    if (j.g) {
+      const [p4, p5, p6] = j.g;
+      if (N === 4) basePP = p4; else if (N === 5 && p5) basePP = p5; else if (N === 6) basePP = p6;
+      else { const v = (6 * p6 - 4 * p4) / 2, F = 4 * p4 - 4 * v; basePP = Math.max(v, F / N + v); }
+    } else basePP = j.base * (0.72 + (0.28 * j.nref) / N);
     const styleMult = st.mult / ST[j.tier].mult;
     const lines = [];
     const base = basePP * N;
