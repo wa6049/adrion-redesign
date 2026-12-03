@@ -226,7 +226,8 @@ function split(doc, h2, src, caption, flip) {
 const CSS_FILES = Object.entries(CAP.css).filter(([u]) => !u.includes('fonts.googleapis.com')).map(([u, c]) => ({
   url: new URL(u).pathname, css: c, hashes: [...new Set(c.match(/svelte-[a-z0-9]+/g) || [])],
 }));
-const FONT_CSS = Object.keys(CAP.css).find((u) => u.includes('fonts.googleapis.com'));
+// Display type: Marcellus SC (true small caps, Roman inscription lettering) replaces Fraunces; body stays Schibsted Grotesk
+const FONT_CSS = Object.keys(CAP.css).find((u) => u.includes('fonts.googleapis.com')).replace('family=Fraunces', 'family=Marcellus+SC&family=Fraunces');
 function cssFor(html) {
   return CSS_FILES.filter((f) => !f.hashes.length || f.hashes.some((h) => html.includes(h))).map((f) => f.url);
 }
