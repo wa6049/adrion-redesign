@@ -16,9 +16,10 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'dist');
 const ORIGIN = 'https://www.adriondmc.com';
 const { transfersMain } = require('./transfers');
+const { customiseMain } = require('./customise');
 const IMG_BASE = process.env.IMG_BASE !== undefined ? process.env.IMG_BASE : ORIGIN;
 const VERSION = '2026-10-20';
-const ASSET_V = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets/enhance.css')) + fs.readFileSync(path.join(ROOT, 'assets/site.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.css'))).digest('hex').slice(0, 10);
+const ASSET_V = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets/enhance.css')) + fs.readFileSync(path.join(ROOT, 'assets/site.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.css')) + fs.readFileSync(path.join(ROOT, 'assets/customise.js')) + fs.readFileSync(path.join(ROOT, 'assets/customise.css'))).digest('hex').slice(0, 10);
 
 const CAP = require(path.join(ROOT, 'source/adrion-capture.json'));
 const { REGIONS, THEMES, PLACE, MOMENT, NAMED, EXCLUDE, COORDS } = require(path.join(ROOT, 'data/places.js'));
@@ -263,6 +264,16 @@ function common(doc, p) {
   }
   const ovLast = doc.querySelector('.overlay__list li:last-child');
   if (ovLast) { const li = ovLast.cloneNode(true); li.querySelector('a').setAttribute('href', '/gallery'); li.querySelector('a').textContent = 'Gallery'; ovLast.parentNode.insertBefore(li, ovLast); }
+  // Customise (Tomislav: a Customisation entry in the main menu), placed after Destinations
+  const navDest = doc.querySelector('nav.bar .nav a[href="/destinations"]');
+  if (navDest && !doc.querySelector('nav.bar .nav a[href="/customise"]')) {
+    const c = navDest.cloneNode(true); c.classList.remove('active'); c.removeAttribute('aria-current'); c.setAttribute('href', '/customise'); c.textContent = 'Customise';
+    navDest.parentNode.insertBefore(c, navDest.nextSibling);
+  }
+  const ovDest = [...doc.querySelectorAll('.overlay__list li')].find((li) => li.querySelector('a[href="/destinations"]'));
+  if (ovDest) { const li = ovDest.cloneNode(true); const a = li.querySelector('a'); a.setAttribute('href', '/customise'); a.textContent = 'Customise'; ovDest.parentNode.insertBefore(li, ovDest.nextSibling); }
+  const footDest = [...doc.querySelectorAll('footer a')].find((a) => a.getAttribute('href') === '/destinations');
+  if (footDest) { const c = footDest.cloneNode(true); c.setAttribute('href', '/customise'); c.textContent = 'Customise your journey'; footDest.parentNode.insertBefore(c, footDest.nextSibling); }
   const footJournal = [...doc.querySelectorAll('footer a')].find((a) => a.getAttribute('href') === '/journal');
   if (footJournal) { const g = footJournal.cloneNode(true); g.setAttribute('href', '/gallery'); g.textContent = 'Gallery'; footJournal.parentNode.insertBefore(g, footJournal.nextSibling); }
   // footer legal group: all seven legal pages plus cookie settings
@@ -441,6 +452,9 @@ function upgradeRegion(doc, slug, ld) {
 }
 
 function upgradeJourney(doc, j, ld) {
+  const czCta = doc.querySelector('.cta-wrap a.cta');
+  if (czCta && /€/.test(j.price || '')) czCta.insertAdjacentHTML('afterend', `<a class="ax-czlink" href="/customise?j=${encodeURIComponent(j.path)}">Customise this journey and see the price</a>`);
+
   const sw = doc.querySelector('header.hero .slides');
   if (sw && j.emptyHero) sw.innerHTML = j.slides.map((s) => `<img class="slide svelte-1ymazjw" src="${s}" alt="">`).join('');
   slides(doc);
@@ -843,6 +857,17 @@ if (PENDING.size) console.log('Legal pages waiting for company data: ' + [...PEN
   write(path.join(OUT, 'gallery/index.html'), render('/gallery', shell, { main: galleryMain(), title, metas, links, ld, as: '/gallery' }));
   written.push('/gallery');
 }
+/* customise: the journey price calculator */
+{
+  const shell = parseHTML('<!doctype html><html><head></head><body>' + CAP.pages['/fleet'].body.replace(/<!--[\s\S]*?-->/g, '') + '</body></html>').document;
+  const title = 'Customise Your Journey — Adrion Custom Travel Agency';
+  const desc = 'Shape a private Adrion journey: choose Classic, Signature or Reserve, remove activities such as e-bike days, add your own, and see the estimated price change as you go.';
+  const metas = [`<meta name="description" content="${esc(desc)}">`, `<meta property="og:title" content="${esc(title)}">`, `<meta property="og:description" content="${esc(desc)}">`, `<meta property="og:url" content="${ORIGIN}/customise">`, '<meta property="og:type" content="website">', '<meta property="og:locale" content="en_US">', '<meta name="theme-color" content="#0a0a0a">'];
+  const links = CAP.pages['/fleet'].head.links.filter((l) => !/alternate|canonical/.test(l)).concat([`<link rel="canonical" href="${ORIGIN}/customise">`]);
+  const main = customiseMain({ journeys, D, durationOf, text, img, esc, assetV: ASSET_V, regions: REGIONS });
+  write(path.join(OUT, 'customise/index.html'), render('/customise', shell, { main, title, metas, links, ld: [crumbs([['Home', '/'], ['Customise', '/customise']])], as: '/customise' }));
+  written.push('/customise');
+}
 /* 404 */
 {
   const shell = parseHTML('<!doctype html><html><head></head><body>' + CAP.pages['/fleet'].body.replace(/<!--[\s\S]*?-->/g, '') + '</body></html>').document;
@@ -867,7 +892,7 @@ if (PENDING.size) console.log('Legal pages waiting for company data: ' + [...PEN
 }
 /* CSS + JS assets (original stylesheets kept at their original paths) */
 for (const f of CSS_FILES) write(path.join(OUT, f.url), f.css);
-for (const f of ['enhance.css', 'site.js', 'transfers.css', 'transfers.js']) fs.copyFileSync(path.join(ROOT, 'assets', f), (fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true }), path.join(OUT, 'assets', f)));
+for (const f of ['enhance.css', 'site.js', 'transfers.css', 'transfers.js', 'customise.css', 'customise.js']) fs.copyFileSync(path.join(ROOT, 'assets', f), (fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true }), path.join(OUT, 'assets', f)));
 /* sitemap + robots */
 write(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${written.map((p) => `<url><loc>${ORIGIN}${p === '/' ? '/' : p}</loc><lastmod>${VERSION}</lastmod>${p === '/gallery' ? GALLERY.slice(0, 200).map((g) => `<image:image><image:loc>${esc(fullUrl(g.src))}</image:loc></image:image>`).join('') : ''}</url>`).join('\n')}\n</urlset>\n`);
 write(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);

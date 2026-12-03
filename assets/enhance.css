@@ -523,3 +523,8 @@ h1, h2, h3, .s-prompt, .s-name, .confirm__title, .ax-card__title, [class*="ax-"]
 /* Marcellus has no italic: keep emphasised words upright instead of a faked slant */
 h1 em, h2 em, h3 em, .ax-card__title em { font-style: normal !important; opacity: 0.72; }
 .blurb, .ax-zoom__line { font-style: normal !important; }
+
+/* journey pages: secondary link to the customise calculator */
+.ax-czlink { display: inline-block; margin-left: 22px; font-size: 14px; color: var(--ink-2, #bdb9b0); text-decoration: underline; text-decoration-color: rgba(212, 175, 55, 0.6); text-underline-offset: 4px; }
+.ax-czlink:hover { color: var(--ink-1, #faf7f0); }
+@media (max-width: 560px) { .ax-czlink { display: block; margin: 16px 0 0; } }

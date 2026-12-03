@@ -1,0 +1,161 @@
+/* Adrion journey calculator: every change reprints the receipt. */
+(() => {
+  const root = document.getElementById('journey-calculator');
+  if (!root) return;
+  const $ = (s, el = root) => el.querySelector(s);
+  const $$ = (s, el = root) => [...el.querySelectorAll(s)];
+  const D = JSON.parse($('#cz-data').textContent);
+  const str = (sel) => { const el = $(`#cz-strings ${sel}`); return el ? el.textContent.trim() : ''; };
+  const S = (k) => str(`[data-k="${k}"]`) || k;
+  const lang = document.documentElement.lang || 'en';
+  const money = new Intl.NumberFormat(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const J = Object.fromEntries(D.journeys.map((j) => [j.id, j]));
+  const ST = Object.fromEntries(D.styles.map((s) => [s.id, s]));
+  const ACT = Object.fromEntries(D.activities.map((a) => [a.id, a]));
+  const ADD = Object.fromEntries(D.addons.map((a) => [a.id, a]));
+  const SEA = Object.fromEntries(D.seasons.map((s) => [s.id, s]));
+
+  const q = new URLSearchParams(location.search);
+  const state = { style: 'signature', journey: J[q.get('j')] ? q.get('j') : D.def, guests: 4, nights: 0, season: 'spring', removed: new Set(), addons: new Set() };
+  const sel = $('select[name="journey"]');
+  sel.value = state.journey;
+
+  const PR = new Intl.PluralRules(lang);
+  const plural = (n, one, many) => { const c = PR.select(n); return `${n} ${c === 'one' ? S(one) : c === 'few' ? S(many + 'Few') : S(many)}`; };
+  const jTitle = (id) => { const o = sel.querySelector(`option[value="${CSS.escape(id)}"]`); return o ? o.textContent.trim() : id; };
+
+  /* ---------- the price ---------- */
+  function compute() {
+    const j = J[state.journey], st = ST[state.style], sea = SEA[state.season], N = state.guests;
+    const basePP = j.base * (0.72 + (0.28 * j.nref) / N);
+    const styleMult = st.mult / ST[j.tier].mult;
+    const lines = [];
+    const base = basePP * N;
+    lines.push({ k: 'base', label: `${S('base')}, ${plural(N, 'guest', 'guests')}`, v: base });
+    if (styleMult !== 1) lines.push({ k: 'style', label: `${str(`[data-style-name="${st.id}"]`)} ${S('styleUp')}`, v: base * (styleMult - 1) });
+    if (sea.mult !== 1) lines.push({ k: 'season', label: `${S('season')}: ${str(`[data-season-name="${sea.id}"]`)}`, v: base * styleMult * (sea.mult - 1) });
+    if (!j.oneDay && state.nights) lines.push({ k: 'nights', label: `${S('extraNights')}, ${plural(state.nights, 'night', 'nights')}`, v: state.nights * st.night * sea.mult * N });
+    for (const id of state.removed) {
+      const n = j.acts[id]; if (!n) continue;
+      lines.push({ k: 'rm-' + id, label: `${S('without')}: ${str(`[data-act-name="${id}"]`)} (${plural(n, 'day', 'days')})`, v: -ACT[id].price * n * N * styleMult, minus: true });
+    }
+    for (const id of state.addons) {
+      const a = ADD[id];
+      lines.push({ k: 'add-' + id, label: str(`[data-addon-name="${id}"]`), v: a.per === 'person' ? a.price * N : a.price });
+    }
+    const total = Math.max(0, lines.reduce((s, l) => s + l.v, 0));
+    return { j, st, lines, total, pp: total / N };
+  }
+
+  /* ---------- number roll ---------- */
+  const shown = new WeakMap();
+  function roll(el, to) {
+    const from = shown.get(el);
+    shown.set(el, to);
+    if (from === undefined || reduce.matches || from === to) { el.textContent = money.format(Math.round(to)); return; }
+    const t0 = performance.now(), dur = 520;
+    const step = (now) => {
+      const f = Math.min(1, (now - t0) / dur), e = 1 - (1 - f) ** 3;
+      el.textContent = money.format(Math.round(from + (to - from) * e));
+      if (f < 1 && shown.get(el) === to) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- activity switches for the chosen journey ---------- */
+  function renderActs() {
+    const j = J[state.journey];
+    const ul = $('[data-acts]');
+    const ids = Object.keys(j.acts);
+    if (!ids.length) { ul.innerHTML = `<li class="cz-empty">${S('notInJourney')}</li>`; return; }
+    ul.innerHTML = ids.map((id) => {
+      const n = j.acts[id], on = !state.removed.has(id);
+      return `<li><label class="cz-toggle${on ? '' : ' is-off'}"><input type="checkbox" data-act="${id}"${on ? ' checked' : ''}><span class="cz-toggle__track" aria-hidden="true"></span><span class="cz-toggle__text"><span class="cz-toggle__name">${str(`[data-act-name="${id}"]`)}</span><span class="cz-toggle__meta">${plural(n, 'day', 'days')} ${S('inJourney')}</span><span class="cz-toggle__instead">${str(`[data-act-instead="${id}"]`)}</span></span></label></li>`;
+    }).join('');
+    $$('[data-act]', ul).forEach((cb) => cb.addEventListener('change', () => {
+      cb.checked ? state.removed.delete(cb.dataset.act) : state.removed.add(cb.dataset.act);
+      cb.closest('.cz-toggle').classList.toggle('is-off', !cb.checked);
+      render();
+    }));
+  }
+
+  /* ---------- the receipt ---------- */
+  let prevLines = new Map();
+  function render() {
+    const r = compute(), j = r.j;
+    // left column bits
+    $$('.cz-thumb').forEach((t) => (t.hidden = t.dataset.thumb !== j.id));
+    const region = str(`[data-region="${j.region}"]`);
+    $('[data-jmeta]').textContent = [j.oneDay ? S('oneDay') : plural(j.days, 'day', 'days'), region].filter(Boolean).join(', ');
+    $('[data-jlink]').setAttribute('href', (document.documentElement.lang !== 'en' ? '/' + lang : '') + j.id);
+    const nightsBox = $('[data-stepper="nights"]');
+    nightsBox.classList.toggle('is-disabled', j.oneDay);
+    $$('button', nightsBox).forEach((b) => (b.disabled = j.oneDay));
+    $$('[data-addon-meta]').forEach((m) => { const a = ADD[m.dataset.addonMeta]; m.textContent = `${money.format(a.price)} ${a.per === 'person' ? S('perPerson') : S('perGroup')}`; });
+
+    // receipt
+    $('[data-rtitle]').textContent = jTitle(j.id);
+    $('[data-rfacts]').textContent = [str(`[data-style-name="${r.st.id}"]`), j.oneDay ? S('oneDay') : plural(j.days + state.nights, 'day', 'days'), plural(state.guests, 'guest', 'guests'), str(`[data-season-name="${state.season}"]`)].join('  ·  ');
+    const now = new Map(r.lines.map((l) => [l.k, l]));
+    $('[data-lines]').innerHTML = r.lines.map((l) => `<li class="cz-r__line${l.minus ? ' is-minus' : ''}${l.v < 0 && !l.minus ? ' is-less' : ''}${prevLines.size && (!prevLines.has(l.k) || Math.round(prevLines.get(l.k).v) !== Math.round(l.v)) ? ' is-new' : ''}"><span class="cz-r__lab">${l.label}</span><span class="cz-r__dots" aria-hidden="true"></span><span class="cz-r__amt">${l.v < 0 ? '−' : ''}${money.format(Math.abs(Math.round(l.v)))}</span></li>`).join('');
+    prevLines = now;
+    roll($('[data-pp]'), r.pp);
+    roll($('[data-total]'), r.total);
+    roll($('[data-barpp]'), r.pp);
+    const incl = $(`#cz-strings [data-jincl="${CSS.escape(j.id)}"]`);
+    $('[data-incl]').innerHTML = incl ? [...incl.children].slice(0, 7).map((s) => `<li>${s.textContent}</li>`).join('') : '';
+    const d = new Date();
+    $('[data-no]').textContent = `${S('no')} ADR-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${(Math.round(r.total) % 9973).toString().padStart(4, '0')}`;
+    root.dataset.style = r.st.id;
+  }
+
+  /* ---------- controls ---------- */
+  $$('.cz-style').forEach((b) => b.addEventListener('click', () => {
+    state.style = b.dataset.style;
+    $$('.cz-style').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+    $$('.cz-stylepanel').forEach((p) => (p.hidden = p.dataset.panel !== state.style));
+    render();
+  }));
+  $$('[data-season]').forEach((b) => b.addEventListener('click', () => {
+    state.season = b.dataset.season;
+    $$('[data-season]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+    render();
+  }));
+  // arrow keys inside radio groups
+  $$('[role="radiogroup"]').forEach((g) => g.addEventListener('keydown', (e) => {
+    if (!/Arrow(Left|Right|Up|Down)/.test(e.key)) return;
+    const items = $$('[role="radio"]', g), i = items.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    const n = items[(i + (/Left|Up/.test(e.key) ? -1 : 1) + items.length) % items.length];
+    n.focus(); n.click();
+  }));
+  sel.addEventListener('change', () => { state.journey = sel.value; state.removed.clear(); renderActs(); render(); });
+  const limits = { guests: [1, 12], nights: [0, 4] };
+  $$('[data-stepper]').forEach((box) => {
+    const k = box.dataset.stepper, out = $('[data-val]', box);
+    const set = (v) => { state[k] = Math.max(limits[k][0], Math.min(limits[k][1], v)); out.textContent = state[k]; $('[data-dec]', box).disabled = state[k] <= limits[k][0]; $('[data-inc]', box).disabled = state[k] >= limits[k][1]; render(); };
+    $('[data-dec]', box).addEventListener('click', () => set(state[k] - 1));
+    $('[data-inc]', box).addEventListener('click', () => set(state[k] + 1));
+    $('[data-dec]', box).disabled = state[k] <= limits[k][0];
+  });
+  $$('[data-addon]').forEach((cb) => cb.addEventListener('change', () => { cb.checked ? state.addons.add(cb.dataset.addon) : state.addons.delete(cb.dataset.addon); render(); }));
+  $('.cz-form').addEventListener('submit', (e) => e.preventDefault());
+
+  $('[data-print]').addEventListener('click', () => window.print());
+  $('[data-request]').addEventListener('click', () => {
+    const r = compute();
+    const parts = [jTitle(r.j.id), $('[data-rfacts]').textContent.replace(/\s+·\s+/g, ', ')];
+    if (state.nights && !r.j.oneDay) parts.push(`${S('extraNights')}: ${state.nights}`);
+    r.lines.filter((l) => l.k.startsWith('rm-') || l.k.startsWith('add-')).forEach((l) => parts.push(l.label));
+    parts.push(`${S('total')}: ${money.format(Math.round(r.total))} (${S('sample')})`);
+    const nav = document.querySelector('nav.bar a[href*="inquire"]');
+    location.href = (nav ? nav.getAttribute('href') : '/inquire') + '?' + new URLSearchParams({ source: 'customise', brief: `${S('brief')}: ${parts.join(', ')}`, party: String(state.guests) });
+  });
+
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => root.classList.toggle('is-receipt-visible', e.isIntersecting)), { threshold: 0.15 }).observe($('.cz-receipt'));
+
+  renderActs();
+  render();
+})();

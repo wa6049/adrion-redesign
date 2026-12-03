@@ -367,7 +367,7 @@
   if (enquiry) {
     const params = new URLSearchParams(location.search);
     const msg = $('textarea', enquiry);
-    if (msg && params.get('brief') && !msg.value) msg.value = (params.get('source') === 'transfer' ? '' : 'I am interested in: ') + params.get('brief') + '\n\n';
+    if (msg && params.get('brief') && !msg.value) msg.value = (/^(transfer|customise)$/.test(params.get('source') || '') ? '' : 'I am interested in: ') + params.get('brief') + '\n\n';
     const party = $('input[name="party_size"]', enquiry);
     if (party && /^\d+$/.test(params.get('party') || '') && !party.value) party.value = params.get('party');
     enquiry.addEventListener('submit', (e) => {

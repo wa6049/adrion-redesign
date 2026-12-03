@@ -16,7 +16,7 @@ const srv = http.createServer((q, s) => {
 const fontCss = `@font-face{font-family:"Marcellus SC";src:url(http://localhost:4175/__f/marcellus-sc/files/marcellus-sc-latin-ext-400-normal.woff2)}@font-face{font-family:"Marcellus SC";src:url(http://localhost:4175/__f/marcellus-sc/files/marcellus-sc-latin-400-normal.woff2);unicode-range:U+0000-00FF}
 @font-face{font-family:"Schibsted Grotesk";font-weight:100 400;src:url(http://localhost:4175/__f/schibsted-grotesk/files/schibsted-grotesk-latin-400-normal.woff2)}@font-face{font-family:"Schibsted Grotesk";font-weight:500 900;src:url(http://localhost:4175/__f/schibsted-grotesk/files/schibsted-grotesk-latin-500-normal.woff2)}`;
 const ph = (h) => `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h},18%,30%)"/><stop offset="1" stop-color="hsl(${h + 20},14%,12%)"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`;
-const p = process.argv[2] || '/transfers'; const pre = process.argv[3] || 'tp';
+const p = process.argv[2] || '/transfers'; const pre = process.argv[3] || 'tp'; const isTp = p.includes('transfers');
 (async () => {
   const b = await chromium.launch(process.env.PWEXE ? { executablePath: process.env.PWEXE } : {});
   for (const [vp, w, h] of [['d', 1440, 900], ['m', 390, 844]]) {
@@ -34,7 +34,7 @@ const p = process.argv[2] || '/transfers'; const pre = process.argv[3] || 'tp';
     await pg.evaluate(() => { const c = document.querySelector('aside.cookie'); if (c) c.hidden = true; });
     await pg.waitForTimeout(4200);
     await pg.screenshot({ path: path.join(OUT, `${pre}-${vp}-1.png`) });
-    if (vp === 'd') {
+    if (vp === 'd' && isTp) {
       await pg.click('.tp-chip[data-a="spl"][data-b="dbv"]'); await pg.waitForTimeout(3500);
       await pg.screenshot({ path: path.join(OUT, `${pre}-${vp}-2.png`) });
       await pg.click('.tp-chip[data-a="zagAir"]'); await pg.waitForTimeout(3500);
