@@ -15,9 +15,10 @@ const { parseHTML } = require('linkedom');
 const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'dist');
 const ORIGIN = 'https://www.adriondmc.com';
+const { transfersMain } = require('./transfers');
 const IMG_BASE = process.env.IMG_BASE !== undefined ? process.env.IMG_BASE : ORIGIN;
 const VERSION = '2026-10-20';
-const ASSET_V = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets/enhance.css')) + fs.readFileSync(path.join(ROOT, 'assets/site.js'))).digest('hex').slice(0, 10);
+const ASSET_V = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets/enhance.css')) + fs.readFileSync(path.join(ROOT, 'assets/site.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.css'))).digest('hex').slice(0, 10);
 
 const CAP = require(path.join(ROOT, 'source/adrion-capture.json'));
 const { REGIONS, THEMES, PLACE, MOMENT, NAMED, EXCLUDE, COORDS } = require(path.join(ROOT, 'data/places.js'));
@@ -518,13 +519,8 @@ function upgradeFleet(doc) {
 }
 
 function upgradeTransfers(doc) {
-  const header = doc.querySelector('main .page-header');
-  const art = doc.querySelector('main article.prose');
-  if (art) art.insertBefore(frag(doc, figure('/img/fleet/v-class-square-transfer.webp', 'A Mercedes V-Class transfer', { wide: true })), art.firstChild);
-  const h2s = [...doc.querySelectorAll('main article.prose > h2')];
-  split(doc, h2s.find((h) => /vehicles/i.test(text(h))), '/img/fleet/e-class-dusk-lake.webp', 'The Mercedes E-Class at dusk', false);
-  split(doc, h2s.find((h) => /drivers/i.test(text(h))), '/img/fleet/e-class-cabin-detail.webp', 'Inside the E-Class', true);
-  split(doc, h2s.find((h) => /logistics/i.test(text(h))), '/img/moments/boat-2.webp', 'On the water', false);
+  const landPaths = [...D('/destinations').querySelectorAll('.map-holder svg path.region')].map((p) => p.getAttribute('d'));
+  doc.querySelector('#main-content').innerHTML = transfersMain({ landPaths, img, esc, assetV: ASSET_V });
 }
 
 function upgradeCharter(doc) {
@@ -871,7 +867,7 @@ if (PENDING.size) console.log('Legal pages waiting for company data: ' + [...PEN
 }
 /* CSS + JS assets (original stylesheets kept at their original paths) */
 for (const f of CSS_FILES) write(path.join(OUT, f.url), f.css);
-for (const f of ['enhance.css', 'site.js']) fs.copyFileSync(path.join(ROOT, 'assets', f), (fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true }), path.join(OUT, 'assets', f)));
+for (const f of ['enhance.css', 'site.js', 'transfers.css', 'transfers.js']) fs.copyFileSync(path.join(ROOT, 'assets', f), (fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true }), path.join(OUT, 'assets', f)));
 /* sitemap + robots */
 write(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${written.map((p) => `<url><loc>${ORIGIN}${p === '/' ? '/' : p}</loc><lastmod>${VERSION}</lastmod>${p === '/gallery' ? GALLERY.slice(0, 200).map((g) => `<image:image><image:loc>${esc(fullUrl(g.src))}</image:loc></image:image>`).join('') : ''}</url>`).join('\n')}\n</urlset>\n`);
 write(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
