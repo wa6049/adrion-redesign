@@ -173,6 +173,11 @@
     location.href = (nav ? nav.getAttribute('href') : '/inquire') + '?' + new URLSearchParams({ source: 'customise', brief: `${S('brief')}: ${parts.join(', ')}`, party: String(state.guests) });
   });
 
+  // print the receipt in once, the first time the printer is on screen
+  root.classList.add('cz--js');
+  const printNow = () => root.classList.add('cz--printed');
+  if (reduce.matches || !('IntersectionObserver' in window)) printNow();
+  else { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { printNow(); io.disconnect(); } }, { threshold: 0.4 }); io.observe($('.cz-slot')); }
   if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => root.classList.toggle('is-receipt-visible', e.isIntersecting)), { threshold: 0.15 }).observe($('.cz-receipt'));
 
   renderActs();

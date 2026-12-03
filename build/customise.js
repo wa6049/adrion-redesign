@@ -96,12 +96,13 @@ function customiseMain({ journeys, D, durationOf, text, img, esc, assetV, region
   return `
 <link rel="stylesheet" href="/assets/customise.css?v=${assetV}">
 <main class="cz" id="journey-calculator">
-  <header class="cz-head">
-    <h1 class="cz-title">Shape your journey</h1>
-    <p class="cz-lede">Every Adrion journey can be changed. Run it without bikes, at a slower pace, with other activities or hosts. Start from one of our journeys, adjust it, and watch the price change as you go.</p>
-  </header>
 
   <div class="cz-grid">
+    <div class="cz-main">
+    <header class="cz-head">
+    <h1 class="cz-title">Shape your journey</h1>
+    <p class="cz-lede">Every Adrion journey can be changed. Run it without bikes, at a slower pace, with other activities or hosts. Start from one of our journeys, adjust it, and watch the price change as you go.</p>
+    </header>
     <form class="cz-form" novalidate aria-label="Customise a journey">
       <section class="cz-sec" aria-labelledby="cz-style-h">
         <h2 class="cz-sec__title" id="cz-style-h">Choose a style</h2>
@@ -148,8 +149,11 @@ function customiseMain({ journeys, D, durationOf, text, img, esc, assetV, region
         <ul class="cz-list">${addons}</ul>
       </section>
     </form>
+    </div>
 
     <aside class="cz-side" id="cz-estimate" aria-label="Your estimate">
+      <div class="cz-slot" aria-hidden="true"></div>
+      <div class="cz-feed">
       <div class="cz-receipt">
         <div class="cz-r__paper">
           <header class="cz-r__head">
@@ -173,6 +177,7 @@ function customiseMain({ journeys, D, durationOf, text, img, esc, assetV, region
           <div class="cz-r__barcode" aria-hidden="true" data-barcode></div>
           <p class="cz-r__thanks">Thank you</p>
         </div>
+      </div>
       </div>
       <div class="cz-actions">
         <button type="button" class="cz-request" data-request>Request this journey</button>

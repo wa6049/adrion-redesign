@@ -9,7 +9,7 @@ const INTERESTS = [
 ];
 const LENGTHS = [['any', 'Any length'], ['1', 'One day'], ['2-4', '2 to 4 days'], ['5-7', '5 to 7 days'], ['8+', '8 days or more']];
 
-function finderMain({ journeys, D, durationOf, journeyCard, TIER, REGIONS, esc }) {
+function finderMain({ journeys, D, durationOf, journeyCard, TIER, REGIONS, esc, img, REGION_IMG }) {
   const list = Object.values(journeys).filter((j) => /€/.test(j.price || '') || j.group === 'One-day');
   const order = (j) => (j.group === 'One-day' ? 2 : TIER[j.path] === 'signature' ? 0 : 1);
   list.sort((a, b) => order(a) - order(b) || (a.region || '').localeCompare(b.region || '') || (a.cardTitle || a.title).localeCompare(b.cardTitle || b.title));
@@ -31,10 +31,10 @@ function finderMain({ journeys, D, durationOf, journeyCard, TIER, REGIONS, esc }
     <h1 class="jf-title">Journeys and day tours</h1>
     <p class="jf-lede">Every journey is private and can be changed. Filter by region, length or what you love doing, then open a journey or shape your own.</p>
   </header>
+  <div class="jf-regions" role="group" aria-label="Region">${Object.entries(REGIONS).map(([k, r]) => `<button type="button" class="jf-region" data-f="region" data-v="${k}" aria-pressed="false"><span class="jf-region__img">${img(REGION_IMG[k], { alt: '', sizes: '(max-width: 620px) 46vw, 16vw' })}</span><span class="jf-region__name">${esc(r.short)}</span><span class="jf-region__n">${list.filter((j) => j.region === k).length}</span></button>`).join('')}</div>
   <form class="jf-filters" aria-label="Filter journeys" novalidate>
     <div class="jf-row">
       <div class="jf-seg" role="group" aria-label="Type">${pill('type', 'all', 'All', true)}${pill('type', 'multi', 'Multi-day', false)}${pill('type', 'day', 'Day tours', false)}</div>
-      <label class="jf-select"><span class="jf-sr">Region</span><select name="region"><option value="">All regions</option>${Object.entries(REGIONS).map(([k, r]) => `<option value="${k}">${esc(r.short)}</option>`).join('')}</select></label>
       <label class="jf-select"><span class="jf-sr">Length</span><select name="len">${LENGTHS.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
       <div class="jf-seg" role="group" aria-label="Style">${pill('tier', 'any', 'Any style', true)}${pill('tier', 'signature', 'Signature', false)}${pill('tier', 'classic', 'Classic', false)}</div>
     </div>

@@ -33,3 +33,24 @@
   .jf-row--ints { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--gutter, 22px)); padding: 2px var(--gutter, 22px); scrollbar-width: none; }
   .jf-row--ints .jf-pill { flex: none; }
 }
+/* region photos: the opening of the page and the region filter in one */
+.jf-regions { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 0 0 26px; }
+.jf-region { position: relative; display: block; padding: 0; border: 0; border-radius: 8px; overflow: hidden; aspect-ratio: 3 / 4; background: #151515; cursor: pointer; text-align: left; color: #faf7f0; font: inherit; transition: opacity 0.35s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.jf-region__img, .jf-region__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.jf-region__img img { transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s; }
+.jf-region::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5, 5, 5, 0.86), rgba(5, 5, 5, 0.05) 55%); }
+.jf-region__name { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 14px; font-family: var(--font-display); font-size: clamp(16px, 1.35vw, 19px); line-height: 1.15; }
+.jf-region__n { position: absolute; z-index: 1; top: 12px; right: 12px; min-width: 26px; padding: 3px 7px; border-radius: 999px; background: rgba(5, 5, 5, 0.6); font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+.jf-region:hover .jf-region__img img { transform: scale(1.05); }
+.jf-region[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #d4af37; }
+.jf-region[aria-pressed="true"] .jf-region__name { color: #d4af37; }
+.jf-region[aria-pressed="true"]::before { content: ""; position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 3px; background: #d4af37; }
+.jf-regions.has-pick .jf-region[aria-pressed="false"] { opacity: 0.42; }
+.jf-regions.has-pick .jf-region[aria-pressed="false"] img { filter: grayscale(0.7); }
+.jf-region:focus-visible { outline: 2px solid #d4af37; outline-offset: 3px; }
+@media (max-width: 900px) { .jf-regions { grid-template-columns: repeat(3, minmax(0, 1fr)); } .jf-region { aspect-ratio: 4 / 3; } }
+@media (max-width: 620px) {
+  .jf-regions { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 0 22px; scrollbar-width: none; }
+  .jf-region { flex: 0 0 42vw; aspect-ratio: 3 / 4; scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) { .jf-region, .jf-region__img img { transition: none; } }

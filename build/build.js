@@ -208,7 +208,7 @@ function journeyCard(j, { tall = false } = {}) {
   const r = j.region ? REGIONS[j.region].short : '';
   const t = TIER[j.path] || '';
   return `<li><a class="ax-card${tall ? ' ax-card--tall' : ''}${t ? ' ax-card--' + t : ''}" href="${j.path}"><span class="ax-media ax-card__media">${img(j.slides[0], { alt: '', sizes: '(max-width: 620px) 100vw, (max-width: 900px) 50vw, 33vw' })}${tierMark(t)}</span>`
-    + `<span class="ax-card__kicker">${esc([r, durationOf(j)].filter(Boolean).join(' · '))}</span><span class="ax-card__title">${esc(j.cardTitle || j.title)}</span>`
+    + `<span class="ax-card__kicker">${[r, durationOf(j)].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join('')}</span><span class="ax-card__title">${esc(j.cardTitle || j.title)}</span>`
     + `<span class="ax-card__meta"><span>${esc(shortPrice(j))}</span><span class="ax-arrow" aria-hidden="true">→</span></span></a></li>`;
 }
 function figure(src, caption, { wide = false, credit = '' } = {}) {
@@ -274,11 +274,11 @@ function common(doc, p) {
   // Customise (Tomislav: a Customisation entry in the main menu), placed after Destinations
   const navDest = doc.querySelector('nav.bar .nav a[href="/destinations"]');
   if (navDest && !doc.querySelector('nav.bar .nav a[href="/customise"]')) {
-    const c = navDest.cloneNode(true); c.classList.remove('active'); c.removeAttribute('aria-current'); c.setAttribute('href', '/customise'); c.textContent = 'Customise';
+    const c = navDest.cloneNode(true); c.classList.remove('active'); c.removeAttribute('aria-current'); c.setAttribute('href', '/customise'); c.textContent = 'Customisation';
     navDest.parentNode.insertBefore(c, navDest.nextSibling);
   }
   const ovDest = [...doc.querySelectorAll('.overlay__list li')].find((li) => li.querySelector('a[href="/destinations"]'));
-  if (ovDest) { const li = ovDest.cloneNode(true); const a = li.querySelector('a'); a.setAttribute('href', '/customise'); a.textContent = 'Customise'; ovDest.parentNode.insertBefore(li, ovDest.nextSibling); }
+  if (ovDest) { const li = ovDest.cloneNode(true); const a = li.querySelector('a'); a.setAttribute('href', '/customise'); a.textContent = 'Customisation'; ovDest.parentNode.insertBefore(li, ovDest.nextSibling); }
   const footDest = [...doc.querySelectorAll('footer a')].find((a) => a.getAttribute('href') === '/destinations');
   if (footDest) { const c = footDest.cloneNode(true); c.setAttribute('href', '/customise'); c.textContent = 'Customise your journey'; footDest.parentNode.insertBefore(c, footDest.nextSibling); const f = footDest.cloneNode(true); f.setAttribute('href', '/journeys'); f.textContent = 'Journeys and day tours'; footDest.parentNode.insertBefore(f, footDest.nextSibling); }
   const footJournal = [...doc.querySelectorAll('footer a')].find((a) => a.getAttribute('href') === '/journal');
@@ -445,7 +445,7 @@ function upgradeDestinations(doc, ld) {
   }
   const explorer = doc.querySelector('section.explorer');
   if (explorer) {
-    const cards = REGION_SLUGS.map((s, i) => `<li><a class="ax-card ax-region-card" href="/destinations/${s}"><span class="ax-media ax-card__media">${img(REGION_IMG[s], { alt: '', sizes: '(max-width: 620px) 100vw, (max-width: 900px) 50vw, 33vw' })}</span><span class="ax-idx">0${i + 1}</span><span class="ax-card__title">${esc(REGIONS[s].name)}</span><span class="ax-card__meta"><span>${esc(region[s].kicker)}</span><span class="ax-arrow" aria-hidden="true">→</span></span><span class="ax-card__kicker">${regionCount(s)} journeys</span></a></li>`).join('');
+    const cards = REGION_SLUGS.map((s, i) => `<li><a class="ax-card ax-region-card" href="/destinations/${s}"><span class="ax-media ax-card__media">${img(REGION_IMG[s], { alt: '', sizes: '(max-width: 620px) 100vw, (max-width: 900px) 50vw, 33vw' })}</span><span class="ax-card__title">${esc(REGIONS[s].name)}</span><span class="ax-card__meta"><span>${esc(region[s].kicker)}</span><span class="ax-arrow" aria-hidden="true">→</span></span><span class="ax-card__kicker">${regionCount(s)} journeys</span></a></li>`).join('');
     insertAfter(doc, explorer, `<section class="ax-regions-grid" aria-labelledby="regions-h"><h2 id="regions-h" class="ax-kicker" style="font-family:var(--font-body);font-variant-caps:normal">Or browse the six regions</h2><ul class="ax-cards ax-cards--3 ax-reveal">${cards}</ul></section>`);
   }
   ld.push(crumbs([['Home', '/'], ['Destinations', '/destinations']]));
@@ -602,23 +602,23 @@ function upgradeCharter(doc) {
   if (tw) {
     const h = tw.querySelector('.twoways__title'); if (h) h.textContent = 'Three ways to experience Croatia by sea';
     const grid = tw.querySelector('.twoways__grid');
-    const idxCls = (tw.querySelector('.way__idx') || { getAttribute: () => '' }).getAttribute('class') || 'way__idx';
     const bodyCls = (tw.querySelector('.way__body') || { getAttribute: () => '' }).getAttribute('class') || 'way__body';
-    tw.querySelectorAll('.way__idx').forEach((el, i) => { el.textContent = '0' + (i + 2); });
-    if (grid) grid.insertBefore(frag(doc, `<div class="way ax-way--signature"><span class="ax-media ax-waymedia">${img('/img/moments/yacht-3.webp', { alt: 'A private yacht chosen by Adrion', sizes: '(max-width: 760px) 100vw, 380px' })}${tierMark('signature')}</span><span class="${idxCls}">01</span> <h3 class="way__name">Adrion Signature charter</h3> <p class="${bodyCls}">A boat we choose ourselves, with a crew we know, a route planned around your days and Adrion looking after everything ashore. Book it on its own, or add it to any journey.</p><p class="ax-way__status"><mark class="ax-pending">In preparation</mark> <a href="/inquire?source=charter-signature">Ask about Signature charters</a></p></div>`), grid.firstChild);
+    if (grid) grid.insertBefore(frag(doc, `<div class="way ax-way--signature"><span class="ax-media ax-waymedia">${img('/img/moments/yacht-3.webp', { alt: 'A private yacht chosen by Adrion', sizes: '(max-width: 760px) 100vw, 380px' })}${tierMark('signature')}</span><h3 class="way__name">Adrion Signature charter</h3> <p class="${bodyCls}">A boat we choose ourselves, with a crew we know, a route planned around your days and Adrion looking after everything ashore. Book it on its own, or add it to any journey.</p><p class="ax-way__status"><mark class="ax-pending">In preparation</mark> <a href="/inquire?source=charter-signature">Ask about Signature charters</a></p></div>`), grid.firstChild);
     grid.classList.add('ax-ways3');
   }
   const searchH2 = [...doc.querySelectorAll('main article.prose > h2')].find((x) => /search/i.test(text(x)));
   if (searchH2) {
     const P = '<mark class="ax-pending">Pending</mark>';
-    insertBefore(doc, searchH2.previousElementSibling && searchH2.previousElementSibling.classList.contains('ax-bleed') ? searchH2.previousElementSibling : searchH2, `<section class="ax-whobook ax-reveal" aria-labelledby="whobook-h"><h2 id="whobook-h">Who you book with</h2><p class="ax-whobook__lede">Before you commit, your offer names the provider, Adrion's role and the terms for that boat.</p><div class="ax-whobook__scroll"><table><thead><tr><th scope="col"><span class="ax-sr">Question</span></th><th scope="col">Adrion Signature charter</th><th scope="col">Any boat from the live search</th></tr></thead><tbody>`
-      + `<tr><th scope="row">Who chooses the boat</th><td>Adrion, from operators we work with</td><td>You, from the charter fleet</td></tr>`
-      + `<tr><th scope="row">Who provides it</th><td>The boat's operator, named in your offer</td><td>The charter company that owns the boat, named in each result and offer. The search tool comes from Booking Manager, which is not the provider.</td></tr>`
-      + `<tr><th scope="row">Who you book with and pay</th><td>${P}</td><td>${P}</td></tr>`
-      + `<tr><th scope="row">Listed in your offer</th><td colspan="2">Security deposit and how it is returned, fuel, crew, berths, final cleaning, tourist tax and the APA (advance for fuel, food and harbour fees), wherever they apply</td></tr>`
-      + `<tr><th scope="row">How to start</th><td><a href="/inquire?source=charter-signature">Enquire About a Charter</a></td><td>Search below</td></tr>`
-      + `</tbody></table></div></section>`);
+    const pass = (cls, kind, name, rows, stubLabel, stubAction) => `<article class="ax-pass ${cls}"><div class="ax-pass__main"><p class="ax-pass__top"><span class="ax-pass__brand">Adrion</span><span class="ax-pass__kind">${kind}</span></p><h3 class="ax-pass__name">${name}</h3><dl class="ax-pass__rows">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div><div class="ax-pass__stub"><span class="ax-pass__stublabel">${stubLabel}</span>${stubAction}</div></article>`;
+    insertBefore(doc, searchH2.previousElementSibling && searchH2.previousElementSibling.classList.contains('ax-bleed') ? searchH2.previousElementSibling : searchH2, `<section class="ax-whobook ax-reveal" aria-labelledby="whobook-h"><h2 id="whobook-h">Who you book with</h2><p class="ax-whobook__lede">Before you commit, your offer names the provider, Adrion's role and the terms for that boat.</p><div class="ax-passes">`
+      + pass('ax-pass--signature', 'Signature', 'Adrion Signature charter', [['Chosen by', 'Adrion, from operators we work with'], ['Provided by', "The boat's operator, named in your offer"], ['Book and pay with', P]], 'Start here', '<a href="/inquire?source=charter-signature">Enquire About a Charter</a>')
+      + pass('ax-pass--fleet', 'Live search', 'Any boat from the charter fleet', [['Chosen by', 'You, from the charter fleet'], ['Provided by', 'The charter company that owns the boat, named in each result and offer. The search tool comes from Booking Manager, which is not the provider.'], ['Book and pay with', P]], 'Start here', '<a href="#search-h">Search below</a>')
+      + `</div><p class="ax-whobook__offer"><span>Listed in your offer</span> Security deposit and how it is returned, fuel, crew, berths, final cleaning, tourist tax and the APA (advance for fuel, food and harbour fees), wherever they apply</p></section>`);
+    if (!searchH2.id) searchH2.id = 'search-h';
   }
+  // the three ways are not steps, so no 01 / 02 / 03
+  doc.querySelectorAll('section.twoways .way__idx').forEach((el) => el.remove());
+  const pbg = doc.querySelector('main .page-bg'); if (pbg) pbg.classList.add('ax-drift');
   if (form) form.insertAdjacentHTML('afterend', `<div class="ax-mapgate ax-bmgate" hidden><p>${esc(UI.embed[3])}</p><button type="button" data-bm-load>${esc(UI.embed[1])}</button><a href="/inquire?source=charter-search">${esc(UI.embed[4])}</a></div>`);
   const note = doc.querySelector('main p.note');
   if (note) note.insertAdjacentHTML('afterend', `<p class="ax-charter-cta"><a class="ax-btn-gold" href="/inquire?source=charter">${esc(UI.cta.Charter)}</a></p>`);
@@ -938,7 +938,7 @@ if (PENDING.size) console.log('Legal pages waiting for company data: ' + [...PEN
   const desc = 'All private Adrion journeys and day tours in Croatia in one place. Filter by region, length, style and interests such as cycling, wine, sailing, adventure and archaeology.';
   const metas = [`<meta name="description" content="${esc(desc)}">`, `<meta property="og:title" content="${esc(title)}">`, `<meta property="og:description" content="${esc(desc)}">`, `<meta property="og:url" content="${ORIGIN}/journeys">`, '<meta property="og:type" content="website">', '<meta property="og:locale" content="en_US">', '<meta name="theme-color" content="#0a0a0a">'];
   const links = CAP.pages['/fleet'].head.links.filter((l) => !/alternate|canonical/.test(l)).concat([`<link rel="canonical" href="${ORIGIN}/journeys">`]);
-  const main = finderMain({ journeys, D, durationOf, journeyCard, TIER, REGIONS, esc }).split('__V__').join(ASSET_V);
+  const main = finderMain({ journeys, D, durationOf, journeyCard, TIER, REGIONS, esc, img, REGION_IMG }).split('__V__').join(ASSET_V);
   write(path.join(OUT, 'journeys/index.html'), render('/journeys', shell, { main, title, metas, links, ld: [crumbs([['Home', '/'], ['Destinations', '/destinations'], ['Journeys and day tours', '/journeys']])], as: '/journeys' }));
   written.push('/journeys');
 }
