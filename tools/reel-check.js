@@ -14,7 +14,7 @@ const VPS = [
 ];
 const svg = (n) => `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1067"><rect width="100%" height="100%" fill="hsl(${(n * 47) % 360},30%,35%)"/></svg>`;
 (async () => {
-  const b = await chromium.launch(); const report = [];
+  const b = await chromium.launch(process.env.PWEXE ? { executablePath: process.env.PWEXE } : {}); const report = [];
   for (const [name, W, H] of VPS) {
     const ctx = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, hasTouch: W < 1100 && H > W });
     let n = 0;

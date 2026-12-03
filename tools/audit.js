@@ -22,7 +22,7 @@ const pages = [];
 pages.forEach((p, i) => { if (p === '/') return; pages[i] = p.replace(/\/$/, ''); });
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PWEXE ? { executablePath: process.env.PWEXE } : {});
   const report = { pages: pages.length, brokenLinks: [], axe: {}, overflow: [], jsErrors: [], headings: [], meta: [] };
   const known = new Set(pages.map((p) => (p === '' ? '/' : p)));
   for (const vp of [{ name: 'desktop', width: 1440, height: 900 }, { name: 'mobile', width: 375, height: 812 }]) {

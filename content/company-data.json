@@ -1,0 +1,41 @@
+{
+  "hr": {
+    "telefon": null,
+    "radno_vrijeme": null,
+    "telefaks": null,
+    "voditelj": null,
+    "uplata_kapitala": null,
+    "ostali_racuni": null,
+    "fotografska_prava": null,
+    "tehnicki_primatelji": null,
+    "rokovi_obrade": null,
+    "medunarodni_prijenosi": null,
+    "popis_tehnologija": null
+  },
+  "en": {
+    "telefon": null,
+    "radno_vrijeme": null,
+    "telefaks": null,
+    "voditelj": null,
+    "uplata_kapitala": null,
+    "ostali_racuni": null,
+    "fotografska_prava": null,
+    "tehnicki_primatelji": null,
+    "rokovi_obrade": null,
+    "medunarodni_prijenosi": null,
+    "popis_tehnologija": null
+  },
+  "de": {
+    "telefon": null,
+    "radno_vrijeme": null,
+    "telefaks": null,
+    "voditelj": null,
+    "uplata_kapitala": null,
+    "ostali_racuni": null,
+    "fotografska_prava": null,
+    "tehnicki_primatelji": null,
+    "rokovi_obrade": null,
+    "medunarodni_prijenosi": null,
+    "popis_tehnologija": null
+  }
+}

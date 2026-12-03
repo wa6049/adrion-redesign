@@ -4,7 +4,7 @@ const DIST = path.join(__dirname, '..', 'dist'); const T = { '.html': 'text/html
 const srv = http.createServer((q, s) => { let f = path.join(DIST, decodeURIComponent(q.url.split('?')[0])); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); if (!fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s); }).listen(4175);
 const ok = (name, cond) => console.log((cond ? 'PASS ' : 'FAIL ') + name);
 (async () => {
-  const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
+  const b = await chromium.launch(process.env.PWEXE ? { executablePath: process.env.PWEXE } : {}); const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
   await ctx.route(/^https?:\/\/(?!localhost)/, (r) => r.fulfill({ status: 200, contentType: r.request().resourceType() === 'image' ? 'image/gif' : 'text/plain', body: r.request().resourceType() === 'image' ? Buffer.from('R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', 'base64') : '' }));
   const pg = await ctx.newPage(); const errs = []; pg.on('pageerror', (e) => errs.push(e.message));
   const U = 'http://localhost:4175';

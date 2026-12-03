@@ -1,0 +1,1025 @@
+{
+  "hr": {
+    "impressum": {
+      "title": "Podaci o turističkoj agenciji",
+      "blocks": [
+        [
+          "h",
+          "Društvo i kontakt"
+        ],
+        [
+          "p",
+          "Adrion custom travel agency d.o.o. za turizam i usluge, turistička agencija. Sjedište i adresa prostora evidentiranog pri Ministarstvu turizma i sporta su Radnička cesta 80, 10000 Zagreb, Hrvatska. E-pošta je [info@adriondmc.com](mailto:info@adriondmc.com)."
+        ],
+        [
+          "p",
+          "Telefon za izravan kontakt: {{telefon}}. Radno vrijeme za rad s korisnicima po hrvatskom vremenu: {{radno_vrijeme}}. Telefaks: {{telefaks}}."
+        ],
+        [
+          "h",
+          "Upis i odgovorne osobe"
+        ],
+        [
+          "p",
+          "Trgovački sud u Zagrebu, MBS 081647079. OIB društva 85095965318. PDV identifikacijski broj HR85095965318. Direktor je Luka Pio Vajs. Voditelj poslova turističke agencije: {{voditelj}}."
+        ],
+        [
+          "p",
+          "Temeljni kapital iznosi 2.600,00 EUR. {{uplata_kapitala}} Banka je Erste&Steiermärkische Bank d.d., Jadranski trg 3A, 51000 Rijeka. Poslovni račun društva je HR78 2402 0061 1012 8259 5. {{ostali_racuni}}"
+        ],
+        [
+          "p",
+          "Adrion je evidentiran pod rednim brojem 1847 u [Popisu turističkih agencija Ministarstva turizma i sporta](https://appl.mint.hr/upisnik-turistickih-agencija/popis-turistickih-agencija/8). Registarski podaci dostupni su i u [Sudskom registru](https://sudreg.pravosudje.hr/ords/r/esudreg/public/podaci-o-poslovnom-subjektu?p28_sbt_mbs=081647079)."
+        ],
+        [
+          "h",
+          "Uloga agencije i nadzor"
+        ],
+        [
+          "p",
+          "Za paket-aranžmane koje sastavlja i prodaje kao organizator, Adrion odgovara za izvršenje cjelokupnog paketa. Pri prodaji aranžmana drugog organizatora ili posredovanju pri rezervaciji pojedine usluge u ponudi navodi ime ugovornog pružatelja, svoju ulogu i primjenjive uvjete. Za uslugu koju sam pruža odgovara kao ugovorni pružatelj."
+        ],
+        [
+          "p",
+          "Nadzor nad pružanjem usluga turističke agencije obavlja turistička inspekcija Državnog inspektorata Republike Hrvatske, Šubićeva 29, 10000 Zagreb. [Podnošenje prijave Inspektoratu](https://dirh.gov.hr/podnosenje-prijava/83). [Pisani prigovor Adrionu](@complaints)."
+        ],
+        [
+          "h",
+          "Fotografije"
+        ],
+        [
+          "p",
+          "{{fotografska_prava}}"
+        ]
+      ]
+    },
+    "complaints": {
+      "title": "Pisani prigovor",
+      "blocks": [
+        [
+          "p",
+          "Pisani prigovor možete poslati e-poštom na [info@adriondmc.com](mailto:info@adriondmc.com) ili poštom na Adrion custom travel agency d.o.o., Radnička cesta 80, 10000 Zagreb, Hrvatska. Prigovor možete predati i u poslovnim prostorijama agencije. Za informacije o osobnoj predaji možete nam se javiti e-poštom."
+        ],
+        [
+          "p",
+          "Navedite na koju se uslugu prigovor odnosi i adresu za odgovor. Ako imate broj rezervacije, možete ga dodati kako bismo lakše pronašli podatke. Primitak ćemo bez odgađanja potvrditi pisanim putem. Pisano ćemo odgovoriti u roku od 15 dana od primitka i izjasniti se prihvaćamo li osnovanost prigovora."
+        ],
+        [
+          "p",
+          "Ako tijekom putovanja uočite odstupanje od ugovorenog paketa, javite se bez nepotrebnog odgađanja na kontakt iz putne dokumentacije kako bismo mogli otkloniti problem. Prigovor ili zahtjev vezan za paket možete predati i prodavatelju preko kojeg ste ga kupili."
+        ],
+        [
+          "h",
+          "Ako spor ostane otvoren"
+        ],
+        [
+          "p",
+          "U odgovoru na neriješeni prigovor obavijestit ćemo vas o nadležnom tijelu i mogućnosti izvansudskog rješavanja spora te o tome hoćemo li sudjelovati. Informacije o medijaciji pruža [Centar za mirenje pri Hrvatskoj gospodarskoj komori](https://www.hgk.hr/centar-za-mirenje/o-centru-za-mirenje), Rooseveltov trg 2, 10000 Zagreb. [Službeni popis tijela za rješavanje potrošačkih sporova](https://szp.hr/imate-potrosacki-spor/alternativno-izvansudsko-rjesavanje-sporova-adr). Svoja prava možete ostvarivati i pred nadležnim sudom."
+        ]
+      ]
+    },
+    "terms": {
+      "title": "Opći uvjeti poslovanja",
+      "blocks": [
+        [
+          "h",
+          "S kim ugovarate"
+        ],
+        [
+          "p",
+          "Ovi se uvjeti primjenjuju na usluge koje Adrion custom travel agency d.o.o., Radnička cesta 80, 10000 Zagreb, pruža ili organizira te na Adrionovo posredovanje. Uz svaku ponudu navodimo tko je vaš ugovorni partner, tko prima uplatu i kako nas možete kontaktirati. [Podaci o agenciji](@impressum)."
+        ],
+        [
+          "p",
+          "Ako kod nas kupujete paket koji organizira Adrion, odgovaramo za sve ugovorene usluge, uključujući one koje izvršavaju naši partneri. Za paket drugog organizatora prije rezervacije dajemo njegove podatke i uvjete na jeziku ponude te na hrvatskom. Za samostalni transfer, plovilo ili smještaj prije odluke prikazujemo pružatelja, našu ulogu i uvjete konkretne usluge. Vaša zakonska prava ovise i o načinu na koji su usluge odabrane, povezane i kupljene."
+        ],
+        [
+          "h",
+          "Od upita do rezervacije"
+        ],
+        [
+          "p",
+          "Upit je besplatan. Na temelju vaših želja možemo poslati prijedlog programa i okvirnu cijenu. Kad želite nastaviti, javite nam da pripremimo konačnu ponudu. Za Adrionov paket ugovor nastaje kada pravodobno primimo vaš izričit prihvat konačne ponude određene brojem i verzijom. Potom e-poštom dobivate ugovor ili njegovu potvrdu i upute za uplatu. Za pojedinačnu uslugu ili paket drugog organizatora način ugovaranja navodimo u konkretnoj ponudi."
+        ],
+        [
+          "h",
+          "Cijena i plaćanje"
+        ],
+        [
+          "p",
+          "U konačnoj ponudi prije prihvata vidite ukupnu cijenu za svoju grupu, točan iznos i postotak predujma, ostatak te datum i način svake uplate. Ako je doplata predviđena na dan početka putovanja, navodimo i točno vrijeme s vremenskom zonom. Za uplatu koristite podatke iz svoje potvrđene rezervacije."
+        ],
+        [
+          "p",
+          "Cijene su u eurima. Uz početnu cijenu navodimo obračunsku jedinicu i uvjete na koje se odnosi. U ponudi iskazujemo ukupan iznos za vaš odabir, s porezima i izračunljivim obveznim davanjima, uključene usluge i iznos koji se plaća danas. Ako se pojedini dodatni trošak unaprijed ne može razumno izračunati, navodimo njegovu vrstu. Dodatne opcije naplaćuju se uz vaš izričit odabir."
+        ],
+        [
+          "p",
+          "U ponudi navodimo prihvaćene načine plaćanja, iznos ili postotak predujma, rokove i iznose preostalih uplata te primatelja. Kod chartera izdvajamo, prema ponudi, sigurnosni polog i povrat, gorivo, posadu, vez, završno čišćenje i druge naknade. Kod smještaja i transfera navodimo primjenjive pristojbe i doplate prije prihvata."
+        ],
+        [
+          "p",
+          "Na obvezne predujmove potrošača s rokom ispunjenja usluge duljim od 30 dana, kada se primjenjuje članak 14. hrvatskog Zakona o zaštiti potrošača, nakon ispunjenja usluge obračunavamo i isplaćujemo kamatu prema tom članku."
+        ],
+        [
+          "h",
+          "Izleti i paket-aranžmani"
+        ],
+        [
+          "p",
+          "Prije rezervacije izleta koji organiziramo dobivate odredište, plan, cijenu, broj obroka, podatke o prijevozu, uplatama i minimalnom broju putnika te roku otkaza. Za izlet u inozemstvo navodimo potrebne formalnosti. Kod paketa prije nego što vas ponuda obveže dobivate propisani obrazac, program i bitne značajke usluga, uvjete plaćanja, informacije o putnim ispravama i zdravstvenim formalnostima, otkazu i osiguranju. Na upit dajemo precizne informacije o prikladnosti za vaše potrebe smanjene pokretljivosti."
+        ],
+        [
+          "h",
+          "Aktivni izleti"
+        ],
+        [
+          "p",
+          "Za aktivnosti aktivnog i pustolovnog turizma u ponudi navodimo tko izvodi aktivnost i uvjete sudjelovanja. Prije početka pružatelj daje pisane i usmene informacije o rizicima, sigurnosnim postupcima i upotrebi opreme. Na raspolaganju su informacije o uvjetima osiguranja sudionika od posljedica nesretnog slučaja."
+        ],
+        [
+          "h",
+          "Promjene i prijenos paketa"
+        ],
+        [
+          "p",
+          "O važnoj promjeni prije početka paketa obavijestit ćemo vas na trajnom nosaču. Ako zakon dopušta raskid zbog promjene, možete prihvatiti promjenu ili raskinuti bez naknade u ostavljenom razumnom roku. Ako je ponuđeno zamjensko putovanje, možete ga prihvatiti. Za prihvaćenu ponudu slabije kvalitete ili vrijednosti pripada odgovarajuće sniženje cijene."
+        ],
+        [
+          "p",
+          "Promjena cijene nakon sklapanja moguća je samo ako ugovor predviđa način izračuna i obostranu korekciju za zakonom dopuštene promjene cijene goriva ili energije, poreza ili naknada trećih osoba odnosno tečaja. Obrazloženo povećanje s izračunom mora biti dostavljeno na trajnom nosaču najkasnije 20 dana prije početka. Kod povećanja većeg od 8 % primjenjuju se prava putnika kod bitne izmjene."
+        ],
+        [
+          "p",
+          "Ugovor o paketu možete prenijeti na osobu koja ispunjava uvjete za putovanje. Obavijestite nas na trajnom nosaču u razumnom roku. Obavijest najmanje sedam dana prije početka smatra se pravodobnom. Dostavit ćemo dokaz stvarnih troškova. Za preostalu cijenu i opravdane troškove prijenosa odgovaraju oba putnika."
+        ],
+        [
+          "h",
+          "Tijekom putovanja"
+        ],
+        [
+          "p",
+          "Ako usluga odstupa od ugovora, javite nam se čim to okolnosti dopuštaju. Kad za to postoje zakonski uvjeti, organiziramo otklanjanje problema, zamjenske usluge ili povrat nužnih troškova. Putnik zadržava prava na pomoć, sniženje cijene, naknadu štete i raskid kada su za njih ispunjeni uvjeti. Kontakt za pomoć tijekom putovanja nalazi se u potvrdi ugovora."
+        ],
+        [
+          "p",
+          "[Otkazivanje i povrat](@cancellation) · [Zaštita putnika](@travel-protection) · [Pisani prigovor](@complaints). Na ugovor se primjenjuje hrvatsko pravo uz obveznu zaštitu potrošača i nadležnost suda koja putniku pripada prema mjerodavnom pravu."
+        ]
+      ]
+    },
+    "cancellation": {
+      "title": "Otkazivanje i povrat",
+      "blocks": [
+        [
+          "p",
+          "Za otkaz ili promjenu javite nam se na [info@adriondmc.com](mailto:info@adriondmc.com). Ako imate broj rezervacije, dodajte ga uz naziv usluge i datum. Potvrdit ćemo primitak i objasniti obračun. Za paket kupljen preko prodavatelja obavijest možete uputiti i tom prodavatelju."
+        ],
+        [
+          "h",
+          "Kad putnik raskida paket prije polaska"
+        ],
+        [
+          "p",
+          "Paket možete otkazati u bilo kojem trenutku prije početka. Ako je ugovorena razumna standardna naknada, ona uzima u obzir vrijeme do polaska, očekivane uštede i prihod od prodaje usluga drugom putniku. Ako raspored naknada nije ugovoren, od cijene paketa odbijaju se ušteđeni troškovi i prihod ostvaren korištenjem usluga za drugog putnika. Na vaš zahtjev obrazložit ćemo izračun. Iznos iznad opravdane naknade vraćamo bez nepotrebnog odgađanja, najkasnije 14 kalendarskih dana od raskida."
+        ],
+        [
+          "p",
+          "Ako na odredištu ili u neposrednoj blizini nastupe neizbježne i izvanredne okolnosti koje znatno utječu na izvršenje paketa ili prijevoz do odredišta, prije polaska možete raskinuti bez naknade. Imate pravo na povrat svih uplata u roku do 14 kalendarskih dana od raskida. U tom slučaju izvanredne okolnosti ne daju pravo na dodatnu odštetu."
+        ],
+        [
+          "h",
+          "Kad organizator otkazuje ili mijenja paket"
+        ],
+        [
+          "p",
+          "Ako zbog neizbježnih i izvanrednih okolnosti ne možemo izvršiti paket, obavijestit ćemo vas bez nepotrebnog odgađanja prije početka i vratiti sve uplate najkasnije 14 kalendarskih dana od raskida. U tom slučaju nema obveze dodatne odštete. Jednako vrijedi za nedovoljan broj prijavljenih ako je minimum ugovoren i otkaz pravodoban. Krajnji rokovi obavijesti su 20 dana za putovanja dulja od šest dana, sedam dana za ona koja traju od dva do šest dana te 48 sati za ona kraća od dva dana."
+        ],
+        [
+          "p",
+          "Ako prije početka bitno mijenjamo ugovorene značajke paketa ili ne možemo ispuniti posebni zahtjev koji smo prihvatili, dobit ćete informacije o mogućnostima i roku za odluku. Ako zakon daje pravo na raskid i ne prihvatite zamjenski paket, vraćamo sve primljene uplate najkasnije 14 kalendarskih dana od raskida. Pravo na naknadu štete procjenjuje se zasebno prema zakonu."
+        ],
+        [
+          "h",
+          "Ugovori izvan poslovnih prostorija i pojedinačne usluge"
+        ],
+        [
+          "p",
+          "Za ugovor o paketu sklopljen izvan poslovnih prostorija imate pravo odustati bez navođenja razloga u roku od 14 dana od sklapanja. Ugovaranje isključivo internetom ili e-poštom samo po sebi ne daje to posebno pravo za paket."
+        ],
+        [
+          "p",
+          "Za samostalni transfer, najam plovila, smještaj ili izlet vrijede pravila konkretne usluge predočena prije prihvata i primjenjiva zakonska prava. Kod smještaja za određeni termin ili usluga slobodnog vremena za određeni termin postoje zakonske iznimke od općeg prava na 14-dnevni raskid na daljinu. Za samostalni prijevoz putnika vrijedi poseban režim. Ako pravo na jednostrani raskid postoji, dobit ćete rok, upute i odgovarajući obrazac ili funkciju za raskid."
+        ]
+      ]
+    },
+    "travel-protection": {
+      "title": "Osiguranje i zaštita putnika",
+      "blocks": [
+        [
+          "h",
+          "Jamčevina za slučaj nesolventnosti"
+        ],
+        [
+          "p",
+          "Za paket-aranžmane koje organizira Adrion, jamčevina štiti uplate za ugovorene usluge koje izostanu zbog nesolventnosti organizatora. Kada paket uključuje prijevoz putnika, zaštita obuhvaća i nužni povratak putnika u skladu sa zakonom."
+        ],
+        [
+          "p",
+          "Jamčevinu je izdao Generali osiguranje d.d., polica P15-1020001410, za razdoblje od 29. lipnja 2026. do 29. lipnja 2027. Ako usluge izostanu zbog nesolventnosti, možete se obratiti izravno Generaliju na dolje navedene kontakte. Navedite policu i rezervaciju te priložite ugovor ili potvrdu i dokaz o uplati ako su dostupni. Ugovor ili potvrda sadrži podatke i upute za izravno ostvarivanje prava."
+        ],
+        [
+          "h",
+          "Odgovornost organizatora i kontakt osiguratelja"
+        ],
+        [
+          "p",
+          "Generali osiguranje d.d., polica P13-1020293410, od 29. lipnja 2026. do 29. lipnja 2027. Predmet osiguranja je odgovornost organizatora za štetu putniku zbog neispunjenja, djelomičnog ili neurednog ispunjenja obveza koje se odnose na paket, prema polici i zakonu."
+        ],
+        [
+          "p",
+          "Hrvatska je obuhvaćena teritorijalnim pokrićem odgovornosti organizatora. Na polici osiguratelj navodi teritorij „SVIJET BEZ USA/CND/AUST/JPN”. U ugovornoj dokumentaciji navodimo osigurane rizike i način ostvarivanja prava. Za pojašnjenje o vašem odredištu ili aktivnosti obratite se agenciji."
+        ],
+        [
+          "p",
+          "Generali osiguranje d.d., OIB 10840749604, Slavonska avenija 1b, 10000 Zagreb, Hrvatska. Opći kontakt: [+385 1 4600 400](tel:+38514600400), [info.hr@generali.com](mailto:info.hr@generali.com). [Kontakt osiguratelja](https://generali.hr/kontakt)."
+        ],
+        [
+          "p",
+          "Za svaki paket dobivate podatke o zaštiti koja se primjenjuje na vašu rezervaciju. U ponudi ćete dobiti i informacije o putničkim osiguranjima za nezgodu i bolest, prtljagu, zdravstvenu zaštitu u inozemstvu, otkaz te pomoć i povratak. Vaše osobno pokriće ovisi o polici koju ugovorite."
+        ]
+      ]
+    },
+    "privacy": {
+      "title": "Obavijest o privatnosti",
+      "blocks": [
+        [
+          "h",
+          "Tko odgovara za podatke"
+        ],
+        [
+          "p",
+          "Voditelj obrade za Adrionove upite i rezervacije je Adrion custom travel agency d.o.o., Radnička cesta 80, 10000 Zagreb, Hrvatska, OIB 85095965318. Za sva pitanja o obradi ili ostvarivanju prava možete pisati na [info@adriondmc.com](mailto:info@adriondmc.com)."
+        ],
+        [
+          "h",
+          "Upiti, rezervacije i obveze"
+        ],
+        [
+          "p",
+          "Kad zatražite ponudu, koristimo vaše ime, e-poštu, poruku te podatke o terminu, grupi i željenim uslugama koje podijelite s nama. Podatke potrebne za ponudu i rezervaciju obrađujemo radi poduzimanja radnji na vaš zahtjev prije sklapanja ugovora i radi njegova izvršenja (čl. 6. st. 1. t. b GDPR-a). Bez kontakta na koji vam možemo odgovoriti ili bez podataka nužnih za određenu rezervaciju ne možemo dovršiti taj korak. Dodatne želje dajete prema vlastitom izboru. Zdravstvene ili identifikacijske isprave nemojte slati u otvorenom polju upita."
+        ],
+        [
+          "p",
+          "Za račune, porezne evidencije i postupanje po prigovorima obrađujemo potrebne podatke zbog zakonskih obveza (t. c). Za odgovor na opći ili poslovni upit, zaštitu weba od zloupotrebe te postavljanje ili obranu pravnih zahtjeva oslanjamo se na odgovarajući legitimni interes (t. f). Za neobveznu analitiku oslanjamo se na vaš izbor u postavkama privole (t. a)."
+        ],
+        [
+          "h",
+          "Odakle podaci dolaze i komu su dostupni"
+        ],
+        [
+          "p",
+          "Većinu podataka dajete nam vi. Ako rezervaciju za vas vodi drugi putnik, poslodavac ili druga agencija, od njih možemo dobiti vaše ime, kontakt i podatke potrebne za organizaciju odabrane usluge. Obavijest je dostupna i putnicima u toj rezervaciji. Podatke potrebne za uslugu dostavljamo uključenim prijevoznicima, smještaju, vodičima ili operatoru plovila. Računovodstvu, osiguratelju i nadležnim tijelima dostavljamo ono što traži konkretna radnja ili propis."
+        ],
+        [
+          "p",
+          "Ako se rezervacija odnosi na putnika koji nije ugovorna strana, njegovim se potrebnim podacima služimo u legitimnom interesu organiziranja ugovorene usluge za tu osobu, uz uvažavanje njezinih prava."
+        ],
+        [
+          "p",
+          "{{tehnicki_primatelji}}"
+        ],
+        [
+          "h",
+          "Čuvanje i međunarodni prijenosi"
+        ],
+        [
+          "p",
+          "Evidenciju pisanog prigovora čuvamo godinu dana od njegova primitka. Ugovorne podatke zadržavamo koliko je potrebno za provedbu ugovora i zaštitu pravnih zahtjeva do isteka primjenjivih rokova ili završetka postupka. Računovodstvene isprave čuvamo u rokovima koji se primjenjuju na tu vrstu isprave. {{rokovi_obrade}}"
+        ],
+        [
+          "p",
+          "{{medunarodni_prijenosi}}"
+        ],
+        [
+          "h",
+          "Vaša prava"
+        ],
+        [
+          "p",
+          "Možete zahtijevati pristup, ispravak, brisanje ili ograničenje obrade prema uvjetima iz GDPR-a. Kad se automatska obrada temelji na ugovoru ili privoli, imate i pravo na prenosivost podataka. Na obradu utemeljenu na legitimnom interesu možete podnijeti prigovor zbog svoje posebne situacije. Privolu možete povući u bilo kojem trenutku. Povlačenje ne mijenja zakonitost ranije obrade."
+        ],
+        [
+          "p",
+          "Na zahtjev odgovaramo u roku od mjesec dana. Ako složenost ili broj zahtjeva opravdava produljenje, o razlozima i produljenju do još dva mjeseca obavijestit ćemo vas u prvom mjesecu. Pritužbu možete uputiti [AZOP-u](https://azop.hr/kontakt/) ili nadzornom tijelu u državi svojeg uobičajenog boravišta, rada ili mjesta navodne povrede. [Kolačići i postavke](@cookies)."
+        ]
+      ]
+    },
+    "cookies": {
+      "title": "Kolačići i vanjski sadržaj",
+      "blocks": [
+        [
+          "p",
+          "Postavke možete otvoriti u bilo kojem trenutku putem poveznice „Postavke kolačića” u podnožju. Nužne tehnologije omogućuju rad funkcija koje tražite i pamte vaš odabir. O neobveznim tehnologijama odlučujete zasebno. Upit nam možete poslati i ako ih odbijete."
+        ],
+        [
+          "p",
+          "Analitiku uključujemo nakon vaše privole. Privolu možete povući u postavkama. Ako odaberete prikaz neobveznog vanjskog sadržaja, navodimo koji ga partner pruža i koje podatke prima pri učitavanju."
+        ],
+        [
+          "h",
+          "Tehnologije na ovom webu"
+        ],
+        [
+          "p",
+          "{{popis_tehnologija}}"
+        ],
+        [
+          "p",
+          "Više o svrhama, primateljima i vašim pravima pročitajte u [obavijesti o privatnosti](@privacy)."
+        ]
+      ]
+    }
+  },
+  "en": {
+    "impressum": {
+      "title": "Agency and company details",
+      "blocks": [
+        [
+          "h",
+          "Company and contact"
+        ],
+        [
+          "p",
+          "Adrion custom travel agency d.o.o. za turizam i usluge, turistička agencija (travel agency). Its registered office and the premises listed with the Croatian Ministry of Tourism and Sport are at Radnička cesta 80, 10000 Zagreb, Croatia. Email [info@adriondmc.com](mailto:info@adriondmc.com)."
+        ],
+        [
+          "p",
+          "Telephone for direct contact: {{telefon}}. Customer contact hours, Croatian local time: {{radno_vrijeme}}. Fax: {{telefaks}}."
+        ],
+        [
+          "h",
+          "Registration and management"
+        ],
+        [
+          "p",
+          "Registered with the Commercial Court in Zagreb, court registration number (MBS) 081647079. Croatian company tax number (OIB) 85095965318. VAT identification number HR85095965318. Managing director: Luka Pio Vajs. Travel agency manager: {{voditelj}}."
+        ],
+        [
+          "p",
+          "Registered share capital is EUR 2,600.00. {{uplata_kapitala}} The company banks with Erste&Steiermärkische Bank d.d., Jadranski trg 3A, 51000 Rijeka. The company’s business account is HR78 2402 0061 1012 8259 5. {{ostali_racuni}}"
+        ],
+        [
+          "p",
+          "Adrion is listed as entry 1847 in the [Croatian Ministry of Tourism and Sport’s list of travel agencies](https://appl.mint.hr/upisnik-turistickih-agencija/popis-turistickih-agencija/8). [Croatian Court Register](https://sudreg.pravosudje.hr/ords/r/esudreg/public/podaci-o-poslovnom-subjektu?p28_sbt_mbs=081647079)."
+        ],
+        [
+          "h",
+          "Our role and supervision"
+        ],
+        [
+          "p",
+          "When Adrion organises a package, it is responsible for performing the package as a whole. When selling another organiser’s package or arranging an individual service as an intermediary, our offer identifies the contracting provider, our role and the applicable terms. Adrion is the contracting provider for services it supplies directly in that capacity."
+        ],
+        [
+          "p",
+          "Travel agency activities are supervised by the Tourism Inspectorate of the State Inspectorate of the Republic of Croatia, Šubićeva 29, 10000 Zagreb. [Contact the Inspectorate](https://dirh.gov.hr/podnosenje-prijava/83). [Make a written complaint to Adrion](@complaints)."
+        ],
+        [
+          "h",
+          "Photography"
+        ],
+        [
+          "p",
+          "{{fotografska_prava}}"
+        ]
+      ]
+    },
+    "complaints": {
+      "title": "Written complaints",
+      "blocks": [
+        [
+          "p",
+          "Email your complaint to [info@adriondmc.com](mailto:info@adriondmc.com) or write to Adrion custom travel agency d.o.o., Radnička cesta 80, 10000 Zagreb, Croatia. You may also hand in a written complaint at our business premises. You can email us for practical information about personal delivery."
+        ],
+        [
+          "p",
+          "Tell us which service your complaint concerns and where to send our reply. A booking reference helps if you have one. We will acknowledge receipt in writing without delay. Within 15 days of receipt, we will reply in writing and state whether we accept the grounds of your complaint."
+        ],
+        [
+          "p",
+          "If a service during your package differs from what was agreed, please tell the contact in your travel documents without undue delay so we can put it right. You can also send a complaint or request concerning a package to the retailer through whom you bought it."
+        ],
+        [
+          "h",
+          "If a dispute remains unresolved"
+        ],
+        [
+          "p",
+          "Our written reply to an unresolved complaint will identify the competent dispute resolution body, explain the options and state whether we will participate. Information on mediation is available from the [Mediation Centre at the Croatian Chamber of Economy](https://www.hgk.hr/centar-za-mirenje/o-centru-za-mirenje), Rooseveltov trg 2, 10000 Zagreb. [Official list of Croatian consumer dispute resolution bodies](https://szp.hr/imate-potrosacki-spor/alternativno-izvansudsko-rjesavanje-sporova-adr). You may also bring a claim before the competent court."
+        ]
+      ]
+    },
+    "terms": {
+      "title": "Terms of business",
+      "blocks": [
+        [
+          "h",
+          "Your contracting party"
+        ],
+        [
+          "p",
+          "These terms cover services offered directly or organised by Adrion custom travel agency d.o.o., Radnička cesta 80, 10000 Zagreb, Croatia, and its work as an intermediary. Each offer identifies your contracting party, the recipient of your payment and how to reach us. [Agency details](@impressum)."
+        ],
+        [
+          "p",
+          "For a package organised by Adrion, we are responsible for every service included in the contract, including those performed by suppliers. For another organiser’s package, we provide its identity and terms in Croatian and in the language of the offer before you book. For a transfer, charter or stay booked separately, we show the provider, our role and the terms of that service before you commit. Your statutory rights also depend on how the services are selected, combined and purchased."
+        ],
+        [
+          "h",
+          "Enquiries and bookings"
+        ],
+        [
+          "p",
+          "An enquiry is free. We can send a suggested itinerary and an indicative price based on your preferences. When you are ready, ask us to prepare the final offer. For an Adrion package, the contract is concluded when we receive your express acceptance of the numbered and versioned final offer within its validity period. We then email your contract or confirmation and payment instructions. The offer explains how to book a stand-alone service or another organiser’s package."
+        ],
+        [
+          "h",
+          "Price and payment"
+        ],
+        [
+          "p",
+          "Before you accept the final offer, you will see the total for your party, the exact deposit amount and percentage, the remaining balance, each due date and the payment method. If the balance falls due on your first day of travel, we also specify the time and time zone. Please use the payment details issued for your confirmed booking."
+        ],
+        [
+          "p",
+          "Prices are in euros. Each starting price states the unit and the conditions on which it is based. Your offer sets out the total for your selection, including taxes and all compulsory charges that can be calculated, what is included and how much is due now. Where an additional charge cannot reasonably be calculated in advance, we identify the type of charge. Optional extras are charged only if you expressly select them."
+        ],
+        [
+          "p",
+          "Your offer gives the accepted payment methods, the amount or percentage payable in advance, the remaining amounts and due dates, and the payee. For charters, it identifies any security deposit and refund conditions, fuel, crew, berthing, final cleaning and other charges as applicable. For stays and transfers, we identify any applicable taxes, fees and supplements before you accept."
+        ],
+        [
+          "p",
+          "Where Article 14 of the Croatian Consumer Protection Act applies to a mandatory consumer advance payment and the service is to be completed more than 30 days later, we calculate and pay the statutory interest after completing the service."
+        ],
+        [
+          "h",
+          "Excursions and packages"
+        ],
+        [
+          "p",
+          "For excursions we organise, you receive the destination, itinerary, price, number of meals, transport and payment arrangements, minimum participation and cancellation deadline before booking. We include border, visa and health formalities for excursions abroad. Before a package offer can bind you, we provide the statutory information form, the programme and its main features, payment arrangements, passport and health formalities, cancellation conditions and insurance information. On request, we provide precise information on suitability for your particular mobility needs."
+        ],
+        [
+          "h",
+          "Active excursions"
+        ],
+        [
+          "p",
+          "For activities covered by Croatian active and adventure tourism rules, the offer identifies the operator and conditions for participation. Before the activity starts, the operator provides written information and an oral briefing on the risks, safety procedures and use of equipment. Information on the terms of participants’ accident insurance is available."
+        ],
+        [
+          "h",
+          "Changes and transferring a package"
+        ],
+        [
+          "p",
+          "We notify you of a significant change before departure on a durable medium. Where the law permits termination, you can accept the change or end the contract without a fee within the reasonable period we specify. You may accept a substitute package if offered. A change or substitute of lower quality or value entitles you to an appropriate price reduction."
+        ],
+        [
+          "p",
+          "A price change after booking is possible only if the contract states the calculation method and provides for increases and decreases for permitted changes in fuel or energy costs, third-party taxes or fees, or exchange rates. Notice of any increase must reach you on a durable medium, with reasons and a calculation, at least 20 days before departure. Increases above 8% give you the rights that apply to significant changes."
+        ],
+        [
+          "p",
+          "You may transfer your package to someone who meets its conditions by notifying us within a reasonable time on a durable medium. Notice at least seven days before departure is deemed timely. We will provide evidence of actual transfer costs. Both travellers are jointly responsible for the outstanding price and justified transfer costs."
+        ],
+        [
+          "h",
+          "During your journey"
+        ],
+        [
+          "p",
+          "If a service differs from the contract, tell us as soon as the circumstances allow. Where the law provides, we will put the problem right, arrange alternatives or reimburse necessary expenses. You retain your statutory rights to assistance, a price reduction, damages or termination when the relevant conditions are met. Your contract confirmation gives the contact to use during travel."
+        ],
+        [
+          "p",
+          "[Cancellation and refunds](@cancellation) · [Traveller protection](@travel-protection) · [Written complaints](@complaints). Croatian law applies, subject to mandatory consumer protections and any right to bring proceedings in a competent court under applicable law."
+        ]
+      ]
+    },
+    "cancellation": {
+      "title": "Cancellation and refunds",
+      "blocks": [
+        [
+          "p",
+          "To cancel or request a change, write to [info@adriondmc.com](mailto:info@adriondmc.com). Include the service, date and booking reference if you have one. We will acknowledge your notice and explain any amount due. You may also notify the retailer through whom you purchased a package."
+        ],
+        [
+          "h",
+          "If you cancel a package before departure"
+        ],
+        [
+          "p",
+          "You may cancel a package at any time before it starts. An agreed schedule of reasonable fees must reflect the time before departure, anticipated cost savings and income from selling the services to another traveller. In the absence of an agreed schedule, the fee is the package price less the organiser’s cost savings and income from putting the travel services to other use. We will explain the calculation on request. We return payments above the justified fee without undue delay and within 14 calendar days of termination."
+        ],
+        [
+          "p",
+          "If unavoidable and extraordinary circumstances at your destination or in its immediate vicinity significantly affect performance of the package or carriage to the destination, you may cancel before departure without a fee. We refund all payments within 14 calendar days of termination. No additional compensation is payable on this ground."
+        ],
+        [
+          "h",
+          "If the organiser cancels or changes a package"
+        ],
+        [
+          "p",
+          "If unavoidable and extraordinary circumstances prevent us from performing the contract, we will notify you without undue delay before departure and refund all payments within 14 calendar days of termination. No additional compensation is due in this case. The same applies if a contractual minimum number of participants is not reached and we give notice on time. The latest notice is 20 days before trips lasting more than six days, seven days for trips lasting two to six days, and 48 hours for trips lasting less than two days."
+        ],
+        [
+          "p",
+          "If we significantly change a main feature before departure or cannot satisfy a special requirement we accepted, we will explain your options and the time available to decide. If you exercise your statutory right to terminate and do not accept a replacement package, we refund all payments within 14 calendar days of termination. Any right to damages is determined separately under applicable law."
+        ],
+        [
+          "h",
+          "Off-premises contracts and individual services"
+        ],
+        [
+          "p",
+          "For a package contract concluded off business premises, you may withdraw within 14 days of conclusion without giving a reason. Booking solely by website or email does not of itself trigger this particular right for packages."
+        ],
+        [
+          "p",
+          "For a stand-alone transfer, boat charter, accommodation or excursion, the terms presented before you commit and applicable statutory rights govern cancellation. Dated accommodation and leisure services are among the statutory exceptions to the general 14-day withdrawal right for distance contracts. Stand-alone passenger transport follows its own rules. Where a statutory withdrawal right applies, we provide the time limit, instructions and applicable form or withdrawal function."
+        ]
+      ]
+    },
+    "travel-protection": {
+      "title": "Insurance and traveller protection",
+      "blocks": [
+        [
+          "h",
+          "Insolvency protection"
+        ],
+        [
+          "p",
+          "For packages organised by Adrion, insolvency protection covers payments for contracted services that cannot be provided because of the organiser’s insolvency. If the package includes passenger transport, the protection also covers necessary repatriation as provided by law."
+        ],
+        [
+          "p",
+          "Generali osiguranje d.d. issued policy P15-1020001410 for 29 June 2026 to 29 June 2027. If services are not provided because of insolvency, you can contact Generali directly using the details below. Quote the policy and booking and, if available, attach your contract or confirmation and evidence of payment. Your contract or its confirmation contains the details and instructions for making a direct claim."
+        ],
+        [
+          "h",
+          "Organiser’s liability and insurer contact"
+        ],
+        [
+          "p",
+          "Generali osiguranje d.d., policy P13-1020293410, from 29 June 2026 to 29 June 2027. This policy covers the organiser’s liability for damage to a traveller caused by failure to perform a package obligation, incomplete performance or improper performance, in accordance with the policy and applicable law."
+        ],
+        [
+          "p",
+          "Croatia is within the territorial scope of our organiser’s liability insurance. The insurer describes the territory as worldwide with the exclusions recorded on the policy as “USA/CND/AUST/JPN”. Your booking documents set out the insured risks and how to make a claim. Please contact us about a particular destination or activity."
+        ],
+        [
+          "p",
+          "Generali osiguranje d.d., Croatian tax number (OIB) 10840749604, Slavonska avenija 1b, 10000 Zagreb, Croatia. General contact: [+385 1 4600 400](tel:+38514600400), [info.hr@generali.com](mailto:info.hr@generali.com). [Insurer’s contact details](https://generali.hr/kontakt)."
+        ],
+        [
+          "p",
+          "For each package, you receive the protection details applicable to your booking. Your offer also provides information on personal travel insurance covering accident and illness, baggage, healthcare abroad, cancellation, assistance and repatriation. Your individual cover depends on the policy you take out."
+        ]
+      ]
+    },
+    "privacy": {
+      "title": "Privacy notice",
+      "blocks": [
+        [
+          "h",
+          "Who is responsible for your data"
+        ],
+        [
+          "p",
+          "Adrion custom travel agency d.o.o., Radnička cesta 80, 10000 Zagreb, Croatia, company tax number (OIB) 85095965318, is the controller for its enquiries and bookings. To ask about the use of your data or to exercise a right, email [info@adriondmc.com](mailto:info@adriondmc.com)."
+        ],
+        [
+          "h",
+          "Enquiries, bookings and legal obligations"
+        ],
+        [
+          "p",
+          "When you ask for a proposal, we use your name, email, message and any dates, party details or service preferences you give us. We use the data necessary to prepare your offer at your request and perform your contract under Article 6(1)(b) GDPR. We need a way to reply and the details necessary for the particular booking to take that step. Sharing additional preferences is your choice. Please keep health information and identity documents out of the free-text enquiry field."
+        ],
+        [
+          "p",
+          "We use necessary data for invoices, tax records and handling complaints to meet legal obligations (Article 6(1)(c)). We rely on our legitimate interests in answering general and business enquiries, protecting the website against abuse, and making or defending legal claims (Article 6(1)(f)). Optional analytics depend on your consent in the privacy settings (Article 6(1)(a))."
+        ],
+        [
+          "h",
+          "Sources and recipients"
+        ],
+        [
+          "p",
+          "You provide most information directly. When a lead traveller, employer or another agency books for you, they may supply your name, contact details and information needed to arrange your service. This notice is also available to travellers on such bookings. We share necessary details with the transport operators, accommodation providers, guides or charter operators involved. Accountants, insurers and public authorities receive information where the transaction or the law requires it."
+        ],
+        [
+          "p",
+          "For a traveller who is not a party to the contract, we process the necessary information on the basis of our legitimate interest in arranging the agreed service for that person, taking their rights into account."
+        ],
+        [
+          "p",
+          "{{tehnicki_primatelji}}"
+        ],
+        [
+          "h",
+          "Retention and transfers"
+        ],
+        [
+          "p",
+          "We keep a record of a written complaint for one year from receipt. Contractual data are kept as needed to perform the booking and handle legal claims until the applicable time limit expires or the proceedings end. Accounting records are retained for the statutory period for that type of record. {{rokovi_obrade}}"
+        ],
+        [
+          "p",
+          "{{medunarodni_prijenosi}}"
+        ],
+        [
+          "h",
+          "Your rights"
+        ],
+        [
+          "p",
+          "You can ask for access, correction, erasure or restriction under the conditions set out in the GDPR. Where automated processing relies on contract or consent, you also have the right to data portability. You may object to processing based on legitimate interests for reasons relating to your particular situation. You may withdraw consent at any time. This does not affect the lawfulness of processing before withdrawal."
+        ],
+        [
+          "p",
+          "We respond within one month. If the complexity or number of requests warrants an extension of up to two further months, we will tell you why within the first month. You can complain to [AZOP, the Croatian supervisory authority](https://azop.hr/kontakt/), or to the supervisory authority where you usually live, work, or where the alleged infringement occurred. [Cookies and settings](@cookies)."
+        ]
+      ]
+    },
+    "cookies": {
+      "title": "Cookies and external content",
+      "blocks": [
+        [
+          "p",
+          "You can open “Cookie settings” in the footer at any time. Necessary technologies provide the features you request and remember your choice. You can decide separately about optional technologies and can send an enquiry if you turn them down."
+        ],
+        [
+          "p",
+          "We start analytics only after you consent. You can withdraw consent in settings. Where an optional external feature is offered, we tell you who provides it and what data that provider receives when it loads."
+        ],
+        [
+          "h",
+          "Technologies used on this website"
+        ],
+        [
+          "p",
+          "{{popis_tehnologija}}"
+        ],
+        [
+          "p",
+          "See our [privacy notice](@privacy) for purposes, recipients and your rights."
+        ]
+      ]
+    }
+  },
+  "de": {
+    "impressum": {
+      "title": "Impressum und Angaben zum Reiseunternehmen",
+      "blocks": [
+        [
+          "h",
+          "Unternehmen und Kontakt"
+        ],
+        [
+          "p",
+          "Adrion custom travel agency d.o.o. za turizam i usluge, turistička agencija (Reiseagentur). Sitz und beim kroatischen Ministerium für Tourismus und Sport erfasste Geschäftsanschrift: Radnička cesta 80, 10000 Zagreb, Kroatien. E-Mail: [info@adriondmc.com](mailto:info@adriondmc.com)."
+        ],
+        [
+          "p",
+          "Telefon für den direkten Kontakt: {{telefon}}. Persönliche Erreichbarkeit nach kroatischer Ortszeit: {{radno_vrijeme}}. Telefax: {{telefaks}}."
+        ],
+        [
+          "h",
+          "Register und Geschäftsführung"
+        ],
+        [
+          "p",
+          "Handelsgericht Zagreb, Handelsregisternummer (MBS) 081647079. Kroatische Steuerkennnummer des Unternehmens (OIB) 85095965318. Umsatzsteuer-Identifikationsnummer HR85095965318. Geschäftsführer: Luka Pio Vajs. Fachliche Leitung der Reiseagentur: {{voditelj}}."
+        ],
+        [
+          "p",
+          "Das eingetragene Stammkapital beträgt 2.600,00 EUR. {{uplata_kapitala}} Bankverbindung bei der Erste&Steiermärkische Bank d.d., Jadranski trg 3A, 51000 Rijeka. Geschäftskonto: HR78 2402 0061 1012 8259 5. {{ostali_racuni}}"
+        ],
+        [
+          "p",
+          "Adrion ist im [Verzeichnis der Reiseagenturen des kroatischen Ministeriums für Tourismus und Sport](https://appl.mint.hr/upisnik-turistickih-agencija/popis-turistickih-agencija/8) unter der laufenden Nummer 1847 aufgeführt. [Kroatisches Handelsregister](https://sudreg.pravosudje.hr/ords/r/esudreg/public/podaci-o-poslovnom-subjektu?p28_sbt_mbs=081647079)."
+        ],
+        [
+          "h",
+          "Tätigkeit und Aufsicht"
+        ],
+        [
+          "p",
+          "Bei eigenen Pauschalreisen trägt Adrion als Veranstalter die Verantwortung für die Erfüllung des gesamten Vertrags. Beim Vertrieb fremder Pauschalreisen oder bei der Vermittlung einzelner Leistungen nennen wir im Angebot den Vertragspartner, unsere Rolle und die geltenden Bedingungen. Bei Leistungen, die Adrion selbst als Vertragspartner erbringt, ist Adrion der Leistungserbringer."
+        ],
+        [
+          "p",
+          "Die Tourismusinspektion des Staatlichen Inspektorats der Republik Kroatien beaufsichtigt die Tätigkeit der Reiseagentur. Anschrift: Šubićeva 29, 10000 Zagreb. [Eingabe beim Inspektorat](https://dirh.gov.hr/podnosenje-prijava/83). [Schriftliche Beschwerde an Adrion](@complaints)."
+        ],
+        [
+          "h",
+          "Bildnachweis"
+        ],
+        [
+          "p",
+          "{{fotografska_prava}}"
+        ]
+      ]
+    },
+    "complaints": {
+      "title": "Schriftliche Beschwerden",
+      "blocks": [
+        [
+          "p",
+          "Sie können Ihre Beschwerde per E-Mail an [info@adriondmc.com](mailto:info@adriondmc.com) oder per Post an Adrion custom travel agency d.o.o., Radnička cesta 80, 10000 Zagreb, Kroatien, senden. Sie können eine schriftliche Beschwerde auch in unseren Geschäftsräumen abgeben. Informationen zur persönlichen Abgabe erhalten Sie per E-Mail."
+        ],
+        [
+          "p",
+          "Bitte beschreiben Sie die betroffene Leistung und geben Sie eine Anschrift oder E-Mail-Adresse für unsere Antwort an. Eine vorhandene Buchungsnummer erleichtert die Zuordnung. Wir bestätigen den Eingang unverzüglich schriftlich. Innerhalb von 15 Tagen nach Eingang antworten wir schriftlich und teilen Ihnen mit, ob wir Ihre Beschwerde für begründet halten."
+        ],
+        [
+          "p",
+          "Weicht eine Leistung während einer Pauschalreise vom Vertrag ab, melden Sie dies bitte ohne unangemessene Verzögerung an die Kontaktstelle in Ihren Reiseunterlagen, damit wir Abhilfe schaffen können. Beschwerden und Anliegen zur Pauschalreise können Sie auch an den Reisevermittler richten, bei dem Sie gebucht haben."
+        ],
+        [
+          "h",
+          "Wenn eine Einigung ausbleibt"
+        ],
+        [
+          "p",
+          "Bleibt die Beschwerde ungeklärt, nennen wir Ihnen in unserer schriftlichen Antwort die zuständige Streitbeilegungsstelle und die Verfahrensmöglichkeiten und teilen mit, ob wir teilnehmen. Informationen bietet das [Mediationszentrum der Kroatischen Wirtschaftskammer](https://www.hgk.hr/centar-za-mirenje/o-centru-za-mirenje), Rooseveltov trg 2, 10000 Zagreb. [Amtliches Verzeichnis der kroatischen Verbraucherschlichtungsstellen](https://szp.hr/imate-potrosacki-spor/alternativno-izvansudsko-rjesavanje-sporova-adr). Der Rechtsweg zum zuständigen Gericht steht Ihnen offen."
+        ]
+      ]
+    },
+    "terms": {
+      "title": "Allgemeine Geschäftsbedingungen",
+      "blocks": [
+        [
+          "h",
+          "Ihr Vertragspartner"
+        ],
+        [
+          "p",
+          "Diese Bedingungen gelten für Leistungen, die Adrion custom travel agency d.o.o., Radnička cesta 80, 10000 Zagreb, Kroatien, selbst erbringt oder veranstaltet, sowie für seine Vermittlungstätigkeit. Jedes Angebot nennt Ihren Vertragspartner, den Zahlungsempfänger und unsere Kontaktdaten. [Angaben zur Agentur](@impressum)."
+        ],
+        [
+          "p",
+          "Für eine von Adrion veranstaltete Pauschalreise haften wir für die ordnungsgemäße Erbringung aller vereinbarten Leistungen einschließlich der Leistungen unserer Partner. Beim Vertrieb der Pauschalreise eines anderen Veranstalters erhalten Sie dessen Angaben und Bedingungen vor der Buchung auf Kroatisch und in der Sprache des Angebots. Bei einzeln gebuchten Transfers, Charterleistungen oder Unterkünften nennen wir Leistungserbringer, Rolle der Agentur und Bedingungen, bevor Sie sich binden. Für Ihre gesetzlichen Rechte kommt es auch darauf an, wie die Leistungen ausgewählt, kombiniert und erworben werden."
+        ],
+        [
+          "h",
+          "Von der Anfrage zur Buchung"
+        ],
+        [
+          "p",
+          "Ihre Anfrage ist kostenlos. Auf Grundlage Ihrer Wünsche senden wir Ihnen einen Reisevorschlag mit einer unverbindlichen Preisangabe. Wenn Sie buchen möchten, bitten Sie uns um das endgültige Angebot. Bei einer von Adrion veranstalteten Pauschalreise kommt der Vertrag zustande, wenn Ihre ausdrückliche Annahme des endgültigen Angebots mit Angebotsnummer und Versionsstand fristgerecht bei uns eingeht. Anschließend erhalten Sie den Vertrag oder die Vertragsbestätigung und die Zahlungsinformationen per E-Mail. Für Einzelleistungen und Pauschalreisen anderer Veranstalter erläutert das jeweilige Angebot, wie der Vertrag zustande kommt."
+        ],
+        [
+          "h",
+          "Preise und Zahlung"
+        ],
+        [
+          "p",
+          "Vor Annahme des endgültigen Angebots sehen Sie den Gesamtpreis für Ihre Gruppe, Höhe und Prozentsatz der Anzahlung, die Restzahlung sowie Fälligkeit und Zahlungsart jeder Rate. Ist die Restzahlung am Tag des Reisebeginns fällig, nennen wir auch Uhrzeit und Zeitzone. Verwenden Sie die Zahlungsdaten Ihrer bestätigten Buchung."
+        ],
+        [
+          "p",
+          "Alle Preise sind in Euro angegeben. Bei einem Ab-Preis stehen die Berechnungsgrundlage und die dafür geltenden Voraussetzungen. Das Angebot zeigt den Gesamtpreis Ihrer Auswahl einschließlich Steuern und aller im Voraus berechenbaren Pflichtkosten, die enthaltenen Leistungen und den sofort fälligen Betrag. Bei vorab nicht zumutbar berechenbaren Zusatzkosten nennen wir deren Art. Kostenpflichtige Zusatzleistungen setzen Ihre ausdrückliche Auswahl voraus."
+        ],
+        [
+          "p",
+          "Das Angebot enthält Zahlungsarten, Betrag oder Prozentsatz der Anzahlung, Restbeträge, Fälligkeiten und Zahlungsempfänger. Bei Charterangeboten weisen wir je nach Leistung Kaution und Rückzahlungsbedingungen, Treibstoff, Besatzung, Liegeplatz, Endreinigung und weitere Gebühren aus. Bei Unterkunft und Transfer geben wir die anfallenden Abgaben und Zuschläge vor der Annahme an."
+        ],
+        [
+          "p",
+          "Gilt Artikel 14 des kroatischen Verbraucherschutzgesetzes für eine verpflichtende Vorauszahlung eines Verbrauchers und beträgt die Frist bis zur Erfüllung der Leistung mehr als 30 Tage, berechnen und zahlen wir nach Leistungserbringung die dort vorgesehenen Zinsen."
+        ],
+        [
+          "h",
+          "Ausflüge und Pauschalreisen"
+        ],
+        [
+          "p",
+          "Bei von uns veranstalteten Ausflügen erhalten Sie vor der Buchung Reiseziel, Programm, Preis, Anzahl der Mahlzeiten, Angaben zu Beförderung und Zahlung, Mindestteilnehmerzahl und Absagefrist. Bei Ausflügen ins Ausland kommen Einreise-, Visa- und Gesundheitsformalitäten hinzu. Bevor Sie an ein Pauschalreiseangebot gebunden sind, erhalten Sie das gesetzliche Formblatt, Programm und wesentliche Merkmale der Leistungen, Zahlungsbedingungen, Pass- und Gesundheitsformalitäten sowie Informationen zu Rücktritt und Versicherung. Auf Anfrage erläutern wir die Eignung für Ihre individuellen Bedürfnisse bei eingeschränkter Mobilität."
+        ],
+        [
+          "h",
+          "Aktiv- und Abenteuerausflüge"
+        ],
+        [
+          "p",
+          "Bei Aktivitäten, für die die kroatischen Regeln zum Aktiv- und Abenteuertourismus gelten, nennen wir den durchführenden Anbieter und die Teilnahmebedingungen. Vor Beginn informiert der Anbieter schriftlich und mündlich über Risiken, Sicherheitsverfahren und die Verwendung der Ausrüstung. Angaben zu den Bedingungen der Unfallversicherung für Teilnehmende stehen zur Verfügung."
+        ],
+        [
+          "h",
+          "Änderungen und Vertragsübertragung"
+        ],
+        [
+          "p",
+          "Über wesentliche Änderungen vor Reisebeginn informieren wir Sie auf einem dauerhaften Datenträger. Besteht ein gesetzliches Rücktrittsrecht, können Sie die Änderung innerhalb der mitgeteilten angemessenen Frist annehmen oder kostenfrei zurücktreten. Eine angebotene Ersatzreise können Sie annehmen. Bei geringerer Qualität oder geringerem Wert der Änderung oder Ersatzreise steht Ihnen eine angemessene Preisminderung zu."
+        ],
+        [
+          "p",
+          "Eine Preisänderung nach Vertragsschluss ist nur möglich, wenn der Vertrag den Berechnungsweg und sowohl Erhöhungen als auch Senkungen für gesetzlich zulässige Änderungen von Treibstoff- oder Energiekosten, Steuern oder Entgelten Dritter oder Wechselkursen regelt. Eine Erhöhung muss Ihnen spätestens 20 Tage vor Reisebeginn mit Begründung und Berechnung auf einem dauerhaften Datenträger mitgeteilt werden. Bei mehr als 8 % gelten die Rechte für wesentliche Änderungen."
+        ],
+        [
+          "p",
+          "Sie können den Vertrag auf eine Person übertragen, die die Reisebedingungen erfüllt. Teilen Sie uns dies innerhalb einer angemessenen Frist auf einem dauerhaften Datenträger mit. Eine Mitteilung mindestens sieben Tage vor Beginn gilt als rechtzeitig. Die tatsächlichen Übertragungskosten weisen wir nach. Für den offenen Reisepreis und gerechtfertigte Übertragungskosten haften beide Reisenden gesamtschuldnerisch."
+        ],
+        [
+          "h",
+          "Während der Reise"
+        ],
+        [
+          "p",
+          "Weicht eine Leistung vom Vertrag ab, informieren Sie uns bitte, sobald die Umstände es zulassen. Unter den gesetzlichen Voraussetzungen schaffen wir Abhilfe, bieten Ersatzleistungen an oder erstatten notwendige Aufwendungen. Ihre gesetzlichen Rechte auf Beistand, Minderung, Schadensersatz und Beendigung des Vertrags bleiben bei Vorliegen der jeweiligen Voraussetzungen bestehen. Die während der Reise erreichbare Kontaktstelle finden Sie in Ihrer Vertragsbestätigung."
+        ],
+        [
+          "p",
+          "[Rücktritt und Erstattungen](@cancellation) · [Schutz für Reisende](@travel-protection) · [Schriftliche Beschwerden](@complaints). Es gilt kroatisches Recht unter Wahrung zwingenden Verbraucherschutzes und der nach anwendbarem Recht zuständigen Gerichte."
+        ]
+      ]
+    },
+    "cancellation": {
+      "title": "Rücktritt und Erstattungen",
+      "blocks": [
+        [
+          "p",
+          "Für eine Stornierung oder Änderung schreiben Sie an [info@adriondmc.com](mailto:info@adriondmc.com). Nennen Sie bitte Leistung, Datum und, soweit vorhanden, die Buchungsnummer. Wir bestätigen den Eingang und erläutern die Abrechnung. Bei Pauschalreisen können Sie sich auch an den Reisevermittler wenden, bei dem Sie gebucht haben."
+        ],
+        [
+          "h",
+          "Ihr Rücktritt vor Beginn einer Pauschalreise"
+        ],
+        [
+          "p",
+          "Sie können jederzeit vor Reisebeginn zurücktreten. Angemessene vertragliche Stornopauschalen müssen den Zeitpunkt des Rücktritts, voraussichtliche Kostenersparnisse und Einnahmen aus anderweitiger Verwendung der Reiseleistungen berücksichtigen. Ohne vereinbarte Pauschale vermindert sich der Reisepreis um die ersparten Aufwendungen und solche Einnahmen. Auf Anfrage erläutern wir die Berechnung. Über die gerechtfertigte Entschädigung hinausgehende Zahlungen erstatten wir unverzüglich, spätestens 14 Kalendertage nach dem Rücktritt."
+        ],
+        [
+          "p",
+          "Treten am Reiseziel oder in dessen unmittelbarer Nähe unvermeidbare, außergewöhnliche Umstände auf, die die Durchführung der Pauschalreise oder die Beförderung zum Reiseziel erheblich beeinträchtigen, können Sie vor Reisebeginn kostenfrei zurücktreten. Sie erhalten sämtliche Zahlungen innerhalb von 14 Kalendertagen nach Rücktritt zurück. Ein zusätzlicher Entschädigungsanspruch entsteht aus diesem Grund nicht."
+        ],
+        [
+          "h",
+          "Absage oder Änderung durch den Veranstalter"
+        ],
+        [
+          "p",
+          "Verhindern unvermeidbare, außergewöhnliche Umstände die Erfüllung des Vertrags, informieren wir Sie vor Reisebeginn unverzüglich und erstatten alle Zahlungen spätestens 14 Kalendertage nach Vertragsbeendigung. Eine zusätzliche Entschädigung ist in diesem Fall nicht geschuldet. Das Gleiche gilt bei rechtzeitiger Absage wegen Nichterreichens einer vertraglich vereinbarten Mindestteilnehmerzahl. Letzter Zeitpunkt für die Mitteilung sind 20 Tage vor Beginn bei Reisen von mehr als sechs Tagen, sieben Tage bei zwei bis sechs Tagen und 48 Stunden bei weniger als zwei Tagen."
+        ],
+        [
+          "p",
+          "Müssen wir ein wesentliches Merkmal vor Reisebeginn erheblich ändern oder können wir einen von uns akzeptierten Sonderwunsch nicht erfüllen, erläutern wir Ihre Möglichkeiten und die Entscheidungsfrist. Machen Sie von Ihrem gesetzlichen Rücktrittsrecht Gebrauch und nehmen Sie keine Ersatzreise an, erstatten wir alle Zahlungen spätestens 14 Kalendertage nach Rücktritt. Etwaige Schadensersatzansprüche richten sich gesondert nach dem Gesetz."
+        ],
+        [
+          "h",
+          "Verträge außerhalb von Geschäftsräumen und Einzelleistungen"
+        ],
+        [
+          "p",
+          "Bei einem außerhalb von Geschäftsräumen geschlossenen Pauschalreisevertrag können Sie innerhalb von 14 Tagen nach Vertragsschluss ohne Angabe von Gründen zurücktreten. Allein eine Buchung über die Website oder per E-Mail begründet dieses besondere Recht bei Pauschalreisen nicht."
+        ],
+        [
+          "p",
+          "Für einzeln gebuchte Transfers, Charterleistungen, Unterkünfte und Ausflüge gelten die vor der Buchung mitgeteilten Bedingungen und die einschlägigen gesetzlichen Rechte. Für Unterkünfte oder Freizeitangebote mit festem Termin bestehen gesetzliche Ausnahmen vom allgemeinen 14-tägigen Widerrufsrecht im Fernabsatz. Für die reine Personenbeförderung gelten besondere Regeln. Besteht ein Widerrufsrecht, erhalten Sie Angaben zu Frist und Verfahren sowie das einschlägige Formular oder die Widerrufsfunktion."
+        ]
+      ]
+    },
+    "travel-protection": {
+      "title": "Versicherung und Schutz für Reisende",
+      "blocks": [
+        [
+          "h",
+          "Insolvenzabsicherung"
+        ],
+        [
+          "p",
+          "Für von Adrion veranstaltete Pauschalreisen sichert die Insolvenzabsicherung Zahlungen für vereinbarte Leistungen, die wegen Zahlungsunfähigkeit des Veranstalters ausfallen. Umfasst die Pauschalreise die Beförderung von Reisenden, ist auch die erforderliche Rückbeförderung im gesetzlichen Umfang abgesichert."
+        ],
+        [
+          "p",
+          "Die Absicherung besteht bei Generali osiguranje d.d. unter Police P15-1020001410 für den Zeitraum vom 29. Juni 2026 bis zum 29. Juni 2027. Fallen Reiseleistungen wegen Zahlungsunfähigkeit aus, können Sie sich direkt an Generali wenden. Geben Sie Police und Buchung an und fügen Sie, sofern verfügbar, Vertrag oder Bestätigung und Zahlungsbeleg bei. Ihr Vertrag oder die Vertragsbestätigung enthält die Angaben und Hinweise zur direkten Geltendmachung."
+        ],
+        [
+          "h",
+          "Veranstalterhaftpflicht und Versicherer"
+        ],
+        [
+          "p",
+          "Generali osiguranje d.d., Police P13-1020293410, vom 29. Juni 2026 bis zum 29. Juni 2027. Versichert ist die Haftung des Veranstalters für Schäden, die Reisenden durch Nichterfüllung, teilweise oder mangelhafte Erfüllung von Pflichten aus einer Pauschalreise entstehen, gemäß Police und Gesetz."
+        ],
+        [
+          "p",
+          "Kroatien liegt im räumlichen Geltungsbereich unserer Veranstalterhaftpflicht. Laut Police gilt die Versicherung weltweit mit den dort als „USA/CND/AUST/JPN” bezeichneten Gebietsausschlüssen. Die versicherten Risiken und die Anspruchsanmeldung entnehmen Sie Ihren Vertragsunterlagen. Fragen zu einem Reiseziel oder einer Aktivität beantworten wir Ihnen gerne."
+        ],
+        [
+          "p",
+          "Generali osiguranje d.d., kroatische Steuerkennnummer (OIB) 10840749604, Slavonska avenija 1b, 10000 Zagreb, Kroatien. Allgemeiner Kontakt: [+385 1 4600 400](tel:+38514600400), [info.hr@generali.com](mailto:info.hr@generali.com). [Kontakt zum Versicherer](https://generali.hr/kontakt)."
+        ],
+        [
+          "p",
+          "Zu jeder Pauschalreise erhalten Sie die für Ihre Buchung geltenden Absicherungsdaten. Das Angebot enthält außerdem Informationen zu persönlichen Reiseversicherungen für Unfall und Krankheit, Gepäck, Gesundheitsversorgung im Ausland, Reiserücktritt, Hilfeleistung und Rückbeförderung. Ihr persönlicher Schutz richtet sich nach der abgeschlossenen Police."
+        ]
+      ]
+    },
+    "privacy": {
+      "title": "Datenschutzhinweise",
+      "blocks": [
+        [
+          "h",
+          "Verantwortlicher und Kontakt"
+        ],
+        [
+          "p",
+          "Verantwortlich für die Verarbeitung bei Anfragen und Buchungen von Adrion ist Adrion custom travel agency d.o.o., Radnička cesta 80, 10000 Zagreb, Kroatien, Unternehmenssteuerkennnummer (OIB) 85095965318. Bei Datenschutzfragen oder zur Ausübung Ihrer Rechte schreiben Sie an [info@adriondmc.com](mailto:info@adriondmc.com)."
+        ],
+        [
+          "h",
+          "Anfragen, Buchungen und gesetzliche Pflichten"
+        ],
+        [
+          "p",
+          "Bei einer Angebotsanfrage verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse, Nachricht und Angaben zu Zeitraum, Reisegruppe und gewünschten Leistungen, die Sie uns mitteilen. Die für Angebot und Buchung erforderlichen Daten verwenden wir für vorvertragliche Maßnahmen auf Ihren Wunsch und zur Vertragserfüllung (Art. 6 Abs. 1 Buchst. b DSGVO). Für unsere Antwort benötigen wir eine Kontaktmöglichkeit und für die Buchung die jeweils erforderlichen Angaben. Zusätzliche Wünsche können Sie freiwillig mitteilen. Bitte übermitteln Sie keine Gesundheitsdaten oder Ausweisdokumente über das Freitextfeld."
+        ],
+        [
+          "p",
+          "Für Rechnungen, steuerliche Nachweise und die Bearbeitung von Beschwerden verarbeiten wir die notwendigen Daten aufgrund gesetzlicher Pflichten (Buchst. c). Für allgemeine und geschäftliche Anfragen, den Schutz der Website vor Missbrauch und die Geltendmachung oder Abwehr von Ansprüchen stützen wir uns auf entsprechende berechtigte Interessen (Buchst. f). Eine optionale Reichweitenanalyse erfolgt aufgrund Ihrer Einwilligung in den Datenschutzeinstellungen (Buchst. a)."
+        ],
+        [
+          "h",
+          "Herkunft und Empfänger der Daten"
+        ],
+        [
+          "p",
+          "Die meisten Angaben erhalten wir direkt von Ihnen. Bucht eine mitreisende Person, Ihr Arbeitgeber oder eine andere Agentur für Sie, können wir von dort Namen, Kontaktdaten und für die gebuchte Leistung erforderliche Angaben erhalten. Diese Hinweise stehen auch den Mitreisenden zur Verfügung. Benötigte Daten erhalten die beteiligten Beförderungsunternehmen, Unterkünfte, Reiseleitungen oder Charterunternehmen. Buchhaltung, Versicherer und Behörden erhalten Daten, soweit es der Vorgang oder eine Rechtsvorschrift erfordert."
+        ],
+        [
+          "p",
+          "Bei Reisenden, die selbst keine Vertragspartei sind, verarbeiten wir erforderliche Angaben aufgrund unseres berechtigten Interesses an der Organisation der vereinbarten Leistung für diese Person unter Wahrung ihrer Rechte."
+        ],
+        [
+          "p",
+          "{{tehnicki_primatelji}}"
+        ],
+        [
+          "h",
+          "Speicherdauer und Übermittlungen"
+        ],
+        [
+          "p",
+          "Schriftliche Beschwerden dokumentieren wir ein Jahr ab Eingang. Vertragsdaten speichern wir, soweit dies zur Durchführung der Buchung und für Rechtsansprüche bis zum Ablauf der geltenden Fristen oder bis zum Abschluss eines Verfahrens erforderlich ist. Buchungsbelege speichern wir während der für die jeweilige Belegart vorgeschriebenen Frist. {{rokovi_obrade}}"
+        ],
+        [
+          "p",
+          "{{medunarodni_prijenosi}}"
+        ],
+        [
+          "h",
+          "Ihre Rechte"
+        ],
+        [
+          "p",
+          "Nach Maßgabe der DSGVO können Sie Auskunft, Berichtigung, Löschung oder Einschränkung der Verarbeitung verlangen. Bei automatisierter Verarbeitung auf Grundlage eines Vertrags oder einer Einwilligung besteht auch ein Recht auf Datenübertragbarkeit. Einer Verarbeitung aufgrund berechtigter Interessen können Sie aus Gründen widersprechen, die sich aus Ihrer besonderen Situation ergeben. Ihre Einwilligung können Sie jederzeit widerrufen. Der Widerruf berührt die Rechtmäßigkeit der vorherigen Verarbeitung nicht."
+        ],
+        [
+          "p",
+          "Wir antworten innerhalb eines Monats. Rechtfertigen Komplexität oder Anzahl der Anträge eine Verlängerung um bis zu zwei weitere Monate, teilen wir dies und die Gründe dafür im ersten Monat mit. Sie können sich bei [AZOP, der kroatischen Datenschutzaufsicht](https://azop.hr/kontakt/), oder bei der Aufsichtsbehörde Ihres gewöhnlichen Aufenthaltsorts, Ihres Arbeitsplatzes oder des Orts des mutmaßlichen Verstoßes beschweren. [Cookies und Einstellungen](@cookies)."
+        ]
+      ]
+    },
+    "cookies": {
+      "title": "Cookies und externe Inhalte",
+      "blocks": [
+        [
+          "p",
+          "Über „Cookie-Einstellungen“ in der Fußzeile können Sie Ihre Auswahl jederzeit ändern. Notwendige Technologien stellen die angeforderten Funktionen bereit und speichern Ihre Auswahl. Über optionale Technologien entscheiden Sie gesondert. Auch nach einer Ablehnung können Sie uns eine Anfrage senden."
+        ],
+        [
+          "p",
+          "Die Reichweitenanalyse beginnt erst mit Ihrer Einwilligung. Sie können diese in den Einstellungen widerrufen. Bei optionalen externen Inhalten nennen wir den jeweiligen Anbieter und die Daten, die er beim Laden erhält."
+        ],
+        [
+          "h",
+          "Auf dieser Website eingesetzte Technologien"
+        ],
+        [
+          "p",
+          "{{popis_tehnologija}}"
+        ],
+        [
+          "p",
+          "Informationen zu Zwecken, Empfängern und Ihren Rechten finden Sie in den [Datenschutzhinweisen](@privacy)."
+        ]
+      ]
+    }
+  }
+}

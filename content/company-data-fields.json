@@ -1,0 +1,13 @@
+{
+  "telefon": "Službeni telefonski broj i namjena ako ih je više.",
+  "radno_vrijeme": "Stvarna dostupnost zaposlenika za izravan kontakt po hrvatskom vremenu.",
+  "telefaks": "Službeni broj ili lokalizirana istinita izjava o tome koristi li tvrtka telefaks.",
+  "voditelj": "Ime i prezime voditelja poslova prema važećoj prijavi Ministarstvu.",
+  "uplata_kapitala": "Nakon provjere unijeti je li registrirani kapital u cijelosti uplaćen i podatak koji zakon traži ako nije.",
+  "ostali_racuni": "Nakon provjere svih aktivnih računa upisati ostale banke, njihova sjedišta i račune ili odobriti prazan niz ako nema drugih.",
+  "fotografska_prava": "Autor, djelo, izvor, licencija i izmjene stvarno korištenih fotografija. Prazan niz dopušten ako taj blok nije potreban i prava su uređena.",
+  "tehnicki_primatelji": "Stvarni tehnički primatelji/kategorije, svrhe i uloge. Provjeriti i primatelje plaćanja. U tekst umetnuti samo uključene tehnologije.",
+  "rokovi_obrade": "Odobreni rokovi ili precizni kriteriji čuvanja za nenaručene upite, zapise, analitiku i sigurnosne kopije.",
+  "medunarodni_prijenosi": "Stvarni prijenosi izvan EGP-a, zemlje i mehanizmi zaštite ili potvrđena činjenica da ih nema; gdje dobiti presliku zaštitnih mjera.",
+  "popis_tehnologija": "Stvarna imena, domene/pružatelji, svrha, trajanje i izbor za aktivne tehnologije. Ako nema neobveznih, opisati stvarno stanje."
+}

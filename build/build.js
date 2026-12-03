@@ -263,6 +263,16 @@ function common(doc, p) {
   if (ovLast) { const li = ovLast.cloneNode(true); li.querySelector('a').setAttribute('href', '/gallery'); li.querySelector('a').textContent = 'Gallery'; ovLast.parentNode.insertBefore(li, ovLast); }
   const footJournal = [...doc.querySelectorAll('footer a')].find((a) => a.getAttribute('href') === '/journal');
   if (footJournal) { const g = footJournal.cloneNode(true); g.setAttribute('href', '/gallery'); g.textContent = 'Gallery'; footJournal.parentNode.insertBefore(g, footJournal.nextSibling); }
+  // footer legal group: all seven legal pages plus cookie settings
+  const legalGroup = [...doc.querySelectorAll('footer .group')].find((g) => /Legal/i.test(text(g.querySelector('.group-label'))));
+  if (legalGroup) {
+    const proto = legalGroup.querySelector('a');
+    const cls = proto ? proto.getAttribute('class') || '' : '';
+    const label = legalGroup.querySelector('.group-label').outerHTML;
+    const names = UI.footer;
+    const links = LEGAL_ORDER.map((k, i) => `<a href="/${k}" class="${cls}">${esc(names[i])}</a>`).join(' ');
+    legalGroup.innerHTML = label + ' ' + links + ` <a href="/cookies" class="${cls}">${esc(names[7])}</a>`;
+  }
   // current page marker in nav
   doc.querySelectorAll('nav.bar .nav a, .overlay__list a').forEach((a) => {
     const h = a.getAttribute('href');
@@ -710,6 +720,56 @@ function galleryMain() {
 </section></main>`;
 }
 
+
+/* ------------------------------------------------------------------ legal pages (from Tomislav's Adrion-web package) */
+const LEGAL = require(path.join(ROOT, 'content/legal-texts.json')).en;
+const COMPANY = require(path.join(ROOT, 'content/company-data.json')).en;
+const UI = require(path.join(ROOT, 'content/ui-text-en.json'));
+const LEGAL_ORDER = ['impressum', 'terms', 'cancellation', 'complaints', 'travel-protection', 'privacy', 'cookies'];
+const FIELD_LABEL = {
+  telefon: 'official phone number', radno_vrijeme: 'contact hours', telefaks: 'fax statement', voditelj: 'travel agency manager',
+  uplata_kapitala: 'share capital paid-in statement', ostali_racuni: 'other bank accounts', fotografska_prava: 'photo credits',
+  tehnicki_primatelji: 'technical recipients', rokovi_obrade: 'retention periods', medunarodni_prijenosi: 'transfers outside the EEA',
+  popis_tehnologija: 'list of technologies on this website',
+};
+const PENDING = new Set();
+function legalInline(raw) {
+  let out = '', last = 0;
+  const re = /\[([^\]]+)\]\(([^)]+)\)/g; let m;
+  while ((m = re.exec(raw))) {
+    out += esc(raw.slice(last, m.index));
+    let href = m[2];
+    if (href.startsWith('@')) href = '/' + href.slice(1);
+    const ext = /^https?:/.test(href);
+    out += `<a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(m[1])}</a>`;
+    last = re.lastIndex;
+  }
+  return out + esc(raw.slice(last));
+}
+function legalBody(key) {
+  const parts = [];
+  for (const [kind, raw] of LEGAL[key].blocks) {
+    let html = legalInline(raw).replace(/\{\{([a-z_]+)\}\}/g, (_, f) => {
+      const v = COMPANY[f];
+      if (typeof v === 'string') return esc(v.trim());
+      PENDING.add(f);
+      return `<mark class="ax-pending" title="Waiting for Adrion to confirm this detail">Pending: ${esc(FIELD_LABEL[f] || f)}</mark>`;
+    });
+    if (!html.replace(/<[^>]+>/g, '').trim()) continue;
+    parts.push(kind === 'h' ? `<h2>${html}</h2>` : `<p>${html}</p>`);
+  }
+  return parts.join('\n');
+}
+function upgradeLegal(doc, key) {
+  const main = doc.querySelector('main.content-page') || doc.querySelector('main');
+  const h1 = main.querySelector('h1');
+  if (h1) h1.textContent = LEGAL[key].title;
+  const kick = main.querySelector('.kicker');
+  if (kick) kick.textContent = 'Legal';
+  const art = main.querySelector('article.prose');
+  art.innerHTML = legalBody(key);
+}
+
 /* ------------------------------------------------------------------ assemble */
 function render(p, doc, opts = {}) {
   const ld = [];
@@ -733,11 +793,13 @@ function render(p, doc, opts = {}) {
     else if (p === '/journal') upgradeJournal(doc);
     else if (p.startsWith('/journal/')) upgradeArticle(doc, p, ld);
     else if (p === '/inquire') upgradeInquire(doc);
+    else if (LEGAL[(opts.as || p).slice(1)]) upgradeLegal(doc, (opts.as || p).slice(1));
   }
   images(doc);
   if (opts.ld) ld.push(...opts.ld);
   const bodyHtml = doc.body.innerHTML;
-  const title = opts.title || v.head.title;
+  const lk = (opts.as || p).slice(1);
+  const title = opts.title || (LEGAL[lk] ? LEGAL[lk].title + ' — Adrion Custom Travel Agency' : v.head.title);
   let metas = v.head.metas;
   let links = v.head.links;
   if (opts.metas) { metas = opts.metas; links = opts.links; }
@@ -754,6 +816,18 @@ for (const p of Object.keys(PAGES)) {
   write(path.join(OUT, file), html);
   written.push(p);
 }
+/* legal pages that the captured site did not have */
+for (const key of LEGAL_ORDER) {
+  const p = '/' + key;
+  if (PAGES[p]) continue;
+  const shell = parseHTML('<!doctype html><html><head></head><body>' + CAP.pages['/terms'].body.replace(/<!--[\s\S]*?-->/g, '') + '</body></html>').document;
+  const title = LEGAL[key].title + ' — Adrion Custom Travel Agency';
+  const metas = [`<meta name="description" content="${esc(LEGAL[key].title)}">`, `<meta property="og:title" content="${esc(title)}">`, `<meta property="og:url" content="${ORIGIN}${p}">`, '<meta property="og:type" content="website">', '<meta property="og:locale" content="en_US">', '<meta name="theme-color" content="#0a0a0a">'];
+  const links = CAP.pages['/terms'].head.links.filter((l) => !/alternate|canonical/.test(l)).concat([`<link rel="canonical" href="${ORIGIN}${p}">`]);
+  write(path.join(OUT, key + '/index.html'), render(p, shell, { title, metas, links, as: p }));
+  written.push(p);
+}
+if (PENDING.size) console.log('Legal pages waiting for company data: ' + [...PENDING].join(', '));
 /* gallery page: reuse the site shell from a content page */
 {
   const shell = parseHTML('<!doctype html><html><head></head><body>' + CAP.pages['/fleet'].body.replace(/<!--[\s\S]*?-->/g, '') + '</body></html>').document;

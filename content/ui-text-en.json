@@ -1,0 +1,51 @@
+{
+  "footer": [
+    "Agency details",
+    "Terms of business",
+    "Cancellation and refunds",
+    "Written complaints",
+    "Insurance and insolvency protection",
+    "Privacy",
+    "Cookies",
+    "Cookie settings"
+  ],
+  "footerLine": "Adrion custom travel agency d.o.o. · turistička agencija (travel agency) · Radnička cesta 80, 10000 Zagreb, Croatia",
+  "consent": [
+    "Your privacy settings",
+    "Necessary technologies help the website work. You can decide whether to allow analytics and load optional external content.",
+    "Reject optional",
+    "Accept all",
+    "Customise",
+    "Necessary",
+    "Analytics",
+    "External content",
+    "Save choices",
+    "Cookie settings"
+  ],
+  "embed": [
+    "Load map",
+    "Load yacht search",
+    "Load accommodation search",
+    "Loading this content connects your browser to the provider named alongside the search or map. You can also ask Adrion directly about availability.",
+    "Enquire with Adrion"
+  ],
+  "preliminary": "This is a non-binding travel proposal. If the itinerary suits you, ask us for the final offer.",
+  "receipt": "We have received your enquiry. Your travel advisor will reply by {{rok}}.",
+  "failure": "Your enquiry could not be sent. Please try again or email info@adriondmc.com.",
+  "headline": "Discover Croatia on a private journey or day tour. Transfers, charters and accommodation can also be booked individually or as part of your journey.",
+  "role": "Your offer identifies the contracting provider, Adrion’s role and who receives your payment.",
+  "contact": "We use these details to answer your enquiry and prepare your proposal. Read our privacy notice.",
+  "privacy_settings": "Reject optional / Accept all / Customise / Save choices",
+  "cta": {
+    "Putovanje": "Request Your Journey",
+    "Transfer": "Request a Transfer",
+    "Izlet": "Enquire About This Day Tour",
+    "Charter": "Enquire About a Charter",
+    "Smještaj": "Enquire About a Stay",
+    "Upit": "Send an Enquiry",
+    "Prijedlog": "Request the Final Offer",
+    "Sklapanje ugovora": "Order with Obligation to Pay",
+    "Uplata po ugovoru": "Pay Deposit of {{iznos}}",
+    "Doplata": "Pay Balance of {{iznos}}"
+  }
+}

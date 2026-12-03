@@ -9,7 +9,7 @@ let n = 0;
 const svg = () => { const h = [28, 200, 35, 160, 15, 190][n++ % 6]; return `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1067"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h},28%,34%)"/><stop offset="1" stop-color="hsl(${h + 30},22%,16%)"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`; };
 const jobs = (process.argv[2] || '/,/destinations,/destinations/srednja-dalmacija,/destinations/central-dalmatia-signature-land-and-sea,/one-day-journeys,/charter,/luxury-accommodation,/about,/journal,/gallery,/fleet,/transfers').split(',');
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch(process.env.PWEXE ? { executablePath: process.env.PWEXE } : {});
   for (const [vp, w, h] of [['d', 1440, 900], ['m', 390, 844]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
     await ctx.route(/^https?:\/\/(?!localhost)/, (r) => {

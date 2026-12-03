@@ -5,7 +5,7 @@ const T = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' }
 const srv = http.createServer((q, s) => { let f = path.join(DIST, decodeURIComponent(q.url.split('?')[0])); if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html'); if (!fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s); }).listen(4177);
 const land = `<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1334"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc3e0"/><stop offset=".5" stop-color="#e9d9b8"/></linearGradient></defs><rect width="2000" height="1334" fill="url(#s)"/><path d="M0 700 L300 380 L520 560 L800 300 L1100 520 L1400 260 L1700 500 L2000 420 L2000 1334 L0 1334Z" fill="#7d7a70"/><path d="M0 980 Q1000 900 2000 1000 L2000 1334 L0 1334Z" fill="#2f6f8f"/></svg>`;
 (async () => {
-  const b = await chromium.launch(); const errs = [];
+  const b = await chromium.launch(process.env.PWEXE ? { executablePath: process.env.PWEXE } : {}); const errs = [];
   for (const [name, W, H] of [['desk', 1440, 900], ['phone', 390, 844], ['ipad', 820, 1180]]) {
     const ctx = await b.newContext({ viewport: { width: W, height: H } });
     await ctx.route(/^https?:\/\/(?!localhost)/, (r) => r.request().resourceType() === 'image' ? r.fulfill({ status: 200, contentType: 'image/svg+xml', body: land }) : r.fulfill({ status: 200, body: '' }));
