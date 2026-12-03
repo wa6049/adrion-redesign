@@ -5,7 +5,8 @@
   const $ = (s, el = root) => el.querySelector(s);
   const $$ = (s, el = root) => [...el.querySelectorAll(s)];
   const D = JSON.parse($('#cz-data').textContent);
-  const str = (sel) => { const el = $(`#cz-strings ${sel}`); return el ? el.textContent.trim() : ''; };
+  const cache = new Map();
+  const str = (sel) => { if (!cache.has(sel)) { const el = $(`#cz-strings ${sel}`); cache.set(sel, el ? el.textContent.trim() : ''); } return cache.get(sel); };
   const S = (k) => str(`[data-k="${k}"]`) || k;
   const lang = document.documentElement.lang || 'en';
   const money = new Intl.NumberFormat(lang, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
@@ -96,7 +97,7 @@
 
     // receipt
     $('[data-rtitle]').textContent = jTitle(j.id);
-    $('[data-rfacts]').textContent = [str(`[data-style-name="${r.st.id}"]`), j.oneDay ? S('oneDay') : plural(j.days + state.nights, 'day', 'days'), plural(state.guests, 'guest', 'guests'), str(`[data-season-name="${state.season}"]`)].join('  ·  ');
+    $('[data-rfacts]').textContent = [str(`[data-style-name="${r.st.id}"]`), j.oneDay ? S('oneDay') : plural(j.days + state.nights, 'day', 'days'), plural(state.guests, 'guest', 'guests'), str(`[data-season-name="${state.season}"]`)].join(' / ');
     const now = new Map(r.lines.map((l) => [l.k, l]));
     $('[data-lines]').innerHTML = r.lines.map((l) => `<li class="cz-r__line${l.minus ? ' is-minus' : ''}${l.v < 0 && !l.minus ? ' is-less' : ''}${prevLines.size && (!prevLines.has(l.k) || Math.round(prevLines.get(l.k).v) !== Math.round(l.v)) ? ' is-new' : ''}"><span class="cz-r__lab">${l.label}</span><span class="cz-r__dots" aria-hidden="true"></span><span class="cz-r__amt">${l.v < 0 ? '−' : ''}${money.format(Math.abs(Math.round(l.v)))}</span></li>`).join('');
     prevLines = now;
@@ -104,9 +105,19 @@
     roll($('[data-total]'), r.total);
     roll($('[data-barpp]'), r.pp);
     const incl = $(`#cz-strings [data-jincl="${CSS.escape(j.id)}"]`);
-    $('[data-incl]').innerHTML = incl ? [...incl.children].slice(0, 7).map((s) => `<li>${s.textContent}</li>`).join('') : '';
+    const items = incl ? [...incl.children] : [];
+    $('[data-incl]').innerHTML = items.map((s) => `<li>${s.textContent}</li>`).join('');
+    $('[data-incl-count]').textContent = items.length ? `(${items.length})` : '';
+    $('.cz-r__incl').hidden = !items.length;
+    $('[data-stampstyle]').textContent = str(`[data-style-name="${r.st.id}"]`);
     const d = new Date();
-    $('[data-no]').textContent = `${S('no')} ADR-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${(Math.round(r.total) % 9973).toString().padStart(4, '0')}`;
+    const ref = (Math.round(r.total) % 9973).toString().padStart(4, '0');
+    $('[data-no]').textContent = `${S('no')} ADR-${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, '0')}-${ref}`;
+    $('[data-date]').textContent = d.toLocaleDateString(lang, { day: 'numeric', month: 'short', year: 'numeric' });
+    // a barcode drawn from the reference, so it changes with the estimate
+    let bars = '', x = 0, seed = +ref + 17;
+    while (x < 100) { seed = (seed * 9301 + 49297) % 233280; const w = 0.6 + (seed % 5) * 0.45; bars += `<i style="left:${x.toFixed(2)}%;width:${w.toFixed(2)}%"></i>`; x += w + 0.7 + ((seed >> 3) % 4) * 0.5; }
+    $('[data-barcode]').innerHTML = bars;
     root.dataset.style = r.st.id;
   }
 
@@ -143,6 +154,7 @@
   $$('[data-addon]').forEach((cb) => cb.addEventListener('change', () => { cb.checked ? state.addons.add(cb.dataset.addon) : state.addons.delete(cb.dataset.addon); render(); }));
   $('.cz-form').addEventListener('submit', (e) => e.preventDefault());
 
+  addEventListener('beforeprint', () => { $('.cz-r__incl').open = true; });
   $('[data-print]').addEventListener('click', () => window.print());
   $('[data-request]').addEventListener('click', () => {
     const r = compute();

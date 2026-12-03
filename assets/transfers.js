@@ -108,7 +108,8 @@
       else {
         const f = t / travel, e = f < 0.5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2;
         const p = route.getPointAtLength((r.reversed ? 1 - e : e) * r.len);
-        spark.setAttribute('cx', p.x); spark.setAttribute('cy', p.y);
+        const k = plate.offsetWidth / VW, s = parseFloat(plate.style.getPropertyValue('--s')) || 1;
+        spark.style.transform = `translate3d(${(p.x * k).toFixed(1)}px, ${(p.y * k).toFixed(1)}px, 17px) scale(${(1 / s).toFixed(3)})`;
         spark.style.opacity = String(Math.min(1, Math.sin(f * Math.PI) * 3));
       }
       requestAnimationFrame(step);

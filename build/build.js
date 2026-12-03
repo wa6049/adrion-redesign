@@ -21,7 +21,9 @@ const IMG_BASE = process.env.IMG_BASE !== undefined ? process.env.IMG_BASE : ORI
 const VERSION = '2026-10-20';
 const ASSET_V = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets/enhance.css')) + fs.readFileSync(path.join(ROOT, 'assets/site.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.css')) + fs.readFileSync(path.join(ROOT, 'assets/customise.js')) + fs.readFileSync(path.join(ROOT, 'assets/customise.css'))).digest('hex').slice(0, 10);
 
-const CAP = require(path.join(ROOT, 'source/adrion-capture.json'));
+// One official phone number across the site (Tomislav, 3 Dec 2026): +385 91 604 6578 replaces +385 99 512 1707
+const PHONE = { display: '+385 91 604 6578', tel: '+385916046578' };
+const CAP = JSON.parse(fs.readFileSync(path.join(ROOT, 'source/adrion-capture.json'), 'utf8').split('+385 99 512 1707').join(PHONE.display).split('+385995121707').join(PHONE.tel));
 const { REGIONS, THEMES, PLACE, MOMENT, NAMED, EXCLUDE, COORDS } = require(path.join(ROOT, 'data/places.js'));
 const UNOTES = require(path.join(ROOT, 'data/unsplash-notes.js'));
 
@@ -237,7 +239,7 @@ function cssFor(html) {
 /* ------------------------------------------------------------------ JSON-LD */
 const ORG = {
   '@type': 'TravelAgency', '@id': ORIGIN + '/#agency', name: 'Adrion Custom Travel Agency', url: ORIGIN + '/',
-  email: 'info@adriondmc.com', telephone: '+385 99 512 1707', logo: ORIGIN + '/apple-touch-icon.png',
+  email: 'info@adriondmc.com', telephone: PHONE.display, logo: ORIGIN + '/apple-touch-icon.png',
   address: { '@type': 'PostalAddress', addressLocality: 'Zagreb', addressCountry: 'HR' },
   areaServed: 'Croatia',
   sameAs: ['https://www.instagram.com/adrion.dmc', 'https://www.facebook.com/adrion.dmc', 'https://www.linkedin.com/company/adrion-dmc'],

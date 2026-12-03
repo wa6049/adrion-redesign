@@ -92,7 +92,7 @@ function transfersMain({ landPaths, img, esc, assetV }) {
   const sorted = Object.keys(PLACES).sort((x, y) => PLACES[x].name.localeCompare(PLACES[y].name, 'hr'));
   const chips = ROUTES.filter((r) => r.popular).map((r) => `<li><button type="button" class="tp-chip" data-a="${r.a}" data-b="${r.b}"><span>${esc(PLACES[r.a].name)}</span><svg class="tp-chip__to" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 5h13M10 1.5 14 5l-4 3.5"/></svg><span class="tp-sr">to</span><span>${esc(PLACES[r.b].name)}</span></button></li>`).join('');
   const land = `<symbol id="tp-land" viewBox="0 0 ${VB.join(' ')}">${landPaths.map((d) => `<path d="${d}"/>`).join('')}</symbol>`;
-  const depth = [14, 10, 6, 3].map((z, i) => `<svg class="tp-layer tp-layer--edge" style="--z:-${z}px;--o:${0.35 + i * 0.15}" viewBox="0 0 ${VB.join(' ')}" aria-hidden="true"><use href="#tp-land"/></svg>`).join('');
+  const depth = [10, 4].map((z, i) => `<svg class="tp-layer tp-layer--edge" style="--z:-${z}px;--o:${0.5 + i * 0.3}" viewBox="0 0 ${VB.join(' ')}" aria-hidden="true"><use href="#tp-land"/></svg>`).join('');
   const cards = VEHICLES.map((v) => `
     <li class="tp-car" data-v="${v.id}" data-seats="${v.seats}" data-bags="${v.bags}">
       <span class="tp-car__media">${img(v.photo, { alt: v.alt, sizes: '(max-width: 760px) 100vw, 360px', cls: 'ax-img' })}</span>
@@ -139,10 +139,12 @@ function transfersMain({ landPaths, img, esc, assetV }) {
           <path class="tp-grid" d="${graticule()}"/>
           <use href="#tp-land" class="tp-land"/>
           <g class="tp-dots">${Object.entries(PLACES).map(([k, p]) => { const [x, y] = proj(p.ll); return `<circle data-p="${k}" cx="${x}" cy="${y}" r="2.2"/>`; }).join('')}</g>
+        </svg>
+        <svg class="tp-layer tp-layer--route" viewBox="0 0 ${VB.join(' ')}">
           <path class="tp-route-glow" d=""/>
           <path class="tp-route" d=""/>
-          <circle class="tp-spark" r="4" cx="-20" cy="-20"/>
         </svg>
+        <span class="tp-spark"></span>
         <div class="tp-pin tp-pin--a" hidden><span class="tp-pin__stem"><span class="tp-pin__label"></span></span></div>
         <div class="tp-pin tp-pin--b" hidden><span class="tp-pin__stem"><span class="tp-pin__label"></span></span></div>
       </div>

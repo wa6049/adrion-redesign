@@ -149,21 +149,29 @@ function customiseMain({ journeys, D, durationOf, text, img, esc, assetV, region
     </form>
 
     <aside class="cz-side" id="cz-estimate" aria-label="Your estimate">
-      <div class="cz-receipt" aria-live="polite">
-        <div class="cz-r__top">
-          <span class="cz-r__brand">Adrion</span>
-          <span class="cz-r__doc">Journey estimate</span>
-          <span class="cz-r__no" data-no></span>
+      <div class="cz-receipt">
+        <div class="cz-r__paper">
+          <header class="cz-r__head">
+            <span class="cz-r__brand">Adrion</span>
+            <span class="cz-r__addr">Custom Travel Agency, Zagreb</span>
+            <span class="cz-r__addr">+385 91 604 6578</span>
+          </header>
+          <p class="cz-r__doc">Journey estimate</p>
+          <p class="cz-r__meta"><span data-no></span><span data-date></span></p>
+          <div class="cz-r__item">
+            <p class="cz-r__journey" data-rtitle></p>
+            <p class="cz-r__facts" data-rfacts></p>
+          </div>
+          <ul class="cz-r__lines" data-lines aria-live="polite"></ul>
+          <div class="cz-r__total"><span>Total for your group</span><span data-total>–</span></div>
+          <div class="cz-r__stampwrap">
+            <div class="cz-r__stamp" aria-live="polite"><span class="cz-r__stampstyle" data-stampstyle></span><span class="cz-r__pp" data-pp>–</span><span class="cz-r__ppunit">per person</span></div>
+          </div>
+          <details class="cz-r__incl"><summary>Included <span data-incl-count></span></summary><ul data-incl></ul></details>
+          <p class="cz-r__foot">This is an estimate, not an offer. Prices are samples until Adrion's price list is confirmed. Your final offer comes after we check dates and availability.</p>
+          <div class="cz-r__barcode" aria-hidden="true" data-barcode></div>
+          <p class="cz-r__thanks">Thank you</p>
         </div>
-        <div class="cz-r__label">
-          <p class="cz-r__journey" data-rtitle></p>
-          <p class="cz-r__facts" data-rfacts></p>
-          <div class="cz-r__pp"><span class="cz-r__ppnum" data-pp>–</span><span class="cz-r__ppunit">per person</span></div>
-        </div>
-        <ul class="cz-r__lines" data-lines></ul>
-        <div class="cz-r__total"><span>Total for your group</span><span data-total>–</span></div>
-        <div class="cz-r__incl"><p class="cz-r__h">Included</p><ul data-incl></ul></div>
-        <p class="cz-r__foot"><mark class="ax-pending">Sample prices</mark> This is an estimate, not an offer. Prices are samples until Adrion's price list is confirmed. Your final offer comes after we check dates and availability.</p>
       </div>
       <div class="cz-actions">
         <button type="button" class="cz-request" data-request>Request this journey</button>
