@@ -11,7 +11,7 @@ const LENGTHS = [['any', 'Any length'], ['1', 'One day'], ['2-4', '2 to 4 days']
 
 function finderMain({ journeys, D, durationOf, journeyCard, TIER, REGIONS, esc, img, REGION_IMG }) {
   const list = Object.values(journeys).filter((j) => /€/.test(j.price || '') || j.group === 'One-day');
-  const order = (j) => (j.group === 'One-day' ? 2 : TIER[j.path] === 'signature' ? 0 : 1);
+  const order = (j) => (j.group === 'One-day' ? 3 : ({ reserve: 0, signature: 1, classic: 2 })[TIER[j.path]] ?? 2);
   list.sort((a, b) => order(a) - order(b) || (a.region || '').localeCompare(b.region || '') || (a.cardTitle || a.title).localeCompare(b.cardTitle || b.title));
   const items = list.map((j) => {
     const doc = D(j.path);
@@ -36,7 +36,7 @@ function finderMain({ journeys, D, durationOf, journeyCard, TIER, REGIONS, esc, 
     <div class="jf-row">
       <div class="jf-seg" role="group" aria-label="Type">${pill('type', 'all', 'All', true)}${pill('type', 'multi', 'Multi-day', false)}${pill('type', 'day', 'Day tours', false)}</div>
       <label class="jf-select"><span class="jf-sr">Length</span><select name="len">${LENGTHS.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
-      <div class="jf-seg" role="group" aria-label="Style">${pill('tier', 'any', 'Any style', true)}${pill('tier', 'signature', 'Signature', false)}${pill('tier', 'classic', 'Classic', false)}</div>
+      <div class="jf-seg" role="group" aria-label="Style">${pill('tier', 'any', 'Any style', true)}${pill('tier', 'classic', 'Classic', false)}${pill('tier', 'signature', 'Signature', false)}${pill('tier', 'reserve', 'Reserve', false)}</div>
     </div>
     <div class="jf-row jf-row--ints" role="group" aria-label="Interests">${INTERESTS.map(([k, l]) => pill('int', k, l, false)).join('')}</div>
   </form>

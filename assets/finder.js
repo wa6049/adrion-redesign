@@ -8,7 +8,7 @@
   const st = { type: 'all', tier: 'any', region: '', int: new Set() };
   const q = new URLSearchParams(location.search);
   if (['multi', 'day'].includes(q.get('type'))) st.type = q.get('type');
-  if (['signature', 'classic'].includes(q.get('tier'))) st.tier = q.get('tier');
+  if (['classic', 'signature', 'reserve'].includes(q.get('tier'))) st.tier = q.get('tier');
   (q.get('interest') || '').split(',').filter(Boolean).forEach((i) => st.int.add(i));
   if (q.get('region') && root.querySelector(`.jf-region[data-v="${CSS.escape(q.get('region'))}"]`)) st.region = q.get('region');
   if (q.get('len') && len.querySelector(`option[value="${CSS.escape(q.get('len'))}"]`)) len.value = q.get('len');

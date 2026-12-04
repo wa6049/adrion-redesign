@@ -2,18 +2,10 @@
    Start from a real Adrion journey, choose a style, remove or add activities, and watch the receipt change.
    Every price below is a SAMPLE until Tomislav's price list arrives; the page says so. */
 
-// Styles. mult is relative to a Classic journey's published price.
-const STYLES = [
-  { id: 'classic', name: 'Classic', mult: 1, night: 190,
-    promise: 'The essential region, done privately and well.',
-    includes: ['Selected four-star hotels with daily breakfast', 'Private Mercedes-Benz transportation', 'Licensed local guides at the main sights', 'Free evenings to dine where you like'] },
-  { id: 'signature', name: 'Signature', mult: 1.28, night: 290,
-    promise: "Adrion's own route, with hosts and activities you would not find alone.",
-    includes: ['Adrion Travel Host throughout the journey', 'Curated boutique and five-star stays', 'Private Mercedes-Benz transportation', 'Adrion premium full-suspension e-bikes, ridden only if you want to', 'Winery, chef and local-host experiences', 'Signature welcome and farewell dinners', 'Selected photographs captured during the journey'] },
-  { id: 'reserve', name: 'Reserve', mult: 1.95, night: 520,
-    promise: 'The highest level: exclusive stays, private vessels and access arranged only for you.',
-    includes: ['Everything in Signature', 'Private villas and top suites', 'Host and driver at your disposal all day', 'Private yacht days where the route meets the sea', 'After-hours openings and private access'] },
-];
+// Styles come from build/tiers.js (Tomislav's 4 Dec rules). Same hotels in every style:
+// the price differs only by the tour leader (Signature, Reserve) and the private chef (Reserve).
+const { TIERS, ORDER, LEADER_PER_DAY, CHEF_PER_DAY, NIGHT_PP, tierMark } = require('./tiers');
+const STYLES = ORDER.map((id) => ({ id, ...TIERS[id] }));
 
 // Activities found in a journey's day-by-day text. price = per person, per day it appears.
 const ACTIVITIES = [
@@ -32,7 +24,7 @@ const ADDONS = [
   { id: 'arch', name: 'A day with our archaeologist-guide', per: 'group', price: 420 },
   { id: 'photo', name: 'Private photographer for one day', per: 'group', price: 650 },
   { id: 'somm', name: 'Private sommelier dinner', per: 'person', price: 190 },
-  { id: 'chef', name: "Chef's table at a private villa", per: 'person', price: 160 },
+  { id: 'chef', name: 'A private chef for the journey', per: 'day', price: CHEF_PER_DAY },
   { id: 'boatday', name: 'An extra private boat day', per: 'group', price: 1900 },
 ];
 
@@ -43,7 +35,7 @@ const SEASONS = [
   { id: 'high', name: 'High summer', months: 'July and August', mult: 1.15 },
 ];
 
-const { TIER, GROUP } = require('./catalog');
+const { TIER, PRICE_TIER, GROUP } = require('./catalog');
 const DEFAULT_JOURNEY = '/destinations/central-dalmatia-signature-land-and-sea';
 
 function buildData(journeys, D, durationOf, text) {
@@ -61,29 +53,33 @@ function buildData(journeys, D, durationOf, text) {
     const nd = parseInt(durationOf(j), 10);
     list.push({
       id: j.path, title: j.cardTitle || j.title, region: j.region,
-      tier: TIER[j.path] === 'signature' ? 'signature' : 'classic',
+      // tier: the style shown; ptier: the style its published price is for. Unassigned = priced as Signature.
+      tier: TIER[j.path] || '', ptier: PRICE_TIER[j.path] || 'signature',
+      reserveOk: TIER[j.path] === 'reserve',
       oneDay, days: oneDay ? 1 : nd || days.length || 1,
       base: +m[1].replace(/,/g, ''), nref: 6, g: GROUP[j.path] && GROUP[j.path][4] && GROUP[j.path][6] ? [GROUP[j.path][4], GROUP[j.path][5], GROUP[j.path][6]] : null,
       img: j.slides[0] || '', acts, incl,
     });
   }
-  const order = { signature: 0, classic: 1 };
+  const order = { reserve: 0, signature: 1, classic: 2, '': 3 };
   list.sort((a, b) => (a.oneDay - b.oneDay) || (order[a.tier] - order[b.tier]) || a.title.localeCompare(b.title));
   return list;
 }
 
 function customiseMain({ journeys, D, durationOf, text, img, esc, assetV, regions }) {
   const J = buildData(journeys, D, durationOf, text);
-  const groupOf = (j) => (j.oneDay ? 'Day experiences' : j.tier === 'signature' ? 'Signature journeys' : 'Classic journeys');
-  const groups = ['Signature journeys', 'Classic journeys', 'Day experiences'];
-  const options = groups.map((g) => `<optgroup label="${esc(g)}">${J.filter((j) => groupOf(j) === g).map((j) => `<option value="${j.id}"${j.id === DEFAULT_JOURNEY ? ' selected' : ''}>${esc(j.title)}</option>`).join('')}</optgroup>`).join('');
-  const styleTabs = STYLES.map((s) => `<button type="button" class="cz-style" role="radio" aria-checked="${s.id === 'signature'}" data-style="${s.id}"><span class="cz-style__name">${esc(s.name)}</span></button>`).join('');
-  const stylePanels = STYLES.map((s) => `<div class="cz-stylepanel" data-panel="${s.id}"${s.id === 'signature' ? '' : ' hidden'}><p class="cz-stylepanel__promise">${esc(s.promise)}</p><ul class="cz-stylepanel__list">${s.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>${s.id === 'reserve' ? '<p class="cz-stylepanel__note">Reserve journeys are confirmed by personal offer only.</p>' : ''}</div>`).join('');
+  const GROUP_NAME = { reserve: 'Reserve journeys', signature: 'Signature journeys', classic: 'Classic journeys', '': 'Journeys, style to be confirmed' };
+  const groupOf = (j) => (j.oneDay ? 'Day experiences' : GROUP_NAME[j.tier]);
+  const groups = [...Object.values(GROUP_NAME), 'Day experiences'];
+  const options = groups.filter((g) => J.some((j) => groupOf(j) === g)).map((g) => `<optgroup label="${esc(g)}">${J.filter((j) => groupOf(j) === g).map((j) => `<option value="${j.id}"${j.id === DEFAULT_JOURNEY ? ' selected' : ''}>${esc(j.title)}</option>`).join('')}</optgroup>`).join('');
+  const styleTabs = STYLES.map((s) => `<button type="button" class="cz-style" role="radio" aria-checked="${s.id === 'signature'}" data-style="${s.id}">${tierMark(s.id)}</button>`).join('');
+  const stylePanels = STYLES.map((s) => `<div class="cz-stylepanel" data-panel="${s.id}"${s.id === 'signature' ? '' : ' hidden'}><p class="cz-stylepanel__promise">${esc(s.promise)}</p><ul class="cz-stylepanel__list">${s.includes.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>${s.note ? `<p class="cz-stylepanel__note">${esc(s.note)}</p>` : ''}</div>`).join('');
+  const reserveOff = `<p class="cz-styles__off" data-reserve-off hidden>Reserve comes with a private charter. Choose a Land &amp; Sea journey to see it.</p>`;
   const seasons = SEASONS.map((s) => `<button type="button" class="cz-pill" role="radio" aria-checked="${s.id === 'spring'}" data-season="${s.id}"><span>${esc(s.name)}</span><small>${esc(s.months)}</small></button>`).join('');
   const addons = ADDONS.map((a) => `<li><label class="cz-toggle"><input type="checkbox" data-addon="${a.id}"><span class="cz-toggle__track" aria-hidden="true"></span><span class="cz-toggle__text"><span class="cz-toggle__name">${esc(a.name)}</span><span class="cz-toggle__meta" data-addon-meta="${a.id}"></span></span></label></li>`).join('');
   const thumbs = J.map((j) => `<span class="cz-thumb" data-thumb="${j.id}" hidden>${j.img ? img(j.img, { alt: '', sizes: '160px', cls: 'ax-img' }) : ''}</span>`).join('');
   const strings = {
-    perPerson: 'per person', perGroup: 'per group', forGroup: 'for your group', day: 'day', days: 'days', night: 'night', nights: 'nights',
+    perPerson: 'per person', perGroup: 'per group', perDay: 'per day, for your group', leader: 'Adrion tour leader', noLeader: 'Without a tour leader', chefIncl: 'Private chef', inReserve: 'included in Reserve', forGroup: 'for your group', day: 'day', days: 'days', night: 'night', nights: 'nights',
     guest: 'guest', guests: 'guests', guestsFew: 'guests', daysFew: 'days', nightsFew: 'nights', base: 'Journey price', style: 'Style', season: 'Season', extraNights: 'Extra nights',
     without: 'Without', addons: 'Added', total: 'Total', estimate: 'Journey estimate', no: 'No.', included: 'Included',
     removedNote: 'Removed from your journey', inJourney: 'in this journey', notInJourney: 'This journey has no activities to remove. Add something below.',
@@ -91,7 +87,7 @@ function customiseMain({ journeys, D, durationOf, text, img, esc, assetV, region
     groupNote: 'Private group of', oneDay: 'One day', classic: 'Classic', signature: 'Signature', reserve: 'Reserve',
   };
   const S = (k) => `<span data-k="${k}">${esc(strings[k])}</span>`;
-  const data = { journeys: J.map(({ incl, ...rest }) => rest), styles: STYLES.map(({ id, mult, night }) => ({ id, mult, night })), activities: ACTIVITIES.map(({ id, price }) => ({ id, price })), addons: ADDONS.map(({ id, per, price }) => ({ id, per, price })), seasons: SEASONS.map(({ id, mult }) => ({ id, mult })), def: DEFAULT_JOURNEY };
+  const data = { journeys: J.map(({ incl, ...rest }) => rest), styles: STYLES.map(({ id }) => ({ id })), leaderDay: LEADER_PER_DAY, chefDay: CHEF_PER_DAY, night: NIGHT_PP, activities: ACTIVITIES.map(({ id, price }) => ({ id, price })), addons: ADDONS.map(({ id, per, price }) => ({ id, per, price })), seasons: SEASONS.map(({ id, mult }) => ({ id, mult })), def: DEFAULT_JOURNEY };
 
   return `
 <link rel="stylesheet" href="/assets/customise.css?v=${assetV}">
@@ -107,6 +103,7 @@ function customiseMain({ journeys, D, durationOf, text, img, esc, assetV, region
       <section class="cz-sec" aria-labelledby="cz-style-h">
         <h2 class="cz-sec__title" id="cz-style-h">Choose a style</h2>
         <div class="cz-styles" role="radiogroup" aria-labelledby="cz-style-h">${styleTabs}</div>
+        ${reserveOff}
         ${stylePanels}
       </section>
 

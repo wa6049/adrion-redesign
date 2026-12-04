@@ -202,8 +202,7 @@ function mosaic(items, group) {
 function strip({ id, kicker, title, lede = '', items, more = '', moreText = 'View the full gallery', cls = '' }) {
   return `<section class="ax-section ax-strip ${cls}" aria-labelledby="${id}"><div class="ax-wrap"><header class="ax-head ax-reveal"><div><span class="ax-kicker">${esc(kicker)}</span><h2 id="${id}">${esc(title)}</h2>${lede ? `<p>${esc(lede)}</p>` : ''}</div>${more ? `<a class="ax-more" href="${more}">${esc(moreText)} <span aria-hidden="true">→</span></a>` : ''}</header><div class="ax-reveal">${mosaic(items, id)}</div></div></section>`;
 }
-const TIER_NAME = { signature: 'Signature', classic: 'Classic', reserve: 'Reserve' };
-const tierMark = (t) => (t ? `<span class="ax-tier ax-tier--${t}">${TIER_NAME[t]}</span>` : '');
+const { tierMark } = require('./tiers');
 function journeyCard(j, { tall = false } = {}) {
   const r = j.region ? REGIONS[j.region].short : '';
   const t = TIER[j.path] || '';
@@ -401,7 +400,7 @@ function upgradeHome(doc, ld) {
     const sig = ['/destinations/northern-central-dalmatia-grand-tour', '/destinations/istria-kvarner-grand-tour', '/destinations/southern-dalmatia-signature-land-and-sea'].map((p) => journeys[p]).filter(Boolean);
     const teaser = galleryFor({ n: 6, prefer: ['/img/places/hvar-3.webp', '/img/journeys/cetina/cetina-rapids-crew.webp', '/img/places/plitvice-falls.webp', '/img/moments/dining-6.webp', '/img/places/dubrovnik-above-2.webp', '/img/moments/yacht-4.webp'] });
     insertAfter(doc, where,
-      `<section class="ax-section ax-signature" aria-labelledby="sig-h"><div class="ax-wrap"><header class="ax-head ax-reveal"><div><span class="ax-kicker">Signature journeys</span><h2 id="sig-h">Our most complete journeys, start to finish.</h2><p>Each one private, each one shaped around your party. Book as presented or adapt it to your dates and pace.</p></div><a class="ax-more" href="/destinations">All destinations <span aria-hidden="true">→</span></a></header><ul class="ax-cards ax-cards--3 ax-reveal">${sig.map((j) => journeyCard(j, { tall: true })).join('')}</ul></div></section>`
+      `<section class="ax-section ax-signature" aria-labelledby="sig-h"><div class="ax-wrap"><header class="ax-head ax-reveal"><div><span class="ax-kicker">Signature and Reserve journeys</span><h2 id="sig-h">Our most complete journeys, start to finish.</h2><p>Each one private, each one shaped around your party. Book as presented or adapt it to your dates and pace.</p></div><a class="ax-more" href="/destinations">All destinations <span aria-hidden="true">→</span></a></header><ul class="ax-cards ax-cards--3 ax-reveal">${sig.map((j) => journeyCard(j, { tall: true })).join('')}</ul></div></section>`
       + strip({ id: 'teaser-h', kicker: 'The gallery', title: 'Croatia, frame by frame.', lede: 'Coast and canyon, island harbours and inland tables: a first look at the places our journeys reach.', items: teaser, more: '/gallery', cls: 'ax-teaser ax-section--rule' }));
   }
   ld.push(ORG, { '@type': 'WebSite', '@id': ORIGIN + '/#website', url: ORIGIN + '/', name: 'Adrion', publisher: { '@id': ORIGIN + '/#agency' }, inLanguage: 'en' });
@@ -464,7 +463,7 @@ function upgradeRegion(doc, slug, ld) {
     const jt = a.querySelector('.ax-jtext');
     jt.appendChild(name);
     const tr = TIER[j.path];
-    jt.insertAdjacentHTML('beforeend', `<span class="ax-jkick">${tr ? `<span class="ax-tier ax-tier--${tr} ax-tier--inline">${TIER_NAME[tr]}</span>` : ''}${esc(durationOf(j))}</span>`);
+    jt.insertAdjacentHTML('beforeend', `<span class="ax-jkick">${tierMark(tr, true)}${esc(durationOf(j))}</span>`);
   });
   const foot = doc.querySelector('main .wrap .foot');
   const items = galleryFor({ region: slug, n: 12, prefer: [] });

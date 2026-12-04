@@ -9,7 +9,7 @@ const { parseHTML } = require('linkedom');
 
 const INLINE = new Set(['A', 'STRONG', 'EM', 'B', 'I', 'BR', 'SPAN', 'SMALL', 'SUP', 'SUB', 'ABBR', 'TIME', 'MARK', 'CITE', 'Q', 'CODE', 'U', 'S']);
 const SKIP = new Set(['SCRIPT', 'STYLE', 'SVG', 'NOSCRIPT', 'TEMPLATE', 'IFRAME', 'CANVAS', 'VIDEO', 'PICTURE', 'IMG']);
-const ATTRS = ['alt', 'aria-label', 'title', 'placeholder', 'data-caption', 'data-title', 'data-label'];
+const ATTRS = ['alt', 'aria-label', 'title', 'placeholder', 'data-caption', 'data-title', 'data-label', 'label'];
 const hasWords = (s) => /[A-Za-z]{2}/.test(s);
 const norm = (s) => s.replace(/\s+/g, ' ').trim();
 

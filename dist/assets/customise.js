@@ -21,6 +21,7 @@
   const state = { style: 'signature', journey: J[q.get('j')] ? q.get('j') : D.def, guests: 4, nights: 0, season: 'spring', removed: new Set(), addons: new Set() };
   const sel = $('select[name="journey"]');
   sel.value = state.journey;
+  if (q.get('s') && ST[q.get('s')] && (q.get('s') !== 'reserve' || J[state.journey].reserveOk)) state.style = q.get('s');
 
   const PR = new Intl.PluralRules(lang);
   const plural = (n, one, many) => { const c = PR.select(n); return `${n} ${c === 'one' ? S(one) : c === 'few' ? S(many + 'Few') : S(many)}`; };
@@ -37,20 +38,25 @@
       if (N === 4) basePP = p4; else if (N === 5 && p5) basePP = p5; else if (N === 6) basePP = p6;
       else { const v = (6 * p6 - 4 * p4) / 2, F = 4 * p4 - 4 * v; basePP = Math.max(v, F / N + v); }
     } else basePP = j.base * (0.72 + (0.28 * j.nref) / N);
-    const styleMult = st.mult / ST[j.tier].mult;
+    // Same hotels in every style (Tomislav, 4 Dec): the style changes only the tour leader and the chef.
     const lines = [];
     const base = basePP * N;
+    const days = (j.oneDay ? 1 : j.days) + (j.oneDay ? 0 : state.nights);
+    const pricedWithLeader = j.ptier !== 'classic';
     lines.push({ k: 'base', label: `${S('base')}, ${plural(N, 'guest', 'guests')}`, v: base });
-    if (styleMult !== 1) lines.push({ k: 'style', label: `${str(`[data-style-name="${st.id}"]`)} ${S('styleUp')}`, v: base * (styleMult - 1) });
-    if (sea.mult !== 1) lines.push({ k: 'season', label: `${S('season')}: ${str(`[data-season-name="${sea.id}"]`)}`, v: base * styleMult * (sea.mult - 1) });
-    if (!j.oneDay && state.nights) lines.push({ k: 'nights', label: `${S('extraNights')}, ${plural(state.nights, 'night', 'nights')}`, v: state.nights * st.night * sea.mult * N });
+    if (sea.mult !== 1) lines.push({ k: 'season', label: `${S('season')}: ${str(`[data-season-name="${sea.id}"]`)}`, v: base * (sea.mult - 1) });
+    if (!j.oneDay && state.nights) lines.push({ k: 'nights', label: `${S('extraNights')}, ${plural(state.nights, 'night', 'nights')}`, v: state.nights * D.night * sea.mult * N });
+    if (st.id === 'classic' && pricedWithLeader) lines.push({ k: 'leader', label: `${S('noLeader')} (${plural(days, 'day', 'days')})`, v: -D.leaderDay * days, minus: true });
+    if (st.id !== 'classic' && !pricedWithLeader) lines.push({ k: 'leader', label: `${S('leader')} (${plural(days, 'day', 'days')})`, v: D.leaderDay * days });
+    if (st.id === 'reserve') lines.push({ k: 'chef', label: `${S('chefIncl')} (${plural(days, 'day', 'days')})`, v: D.chefDay * days });
     for (const id of state.removed) {
       const n = j.acts[id]; if (!n) continue;
-      lines.push({ k: 'rm-' + id, label: `${S('without')}: ${str(`[data-act-name="${id}"]`)} (${plural(n, 'day', 'days')})`, v: -ACT[id].price * n * N * styleMult, minus: true });
+      lines.push({ k: 'rm-' + id, label: `${S('without')}: ${str(`[data-act-name="${id}"]`)} (${plural(n, 'day', 'days')})`, v: -ACT[id].price * n * N, minus: true });
     }
     for (const id of state.addons) {
       const a = ADD[id];
-      lines.push({ k: 'add-' + id, label: str(`[data-addon-name="${id}"]`), v: a.per === 'person' ? a.price * N : a.price });
+      if (id === 'chef' && st.id === 'reserve') continue; // included in Reserve
+      lines.push({ k: 'add-' + id, label: str(`[data-addon-name="${id}"]`), v: a.per === 'person' ? a.price * N : a.per === 'day' ? a.price * days : a.price });
     }
     const total = Math.max(0, lines.reduce((s, l) => s + l.v, 0));
     return { j, st, lines, total, pp: total / N };
@@ -100,7 +106,20 @@
     const nightsBox = $('[data-stepper="nights"]');
     nightsBox.classList.toggle('is-disabled', j.oneDay);
     $$('button', nightsBox).forEach((b) => (b.disabled = j.oneDay));
-    $$('[data-addon-meta]').forEach((m) => { const a = ADD[m.dataset.addonMeta]; m.textContent = `${money.format(a.price)} ${a.per === 'person' ? S('perPerson') : S('perGroup')}`; });
+    $$('[data-addon-meta]').forEach((m) => {
+      const a = ADD[m.dataset.addonMeta];
+      const incl = a.id === 'chef' && r.st.id === 'reserve';
+      m.textContent = incl ? S('inReserve') : `${money.format(a.price)} ${a.per === 'person' ? S('perPerson') : a.per === 'day' ? S('perDay') : S('perGroup')}`;
+      const cb = $(`[data-addon="${a.id}"]`);
+      cb.disabled = incl;
+      if (incl) cb.checked = true; else cb.checked = state.addons.has(a.id);
+      cb.closest('.cz-toggle').classList.toggle('is-included', incl);
+    });
+    // Reserve only with a charter journey
+    const rb = $('.cz-style[data-style="reserve"]');
+    rb.setAttribute('aria-disabled', String(!j.reserveOk));
+    rb.tabIndex = j.reserveOk ? 0 : -1;
+    $('[data-reserve-off]').hidden = j.reserveOk;
 
     // receipt
     $('[data-rtitle]').textContent = jTitle(j.id);
@@ -129,10 +148,14 @@
   }
 
   /* ---------- controls ---------- */
+  function setStyle(id) {
+    state.style = id;
+    $$('.cz-style').forEach((x) => x.setAttribute('aria-checked', String(x.dataset.style === id)));
+    $$('.cz-stylepanel').forEach((p) => (p.hidden = p.dataset.panel !== id));
+  }
   $$('.cz-style').forEach((b) => b.addEventListener('click', () => {
-    state.style = b.dataset.style;
-    $$('.cz-style').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
-    $$('.cz-stylepanel').forEach((p) => (p.hidden = p.dataset.panel !== state.style));
+    if (b.getAttribute('aria-disabled') === 'true') { $('[data-reserve-off]').classList.add('is-flash'); setTimeout(() => $('[data-reserve-off]').classList.remove('is-flash'), 900); return; }
+    setStyle(b.dataset.style);
     render();
   }));
   $$('[data-season]').forEach((b) => b.addEventListener('click', () => {
@@ -143,13 +166,17 @@
   // arrow keys inside radio groups
   $$('[role="radiogroup"]').forEach((g) => g.addEventListener('keydown', (e) => {
     if (!/Arrow(Left|Right|Up|Down)/.test(e.key)) return;
-    const items = $$('[role="radio"]', g), i = items.indexOf(document.activeElement);
+    const items = $$('[role="radio"]', g).filter((x) => x.getAttribute('aria-disabled') !== 'true'), i = items.indexOf(document.activeElement);
     if (i < 0) return;
     e.preventDefault();
     const n = items[(i + (/Left|Up/.test(e.key) ? -1 : 1) + items.length) % items.length];
     n.focus(); n.click();
   }));
-  sel.addEventListener('change', () => { state.journey = sel.value; state.removed.clear(); renderActs(); render(); });
+  sel.addEventListener('change', () => {
+    state.journey = sel.value; state.removed.clear();
+    if (state.style === 'reserve' && !J[state.journey].reserveOk) setStyle('signature');
+    renderActs(); render();
+  });
   const limits = { guests: [1, 12], nights: [0, 4] };
   $$('[data-stepper]').forEach((box) => {
     const k = box.dataset.stepper, out = $('[data-val]', box);
@@ -180,6 +207,7 @@
   else { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { printNow(); io.disconnect(); } }, { threshold: 0.4 }); io.observe($('.cz-slot')); }
   if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => root.classList.toggle('is-receipt-visible', e.isIntersecting)), { threshold: 0.15 }).observe($('.cz-receipt'));
 
+  setStyle(state.style);
   renderActs();
   render();
 })();
