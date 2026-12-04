@@ -48,11 +48,14 @@ const ROUTES = [
   { a: 'pulAir', b: 'rov', km: 45, min: 40, via: [[44.96, 13.85]], popular: true },
 ];
 
-// Adrion's own vehicles, own photographs. Seats and prices are samples until the vehicle list and price list are confirmed.
+// Fleet per Tomislav, 4 Dec 2026 (vault: 03 Decisions/2026-12-04 Fleet): his own V-Class plus new 2025 V-Classes and
+// E-Classes; luxury limousines through a partner he is still finding; another Sprinter not yet found.
+// Own cars get fixed sample prices; partner and unconfirmed cars are on request. Seats and prices are samples.
 const VEHICLES = [
-  { id: 'e', name: 'Mercedes-Benz E-Class', seats: 3, bags: 3, photo: '/img/fleet/e-class-dusk-lake.webp', alt: 'The Adrion Mercedes-Benz E-Class at dusk by a lake', fit: 'For two, or an executive arrival', base: 45, perKm: 1.6 },
-  { id: 'v', name: 'Mercedes-Benz V-Class', seats: 7, bags: 7, photo: '/img/fleet/v-class-square-transfer.webp', alt: 'The Adrion Mercedes-Benz V-Class at a hotel entrance', fit: 'For families and small groups', base: 60, perKm: 2.0 },
-  { id: 's', name: 'Mercedes-Benz Sprinter', seats: 16, bags: 16, photo: '/img/fleet/sprinter.webp', alt: 'The Adrion Mercedes-Benz Sprinter', fit: 'For larger parties and equipment', base: 110, perKm: 3.2 },
+  { id: 'e', name: 'Mercedes-Benz E-Class', year: '2025', seats: 3, bags: 3, photo: '/img/fleet/e-class-dusk-lake.webp', alt: 'The Adrion Mercedes-Benz E-Class at dusk by a lake', fit: 'For two, or an executive arrival', base: 45, perKm: 1.6 },
+  { id: 'v', name: 'Mercedes-Benz V-Class', year: '2025', seats: 7, bags: 7, photo: '/img/fleet/v-class-square-transfer.webp', alt: 'The Adrion Mercedes-Benz V-Class at a hotel entrance', fit: 'For families and small groups', base: 60, perKm: 2.0 },
+  { id: 'lux', name: 'Luxury limousine', models: ['Mercedes-Benz S-Class', 'Audi A8', 'BMW 7 Series'], seats: 3, bags: 3, fit: 'Through a partner Adrion works with. On request.', onRequest: true },
+  { id: 's', name: 'Mercedes-Benz Sprinter', seats: 16, bags: 16, photo: '/img/fleet/sprinter.webp', alt: 'The Adrion Mercedes-Benz Sprinter', fit: 'For larger parties and equipment. On request.', onRequest: true, large: true },
 ];
 const samplePrice = (v, km) => Math.round((v.base + v.perKm * km) / 5) * 5;
 
@@ -73,7 +76,7 @@ function data() {
   const places = Object.fromEntries(Object.entries(PLACES).map(([k, p]) => [k, { xy: proj(p.ll), ll: p.ll, air: p.kind === 'air' }]));
   const routes = ROUTES.map((r) => {
     const pts = [PLACES[r.a].ll, ...r.via, PLACES[r.b].ll].map(proj);
-    return { a: r.a, b: r.b, km: r.km, min: r.min, d: smoothPath(pts), popular: !!r.popular, prices: Object.fromEntries(VEHICLES.map((v) => [v.id, samplePrice(v, r.km)])) };
+    return { a: r.a, b: r.b, km: r.km, min: r.min, d: smoothPath(pts), popular: !!r.popular, prices: Object.fromEntries(VEHICLES.filter((v) => !v.onRequest).map((v) => [v.id, samplePrice(v, r.km)])) };
   });
   const vehicles = VEHICLES.map((v) => ({ id: v.id, seats: v.seats, bags: v.bags }));
   return { vb: VB, places, routes, vehicles };
@@ -94,10 +97,12 @@ function transfersMain({ landPaths, img, esc, assetV }) {
   const land = `<symbol id="tp-land" viewBox="0 0 ${VB.join(' ')}">${landPaths.map((d) => `<path d="${d}"/>`).join('')}</symbol>`;
   const depth = [10, 4].map((z, i) => `<svg class="tp-layer tp-layer--edge" style="--z:-${z}px;--o:${0.5 + i * 0.3}" viewBox="0 0 ${VB.join(' ')}" aria-hidden="true"><use href="#tp-land"/></svg>`).join('');
   const cards = VEHICLES.map((v) => `
-    <li class="tp-car" data-v="${v.id}" data-seats="${v.seats}" data-bags="${v.bags}">
-      <span class="tp-car__media">${img(v.photo, { alt: v.alt, sizes: '(max-width: 760px) 100vw, 360px', cls: 'ax-img' })}</span>
+    <li class="tp-car${v.onRequest ? ' tp-car--req' : ''}" data-v="${v.id}" data-seats="${v.seats}" data-bags="${v.bags}"${v.onRequest ? ' data-req' : ''}${v.large ? ' data-large' : ''}>
+      ${v.photo ? `<span class="tp-car__media">${img(v.photo, { alt: v.alt, sizes: '(max-width: 760px) 100vw, 360px', cls: 'ax-img' })}</span>`
+        : `<span class="tp-car__media tp-car__plate" aria-hidden="true">${v.models.map((m) => `<span>${esc(m)}</span>`).join('')}</span>`}
       <div class="tp-car__body">
-        <h3 class="tp-car__name">${esc(v.name)}</h3>
+        <h3 class="tp-car__name">${esc(v.name)}${v.year ? ` <span class="tp-car__year">${v.year}</span>` : ''}</h3>
+        ${v.models ? `<p class="tp-car__models">${v.models.map(esc).join(', ')}</p>` : ''}
         <p class="tp-car__fit">${esc(v.fit)}</p>
         <p class="tp-car__cap">Up to ${v.seats} guests and ${v.bags} suitcases</p>
         <p class="tp-car__price"><span class="tp-car__amount" data-amount>–</span> <span class="tp-car__basis" data-basis>Choose a route to see the price</span></p>
@@ -186,7 +191,7 @@ function transfersMain({ landPaths, img, esc, assetV }) {
     <span data-k="to">to</span><span data-k="km">km</span><span data-k="h">h</span><span data-k="min">min</span>
     <span data-k="about">about</span><span data-k="fixed">fixed price for this route</span>
     <span data-k="onRequest">Price on request</span><span data-k="onRequestNote">We reply with a fixed total</span>
-    <span data-k="pick">Choose a route to see the price</span>
+    <span data-k="pick">Choose a route to see the price</span><span data-k="reqPrice">Price on request</span><span data-k="reqNote">We confirm the car and send a fixed total before you commit</span><span data-k="suggest">Suggested for a group your size</span>
     <span data-k="tooSmall">Seats up to {n}. Choose a larger vehicle for {g} guests.</span>
     <span data-k="tooManyBags">Fits up to {n} suitcases.</span>
     <span data-k="approx">approximate, this route is priced on request</span>

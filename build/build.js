@@ -570,6 +570,14 @@ function upgradeOneDay(doc) {
 }
 
 function upgradeFleet(doc) {
+  // Fleet per Tomislav, 4 Dec 2026: new 2025 V-Class and E-Class, limousines through a partner, Sprinter on request.
+  const vs = [...doc.querySelectorAll('article.vehicle')];
+  const status = { 'Mercedes V-Class': 'New 2025 models alongside our own V-Class.', 'Mercedes E-Class': 'New 2025 models.', 'Custom Mercedes Sprinter': 'Available on request.' };
+  vs.forEach((v) => { const n = v.querySelector('.vehicle__name'); const st = n && status[text(n)]; if (st) n.insertAdjacentHTML('afterend', `<p class="ax-vstatus">${st}</p>`); });
+  const spr = vs.find((v) => /Sprinter/.test(text(v.querySelector('.vehicle__name') || v)));
+  if (spr) spr.insertAdjacentHTML('afterend', `<article class="vehicle svelte-zklpma flip"><figure class="vehicle__shot ax-vplate svelte-zklpma" aria-hidden="true"><span>Mercedes-Benz S-Class</span><span>Audi A8</span><span>BMW 7 Series</span></figure> <div class="vehicle__text"><span class="vehicle__idx svelte-zklpma"></span> <h2 class="vehicle__name svelte-zklpma">Luxury limousines</h2><p class="ax-vstatus">Through a partner. On request.</p> <div class="prose vehicle__body svelte-1szor9z"><p>For an arrival where the car is part of the occasion. The S-Class, Audi A8 or BMW 7 Series comes through a partner Adrion works with, with a professional driver. Ask with your date and route and we confirm the car before you commit.</p></div></div></article>`);
+  // keep the alternating layout and the running numbers after the insert
+  doc.querySelectorAll('article.vehicle').forEach((v, i) => { v.classList.toggle('flip', i % 2 === 1); const idx = v.querySelector('.vehicle__idx'); if (idx) idx.textContent = String(i + 1).padStart(2, '0'); });
   const items = doc.querySelectorAll('.ls-item');
   const pics = [['u:1454452176678-c0437432bba6', 'A motor boat in a hidden island channel'], ['/img/places/hvar-2.webp', 'Hvar harbour'], ['/img/fleet/v-class-square-transfer.webp', 'A Mercedes V-Class at the waterfront']];
   items.forEach((it, i) => { if (pics[i]) it.insertBefore(frag(doc, `<span class="ax-media ax-lsmedia">${img(pics[i][0], { alt: pics[i][1], sizes: '(max-width: 760px) 100vw, 33vw' })}</span>`), it.firstChild); });

@@ -137,10 +137,18 @@
     $$('.tp-car').forEach((car) => {
       const id = car.dataset.v, seats = +car.dataset.seats, cap = +car.dataset.bags;
       const amount = $('[data-amount]', car), basis = $('[data-basis]', car), warn = $('[data-warn]', car);
-      if (!current) { amount.textContent = '–'; basis.textContent = S('pick'); }
+      const req = car.hasAttribute('data-req');
+      if (req) { amount.textContent = S('reqPrice'); basis.textContent = S('reqNote'); }
+      else if (!current) { amount.textContent = '–'; basis.textContent = S('pick'); }
       else if (current.listed) { amount.textContent = money.format(current.prices[id]); basis.textContent = S('fixed'); }
       else { amount.textContent = S('onRequest'); basis.textContent = S('onRequestNote'); }
-      car.classList.toggle('tp-car--onrequest', !!current && !current.listed);
+      car.classList.toggle('tp-car--onrequest', req || (!!current && !current.listed));
+      // more guests than the V-Class seats: point to the Sprinter
+      const suggest = car.hasAttribute('data-large') && g > 7;
+      car.classList.toggle('tp-car--suggest', suggest);
+      let tag = $('[data-suggest]', car);
+      if (suggest && !tag) { car.querySelector('.tp-car__body').insertAdjacentHTML('afterbegin', `<p class="tp-car__tag" data-suggest>${S('suggest')}</p>`); }
+      else if (!suggest && tag) tag.remove();
       const small = g > seats, full = !small && bg > cap;
       warn.hidden = !(small || full);
       warn.textContent = small ? S('tooSmall').replace('{n}', seats).replace('{g}', g) : full ? S('tooManyBags').replace('{n}', cap) : '';
@@ -157,7 +165,8 @@
     if (when) parts.push(when);
     parts.push(`${guests.value || 1} ${S('guests')}`, `${bags.value || 0} ${S('bags')}`);
     parts.push(`${S('vehicle')}: ${$('.tp-car__name', car).textContent.trim()}`);
-    if (current && current.listed) parts.push(`${money.format(current.prices[vid])} (${S('sample')})`);
+    if (current && current.listed && current.prices[vid]) parts.push(`${money.format(current.prices[vid])} (${S('sample')})`);
+    else if (!current || !current.prices || !current.prices[vid]) parts.push(S('reqPrice'));
     const nav = document.querySelector('nav.bar a[href*="inquire"]');
     const url = (nav ? nav.getAttribute('href') : '/inquire') + '?' + new URLSearchParams({ source: 'transfer', brief: `${S('brief')}: ${parts.join(', ')}`, party: guests.value || '' });
     location.href = url;
