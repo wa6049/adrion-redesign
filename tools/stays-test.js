@@ -12,6 +12,15 @@ const ctx=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:vp==
 await ctx.route(/^https?:\/\/(?!localhost)/,(r)=>{const url=r.request().url();if(url.includes('fonts.googleapis'))return r.fulfill({status:200,contentType:'text/css',body:fontCss});if(r.request().resourceType()==='image')return r.fulfill({status:200,contentType:'image/svg+xml',body:ph(url.length%360)});return r.fulfill({status:200,body:''});});
 const pg=await ctx.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));pg.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
 await pg.goto('http://localhost:4181/luxury-accommodation',{waitUntil:'load'});await pg.evaluate(()=>{const c=document.querySelector('aside.cookie');if(c)c.hidden=true;});
+// Change 20b: page order, hero actions, fact strips, no mosaic
+const lay=await pg.evaluate(()=>{const m=document.querySelector('main');const pos=(sel)=>{const e=m.querySelector(sel);return e?e.getBoundingClientRect().top+scrollY:-1};return{acts:[...m.querySelectorAll('.ax-stayacts a')].map(a=>a.getAttribute('href')),keys:pos('.sk-pair'),search:pos('#stay-search'),form:pos('form[data-stays]'),hotels:pos('.ax-facts'),facts:m.querySelectorAll('.ax-facts').length,mosaic:m.querySelectorAll('.ax-bleed, .ax-mosaic').length}});
+ok(`[${vp}] header has search and ask actions`,lay.acts[0]==='#stay-search'&&/source=stay/.test(lay.acts[1]||''),lay.acts.join(' '));
+ok(`[${vp}] search comes right after the keys, before hotels`,lay.keys<lay.search&&lay.search<lay.form&&lay.form<lay.hotels,JSON.stringify(lay));
+ok(`[${vp}] two fact strips`,lay.facts===2);
+ok(`[${vp}] mosaic removed`,lay.mosaic===0);
+await pg.click('.ax-stayacts__go');await pg.waitForTimeout(900);
+const ht=await pg.evaluate(()=>document.getElementById('stay-search').getBoundingClientRect().top);
+ok(`[${vp}] search link brings the search into view`,ht>=0&&ht<300,String(Math.round(ht)));
 // keys
 const pair=await pg.$('.sk-pair');await pair.scrollIntoViewIfNeeded();await pg.evaluate(()=>window.scrollBy(0,-60));await pg.waitForTimeout(1900);
 const auto=await pg.$$eval('.sk__fob',bs=>bs.map(b=>b.getAttribute('aria-pressed')));
