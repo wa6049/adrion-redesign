@@ -19,17 +19,17 @@ const py = (lat) => Math.round(-182.5745 * lat + 8517.816);
 const KEYS = [
   {
     id: 'inland', no: '07', base: 'Inland',
-    stay: 'A stone estate in the Dalmatian hinterland',
+    stay: 'A lodge by a lake in Gorski Kotar',
     facts: [
-      ['Room', 'Double room with a garden view'],
+      ['Room', 'Double room with a lake view'],
       ['Price basis', 'Per room, per night'],
-      ['Meals', 'Breakfast; dinner at the estate on request'],
+      ['Meals', 'Breakfast; dinner at the lodge on request'],
       ['Fees', 'Tourist tax, paid at the property'],
     ],
   },
   {
     id: 'coast', no: '21', base: 'Coast',
-    stay: 'A boutique hotel on the Makarska riviera',
+    stay: 'A boutique hotel on Hvar',
     facts: [
       ['Room', 'Suite with a sea view'],
       ['Price basis', 'Per room, per night'],
@@ -42,20 +42,37 @@ const KEYS = [
 // Samples standing in for the partner feed. Same fields the real feed gives the site
 // (type, units, price, coordinates, photos) plus the facts Tomislav's document asks for.
 const SAMPLES = [
-  { id: 's1', name: 'Villa with a pool above Primošten', type: 'villa', place: 'Primošten', area: 'riviera:HR_007', region: 'region:HR_003', lat: 43.586, lon: 15.923, cap: 8, units: 1, night: 640, pool: true, photo: '/img/moments/stay-3.webp', meals: 'Self-catering; a private chef on request', outdoors: 'Private pool, sea view' },
-  { id: 's2', name: 'Stone house near Supetar', type: 'house', place: 'Supetar, Brač', area: 'riviera:HR_009', region: 'region:HR_003', lat: 43.384, lon: 16.552, cap: 6, units: 1, night: 410, pool: true, photo: '/img/moments/stay-2.webp', meals: 'Self-catering', outdoors: 'Shared pool, five minutes to the sea' },
-  { id: 's3', name: 'Villa on the Makarska riviera', type: 'villa', place: 'Tučepi', area: 'riviera:HR_010', region: 'region:HR_003', lat: 43.27, lon: 17.05, cap: 10, units: 2, night: 780, pool: true, photo: '/img/moments/stay-5.webp', meals: 'Breakfast on request', outdoors: 'Private pool, sea view' },
-  { id: 's4', name: 'Town house in Rovinj', type: 'house', place: 'Rovinj', area: 'region:HR_001', region: 'region:HR_001', lat: 45.081, lon: 13.638, cap: 4, units: 1, night: 360, pool: false, photo: '/img/moments/stay.webp', meals: 'Self-catering', outdoors: 'Old town, two minutes to the sea' },
-  { id: 's5', name: 'Country estate near Bale', type: 'villa', place: 'Bale, Istria', area: 'region:HR_001', region: 'region:HR_001', lat: 45.04, lon: 13.785, cap: 8, units: 1, night: 690, pool: true, photo: '/img/moments/stay-4.webp', meals: 'Breakfast; a private chef on request', outdoors: 'Private pool, countryside, fifteen minutes to the sea' },
-  { id: 's6', name: 'Harbour apartments in Hvar', type: 'apartment', place: 'Hvar', area: 'riviera:HR_009', region: 'region:HR_003', lat: 43.172, lon: 16.441, cap: 4, units: 3, night: 260, pool: false, photo: '/img/places/hvar-3.webp', meals: 'Self-catering', outdoors: 'Harbour view' },
-  { id: 's7', name: 'Vineyard villa on Pelješac', type: 'villa', place: 'Orebić, Pelješac', area: 'riviera:HR_012', region: 'region:HR_003', lat: 42.975, lon: 17.177, cap: 8, units: 1, night: 720, pool: true, photo: '/img/places/vis.webp', meals: 'Self-catering; wine tasting on request', outdoors: 'Private pool, sea view' },
-  { id: 's8', name: 'Stone house in Konavle', type: 'house', place: 'Čilipi, Konavle', area: 'riviera:HR_013', region: 'region:HR_003', lat: 42.56, lon: 18.27, cap: 6, units: 1, night: 540, pool: true, photo: '/img/places/dubrovnik-above-2.webp', meals: 'Self-catering', outdoors: 'Private pool, ten minutes to the sea' },
-  { id: 's9', name: 'Villa above Opatija', type: 'villa', place: 'Opatija', area: 'region:HR_002', region: 'region:HR_002', lat: 45.338, lon: 14.305, cap: 6, units: 1, night: 600, pool: true, photo: '/img/moments/stay-5.webp', meals: 'Breakfast on request', outdoors: 'Private pool, view over the Kvarner bay' },
-  { id: 's10', name: 'Apartments by the sea at Petrčane', type: 'apartment', place: 'Petrčane, Zadar riviera', area: 'riviera:HR_006', region: 'region:HR_003', lat: 44.18, lon: 15.16, cap: 4, units: 4, night: 210, pool: true, photo: '/img/places/kornati-2.webp', meals: 'Self-catering', outdoors: 'Shared pool, on the beach' },
+  { id: 's1', ac: true, parking: true, pets: false, name: 'Villa with a pool above Primošten', type: 'villa', place: 'Primošten', area: 'riviera:HR_007', region: 'region:HR_003', lat: 43.586, lon: 15.923, cap: 8, units: 1, night: 640, pool: true, photo: '/img/moments/stay-3.webp', meals: 'Self-catering; a private chef on request', outdoors: 'Private pool, sea view' },
+  { id: 's2', ac: true, parking: true, pets: true, name: 'Stone house near Supetar', type: 'house', place: 'Supetar, Brač', area: 'riviera:HR_009', region: 'region:HR_003', lat: 43.384, lon: 16.552, cap: 6, units: 1, night: 410, pool: true, photo: '/img/moments/stay-2.webp', meals: 'Self-catering', outdoors: 'Shared pool, five minutes to the sea' },
+  { id: 's3', ac: true, parking: true, pets: false, name: 'Villa on the Makarska riviera', type: 'villa', place: 'Tučepi', area: 'riviera:HR_010', region: 'region:HR_003', lat: 43.27, lon: 17.05, cap: 10, units: 2, night: 780, pool: true, photo: '/img/moments/stay-5.webp', meals: 'Breakfast on request', outdoors: 'Private pool, sea view' },
+  { id: 's4', ac: true, parking: false, pets: true, name: 'Town house in Rovinj', type: 'house', place: 'Rovinj', area: 'region:HR_001', region: 'region:HR_001', lat: 45.081, lon: 13.638, cap: 4, units: 1, night: 360, pool: false, photo: '/img/moments/stay.webp', meals: 'Self-catering', outdoors: 'Old town, two minutes to the sea' },
+  { id: 's5', ac: true, parking: true, pets: true, name: 'Country estate near Bale', type: 'villa', place: 'Bale, Istria', area: 'region:HR_001', region: 'region:HR_001', lat: 45.04, lon: 13.785, cap: 8, units: 1, night: 690, pool: true, photo: '/img/moments/stay-4.webp', meals: 'Breakfast; a private chef on request', outdoors: 'Private pool, countryside, fifteen minutes to the sea' },
+  { id: 's6', ac: true, parking: false, pets: false, name: 'Harbour apartments in Hvar', type: 'apartment', place: 'Hvar', area: 'riviera:HR_009', region: 'region:HR_003', lat: 43.172, lon: 16.441, cap: 4, units: 3, night: 260, pool: false, photo: '/img/places/hvar-3.webp', meals: 'Self-catering', outdoors: 'Harbour view' },
+  { id: 's7', ac: true, parking: true, pets: false, name: 'Vineyard villa on Pelješac', type: 'villa', place: 'Orebić, Pelješac', area: 'riviera:HR_012', region: 'region:HR_003', lat: 42.975, lon: 17.177, cap: 8, units: 1, night: 720, pool: true, photo: '/img/places/vis.webp', meals: 'Self-catering; wine tasting on request', outdoors: 'Private pool, sea view' },
+  { id: 's8', ac: true, parking: true, pets: true, name: 'Stone house in Konavle', type: 'house', place: 'Čilipi, Konavle', area: 'riviera:HR_013', region: 'region:HR_003', lat: 42.56, lon: 18.27, cap: 6, units: 1, night: 540, pool: true, photo: '/img/places/dubrovnik-above-2.webp', meals: 'Self-catering', outdoors: 'Private pool, ten minutes to the sea' },
+  { id: 's9', ac: true, parking: true, pets: false, name: 'Villa above Opatija', type: 'villa', place: 'Opatija', area: 'region:HR_002', region: 'region:HR_002', lat: 45.338, lon: 14.305, cap: 6, units: 1, night: 600, pool: true, photo: '/img/moments/stay-5.webp', meals: 'Breakfast on request', outdoors: 'Private pool, view over the Kvarner bay' },
+  { id: 's10', ac: true, parking: true, pets: true, name: 'Apartments by the sea at Petrčane', type: 'apartment', place: 'Petrčane, Zadar riviera', area: 'riviera:HR_006', region: 'region:HR_003', lat: 44.18, lon: 15.16, cap: 4, units: 4, night: 210, pool: true, photo: '/img/places/kornati-2.webp', meals: 'Self-catering', outdoors: 'Shared pool, on the beach' },
 ];
 const TYPE = { villa: 'Villa', house: 'House', apartment: 'Apartment', room: 'Room' };
 
-function staysBlocks({ img, esc, assetV }) {
+function staysBlocks({ img, esc, assetV, whereOptions, helper }) {
+  const q = (o) => new URLSearchParams(o).toString().replace(/&/g, '&amp;');
+  /* ---- compact availability bar, in the page header ---- */
+  const bar = `
+<link rel="stylesheet" href="/assets/stays.css?v=${assetV}">
+<form class="sb" data-stays role="search" aria-label="Check availability">
+  <button type="button" class="sb__open" aria-expanded="false" aria-controls="sb-fields">Check availability</button>
+  <div class="sb__fields" id="sb-fields">
+    <div class="sb__f sb__f--where"><label for="sb-where">Where</label><select id="sb-where" name="where">${whereOptions}</select></div>
+    <div class="sb__f"><label for="sb-in">Arrival</label><input id="sb-in" name="in" type="date"></div>
+    <div class="sb__f"><label for="sb-out">Departure</label><input id="sb-out" name="out" type="date"></div>
+    <div class="sb__f sb__f--n"><label for="sb-guests">Guests</label><input id="sb-guests" name="guests" type="number" min="1" max="30" value="2" inputmode="numeric"></div>
+    <button type="submit" class="sb__go">Check availability</button>
+  </div>
+</form>
+<p class="sb-help">${esc(helper || '')} Dates are optional. <a href="/inquire?${q({ source: 'stay', brief: 'Accommodation' })}">Or tell us what you need</a>.</p>`;
+
+  /* ---- two-base: one frame, two pictures, keys stacked beside the text ---- */
   const key = (k) => `
     <div class="sk" data-key="${k.id}">
       <span class="sk__ring" aria-hidden="true"></span>
@@ -73,29 +90,43 @@ function staysBlocks({ img, esc, assetV }) {
           <span class="sk__status">Example</span>
         </span>
       </button>
-      <a class="sk__ask" href="/inquire?${new URLSearchParams({ source: 'stay', brief: `Accommodation: ${k.base.toLowerCase()} base, ${k.stay.toLowerCase()}` }).toString().replace(/&/g, '&amp;')}">Ask for a stay like this</a>
+      <a class="sk__ask" href="/inquire?${q({ source: 'stay', brief: `Accommodation: ${k.base.toLowerCase()} base, ${k.stay.toLowerCase()}` })}">Ask for a stay like this</a>
     </div>`;
-
-  const keys = `
-<link rel="stylesheet" href="/assets/stays.css?v=${assetV}">
-<div class="sk-pair ax-reveal" role="group" aria-label="The two bases, as two room keys">
-  ${KEYS.map(key).join('')}
-  <p class="sk-note">Examples of the two kinds of stay. Each real journey names its own two properties, with these facts in your offer.</p>
+  const twoBase = `
+<div class="tb">
+  <figure class="tb__frame" aria-label="The two bases">
+    <span class="tb__img is-on" data-base="inland">${img('/img/places/lokvarsko-2.webp', { alt: 'Lokvarsko lake in Gorski Kotar, an inland base', sizes: '(max-width: 860px) 100vw, 520px' })}</span>
+    <span class="tb__img" data-base="coast">${img('/img/places/hvar-2.webp', { alt: 'The coast at Hvar, a coastal base', sizes: '(max-width: 860px) 100vw, 520px' })}</span>
+    <figcaption class="tb__cap"><span data-cap="inland">Inland: Lokvarsko lake, Gorski Kotar</span><span data-cap="coast" hidden>Coast: Hvar</span></figcaption>
+  </figure>
+  <div class="tb__side">
+    <div class="tb__text"></div>
+    <div class="sk-col" role="group" aria-label="The two bases, as two room keys">${KEYS.map(key).join('')}</div>
+    <p class="sk-note">Examples of the two kinds of stay. Each real journey names its own two properties, with these facts in your offer.</p>
+  </div>
 </div>`;
 
+  const closing = `
+<div class="sb-close">
+  <p class="sb-close__line">Have your dates? See what is open, or tell us what you have in mind.</p>
+  <div class="sb-close__acts"><button type="button" class="sb-close__go" data-to-bar>Check availability</button><a class="sb-close__ask" href="/inquire?${q({ source: 'stay', brief: 'Accommodation' })}">Tell us what you need</a></div>
+</div>`;
+
+  /* ---- results view ---- */
   const shapes = Object.values(MAP.shapes).map((d) => `<path d="${d}"/>`).join('');
   const cards = SAMPLES.map((s) => `
-      <li class="sr-card" data-id="${s.id}" data-type="${s.type}" data-pool="${s.pool ? 1 : 0}" data-cap="${s.cap}" data-night="${s.night}" data-area="${s.area}" data-region="${s.region}">
-        <button type="button" class="sr-card__btn" aria-controls="sr-panel">
+      <li class="sr-card" data-id="${s.id}" data-type="${s.type}" data-pool="${s.pool ? 1 : 0}" data-ac="${s.ac ? 1 : 0}" data-parking="${s.parking ? 1 : 0}" data-pets="${s.pets ? 1 : 0}" data-cap="${s.cap}" data-night="${s.night}" data-area="${s.area}" data-region="${s.region}">
+        <button type="button" class="sr-card__btn" aria-controls="sr-panel" aria-expanded="false">
           <span class="sr-card__media">${img(s.photo, { alt: '', sizes: '160px' })}</span>
           <span class="sr-card__body">
             <span class="sr-card__name">${esc(s.name)}</span>
-            <span class="sr-card__meta"><span>${TYPE[s.type]}</span><span>${esc(s.place)}</span></span>
+            <span class="sr-card__meta"><span>${TYPE[s.type]}</span><span>${esc(s.place)}</span><span>Up to ${s.cap}</span></span>
             <span class="sr-card__price"><b data-pn></b> <span data-pt></span></span>
             <span class="sr-card__tags"><span class="sr-tag">Sample</span>${s.units > 1 ? `<span class="sr-tag sr-tag--q">${s.units} units</span>` : ''}</span>
           </span>
         </button>
       </li>`).join('');
+  const has = (s) => [s.pool && 'Pool', s.ac && 'Air-conditioning', s.parking && 'Parking', s.pets && 'Pets welcome'].filter(Boolean).join(', ');
   const facts = SAMPLES.map((s) => `
       <div class="sr-facts" data-for="${s.id}" hidden>
         <p class="sr-p__place">${esc(s.place)}</p>
@@ -106,21 +137,21 @@ function staysBlocks({ img, esc, assetV }) {
           <dt>Meals</dt><dd>${esc(s.meals)}</dd>
           <dt>Fees</dt><dd>Tourist tax, paid at the property</dd>
           <dt>Outdoors</dt><dd>${esc(s.outdoors)}</dd>
+          <dt>Has</dt><dd>${has(s)}</dd>
           <dt>Status</dt><dd>Sample in this preview. On the live site: availability from our partner, held once Adrion confirms.</dd>
         </dl>
       </div>`).join('');
   const pins = SAMPLES.map((s) => `<circle class="sr-pin" data-pin="${s.id}" cx="${px(s.lon)}" cy="${py(s.lat)}" r="9"/>`).join('');
-
+  const chip = (k, label, on) => `<button type="button" class="sr-chip" aria-pressed="${on}" data-chip="${k}">${label}</button>`;
   const results = `
-<section class="sr" id="stay-results" hidden aria-live="polite">
+<section class="sr" id="stay-results" hidden aria-labelledby="sr-sum">
   <div class="sr-head">
-    <p class="sr-sum" data-sum></p>
-    <button type="button" class="sr-change" data-change>Change search</button>
+    <h2 class="sr-sum" id="sr-sum" tabindex="-1" data-sum></h2>
+    <button type="button" class="sr-backpage" data-backpage>Back to Adrion's stays</button>
   </div>
-  <p class="sr-count" data-count></p>
+  <p class="sr-count" data-count aria-live="polite"></p>
   <div class="sr-chips" role="group" aria-label="Narrow the results">
-    <button type="button" class="sr-chip" aria-pressed="true" data-chip="vh">Villas and houses only</button>
-    <button type="button" class="sr-chip" aria-pressed="true" data-chip="pool">With a pool</button>
+    ${chip('vh', 'Villas and houses', true)}${chip('pool', 'Pool', true)}${chip('ac', 'Air-conditioning', false)}${chip('parking', 'Parking', false)}${chip('pets', 'Pets welcome', false)}
   </div>
   <div class="sr-grid">
     <ul class="sr-list">${cards}</ul>
@@ -133,11 +164,11 @@ function staysBlocks({ img, esc, assetV }) {
       <p class="sr-empty" data-empty hidden>Nothing fits yet. Turn off a filter above, or tell us what you have in mind and we will look ourselves.</p>
     </div>
   </div>
-  <div hidden id="sr-strings"><span data-k="night">a night</span><span data-k="for">for {n} nights</span><span data-k="fit">{n} stays fit your search.</span><span data-k="fit1">1 stay fits your search.</span><span data-k="sampleNote">These are samples in this preview. The live site shows our partner's availability.</span><span data-k="guests">guests</span><span data-k="guest">guest</span><span data-k="guestsFew">guests, for 2 to 4</span><span data-k="to">to</span><span data-k="anywhere">Anywhere in Croatia</span><span data-k="basis">{p} a night for the property, {t} for {n} nights</span><span data-k="brief">Accommodation</span><span data-k="nights">nights</span></div>
+  <div hidden id="sr-strings"><span data-k="night">a night</span><span data-k="for">for {n} nights</span><span data-k="fit">{n} stays fit your search.</span><span data-k="fit1">1 stay fits your search.</span><span data-k="sampleNote">These are samples in this preview. The live site shows our partner's availability.</span><span data-k="guests">guests</span><span data-k="guest">guest</span><span data-k="guestsFew">guests, for 2 to 4</span><span data-k="to">to</span><span data-k="anywhere">Anywhere in Croatia</span><span data-k="anydates">any dates</span><span data-k="basis">{p} a night for the property, {t} for {n} nights</span><span data-k="basisNoDates">Priced per night for the property; add dates to see the price</span><span data-k="addDates">Add dates to see prices</span><span data-k="brief">Accommodation</span><span data-k="edit">Edit search</span><span data-k="check">Check availability</span><span data-k="outAfter">Departure must be after arrival</span></div>
 </section>
 <script defer src="/assets/stays.js?v=${assetV}"></script>`;
 
-  return { keys, results };
+  return { bar, twoBase, closing, results };
 }
 
 module.exports = { staysBlocks, SAMPLES, KEYS };

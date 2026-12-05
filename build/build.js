@@ -633,43 +633,33 @@ function upgradeCharter(doc) {
 }
 
 function upgradeStays(doc) {
-  const h2s = [...doc.querySelectorAll('main article.prose > h2')];
+  // Change 20c: reworked from the original page (text only). Two states: the page (compact availability
+  // bar in the header, the original text, two pictures in one frame beside the two keys) and a focused
+  // results view after "Check availability". See vault: 01 Plan/Change 20c Accommodation rework.
+  const art = doc.querySelector('main article.prose');
+  if (!art) return;
+  const h2s = [...art.querySelectorAll('h2')];
   const find = (re) => h2s.find((h) => re.test(text(h)));
-  split(doc, find(/selection/i), '/img/moments/stay-3.webp', 'One of the stays Adrion works with', false);
-  const two = find(/two-base/i);
-  if (two && two.nextElementSibling) insertAfter(doc, two.nextElementSibling, `<figure class="ax-duo ax-reveal"><span class="ax-media">${img('/img/places/lokvarsko-2.webp', { alt: 'Lokvarsko Lake in Gorski Kotar', sizes: '380px' })}</span><span class="ax-media">${img('/img/places/hvar-2.webp', { alt: 'Hvar harbour at dusk', sizes: '380px' })}</span><figcaption>One base inland, one on the coast.</figcaption></figure>`);
-  split(doc, find(/named-tier/i), '/img/moments/stay-4.webp', 'One of the stays Adrion works with', true);
-  split(doc, find(/villas/i), '/img/moments/stay-5.webp', 'One of the stays Adrion works with', false);
+  const where = doc.querySelector('#ac-where');
   const searchH = find(/search/i);
-  // Change 20b: the mosaic mixed food and wine shots with the few stay photos (each used several times)
-  // and none of them has recorded rights, so it is removed until Tomislav sends stay photos with rights.
-  const _unusedStays = () => galleryFor({ theme: ['stays', 'table'], n: 6, prefer: ['/img/moments/stay.webp', '/img/moments/stay-2.webp', '/img/moments/dining-9.webp', '/img/moments/wine-6.webp', '/img/moments/oysters.webp', '/img/moments/truffle-2.webp'] });
-  const form = doc.querySelector('form.search');
-  // Change 20: the search opens results on the page instead of handing over to the inquiry form.
-  if (form) { form.setAttribute('data-stays', ''); form.removeAttribute('data-handoff'); form.setAttribute('aria-label', 'Search available stays'); }
-  const results = doc.querySelector('.ac .results');
-  if (results) results.remove();
-  const { keys, results: sr } = staysBlocks({ img, esc, assetV: ASSET_V });
-  const duo = doc.querySelector('main .ax-duo');
-  if (duo) insertAfter(doc, duo, keys);
-  // Change 20b: hotels and villas get a fact strip in the same words as the keys
-  // (Tomislav's document: room type, price basis, meals, mandatory fees). Wording follows the page's own text.
-  const strip = (h, rows) => { const p = h && h.parentNode.querySelector('.prose'); if (p) p.insertAdjacentHTML('afterend', `<dl class="ax-facts">${rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`); };
-  const allH = [...doc.querySelectorAll('main h2')];
-  strip(allH.find((h) => /named-tier/i.test(text(h))), [['How we choose', 'Five-star and boutique hotels where we know the managers and key staff'], ['Room', 'Named in your offer'], ['Price basis', 'Per room, per night'], ['Meals', 'Stated in your offer'], ['Fees', 'Tourist tax, stated in your offer']]);
-  strip(allH.find((h) => /villas/i.test(text(h))), [['How we choose', 'Villas in Dalmatia and Istria that we have seen ourselves'], ['Price basis', 'Per villa, per night or per week'], ['Meals', 'Self-catering; staff and a private chef can be arranged'], ['Fees', 'Tourist tax and any deposit, stated in your offer']]);
-  // Change 20b: the search moves up, right after the keys, so the page's action follows its story.
-  const ac = doc.querySelector('main .ac');
-  const pair = doc.querySelector('main .sk-pair');
-  if (ac) insertAfter(doc, ac, sr);
-  if (pair && searchH && ac) {
-    const srEl = doc.querySelector('#stay-results');
-    searchH.id = 'stay-search';
-    pair.after(searchH); searchH.after(ac); ac.after(srEl);
-  }
-  // Change 20b: two clear actions in the page header (no price there: Tomislav's rule for heroes).
+  const intro = searchH && searchH.nextElementSibling && searchH.nextElementSibling.tagName === 'P' ? searchH.nextElementSibling : null;
+  const B = staysBlocks({ img, esc, assetV: ASSET_V, whereOptions: where ? where.innerHTML : '', helper: intro ? text(intro) : '' });
+  [searchH, intro, doc.querySelector('main .ac')].forEach((n) => n && n.remove());
   const ph = doc.querySelector('main .page-header');
-  if (ph) ph.insertAdjacentHTML('beforeend', `<div class="ax-stayacts"><a class="ax-stayacts__go" href="#stay-search">Search live availability</a><a class="ax-stayacts__ask" href="/inquire?source=stay&amp;brief=Accommodation">Tell us what you need</a></div>`);
+  if (ph) ph.insertAdjacentHTML('beforeend', B.bar);
+  art.insertAdjacentHTML('beforebegin', B.results);
+  // two-base: the original paragraph moves beside the frame, above the keys
+  const two = find(/two-base/i);
+  const body = two && two.nextElementSibling;
+  if (body) {
+    insertAfter(doc, body, B.twoBase);
+    doc.querySelector('main .tb__text').appendChild(body);
+  }
+  // hotels and villas: fact strip in the keys' words (Tomislav's document: room type, price basis, meals, fees)
+  const strip = (h, rows) => { const p = h && h.nextElementSibling; if (p) p.insertAdjacentHTML('afterend', `<dl class="ax-facts">${rows.map(([x, y]) => `<dt>${x}</dt><dd>${y}</dd>`).join('')}</dl>`); };
+  strip(find(/named-tier/i), [['How we choose', 'Five-star and boutique hotels where we know the managers and key staff'], ['Room', 'Named in your offer'], ['Price basis', 'Per room, per night'], ['Meals', 'Stated in your offer'], ['Fees', 'Tourist tax, stated in your offer']]);
+  strip(find(/villas/i), [['How we choose', 'Villas in Dalmatia and Istria that we have seen ourselves'], ['Price basis', 'Per villa, per night or per week'], ['Meals', 'Self-catering; staff and a private chef can be arranged'], ['Fees', 'Tourist tax and any deposit, stated in your offer']]);
+  art.insertAdjacentHTML('beforeend', B.closing);
 }
 
 function upgradeAbout(doc) {
