@@ -21,7 +21,7 @@ const { TIER } = require('./catalog');
 const { finderMain } = require('./finder');
 const IMG_BASE = process.env.IMG_BASE !== undefined ? process.env.IMG_BASE : ORIGIN;
 const VERSION = '2026-10-20';
-const ASSET_V = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets/enhance.css')) + fs.readFileSync(path.join(ROOT, 'assets/site.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.css')) + fs.readFileSync(path.join(ROOT, 'assets/customise.js')) + fs.readFileSync(path.join(ROOT, 'assets/customise.css')) + fs.readFileSync(path.join(ROOT, 'assets/finder.js')) + fs.readFileSync(path.join(ROOT, 'assets/finder.css'))).digest('hex').slice(0, 10);
+const ASSET_V = require('crypto').createHash('sha1').update(fs.readFileSync(path.join(ROOT, 'assets/enhance.css')) + fs.readFileSync(path.join(ROOT, 'assets/site.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.js')) + fs.readFileSync(path.join(ROOT, 'assets/transfers.css')) + fs.readFileSync(path.join(ROOT, 'assets/customise.js')) + fs.readFileSync(path.join(ROOT, 'assets/customise.css')) + fs.readFileSync(path.join(ROOT, 'assets/finder.js')) + fs.readFileSync(path.join(ROOT, 'assets/finder.css')) + fs.readFileSync(path.join(ROOT, 'assets/stays.js')) + fs.readFileSync(path.join(ROOT, 'assets/stays.css'))).digest('hex').slice(0, 10);
 
 // One official phone number across the site (Tomislav, 3 Dec 2026): +385 91 604 6578 replaces +385 99 512 1707
 const PHONE = { display: '+385 91 604 6578', tel: '+385916046578' };
@@ -202,6 +202,7 @@ function mosaic(items, group) {
 function strip({ id, kicker, title, lede = '', items, more = '', moreText = 'View the full gallery', cls = '' }) {
   return `<section class="ax-section ax-strip ${cls}" aria-labelledby="${id}"><div class="ax-wrap"><header class="ax-head ax-reveal"><div><span class="ax-kicker">${esc(kicker)}</span><h2 id="${id}">${esc(title)}</h2>${lede ? `<p>${esc(lede)}</p>` : ''}</div>${more ? `<a class="ax-more" href="${more}">${esc(moreText)} <span aria-hidden="true">→</span></a>` : ''}</header><div class="ax-reveal">${mosaic(items, id)}</div></div></section>`;
 }
+const { staysBlocks } = require('./stays');
 const { tierMark } = require('./tiers');
 function journeyCard(j, { tall = false } = {}) {
   const r = j.region ? REGIONS[j.region].short : '';
@@ -643,9 +644,20 @@ function upgradeStays(doc) {
   const stays = galleryFor({ theme: ['stays', 'table'], n: 6, prefer: ['/img/moments/stay.webp', '/img/moments/stay-2.webp', '/img/moments/dining-9.webp', '/img/moments/wine-6.webp', '/img/moments/oysters.webp', '/img/moments/truffle-2.webp'] });
   if (searchH) insertBefore(doc, searchH, `<div class="ax-bleed ax-reveal" style="margin:clamp(40px,6vw,72px) auto">${mosaic(stays, 'stays')}</div>`);
   const form = doc.querySelector('form.search');
-  if (form) { form.setAttribute('data-handoff', 'stays-search'); form.setAttribute('aria-label', 'Search available stays'); }
+  // Change 20: the search opens results on the page instead of handing over to the inquiry form.
+  if (form) { form.setAttribute('data-stays', ''); form.removeAttribute('data-handoff'); form.setAttribute('aria-label', 'Search available stays'); }
   const results = doc.querySelector('.ac .results');
   if (results) results.remove();
+  const { keys, results: sr } = staysBlocks({ img, esc, assetV: ASSET_V });
+  const duo = doc.querySelector('main .ax-duo');
+  if (duo) insertAfter(doc, duo, keys);
+  // one line each on what the guest gets, so the facts are not only on the keys
+  const line = (h, t) => { const p = h && h.parentNode.querySelector('.prose'); if (p) p.insertAdjacentHTML('beforeend', `<p class="ax-getline">${t}</p>`); };
+  const allH = [...doc.querySelectorAll('main h2')];
+  line(allH.find((h) => /named-tier/i.test(text(h))), 'Priced per room, per night. Meals and the tourist tax are stated in your offer.');
+  line(allH.find((h) => /villas/i.test(text(h))), 'Priced per villa, per night or per week. Staff and a private chef can be arranged.');
+  const ac = doc.querySelector('main .ac');
+  if (ac) insertAfter(doc, ac, sr);
 }
 
 function upgradeAbout(doc) {
@@ -984,7 +996,7 @@ if (PENDING.size) console.log('Legal pages waiting for company data: ' + [...PEN
 }
 /* CSS + JS assets (original stylesheets kept at their original paths) */
 for (const f of CSS_FILES) write(path.join(OUT, f.url), f.css);
-for (const f of ['enhance.css', 'site.js', 'transfers.css', 'transfers.js', 'customise.css', 'customise.js', 'finder.css', 'finder.js']) fs.copyFileSync(path.join(ROOT, 'assets', f), (fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true }), path.join(OUT, 'assets', f)));
+for (const f of ['enhance.css', 'site.js', 'transfers.css', 'transfers.js', 'customise.css', 'customise.js', 'finder.css', 'finder.js', 'stays.css', 'stays.js']) fs.copyFileSync(path.join(ROOT, 'assets', f), (fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true }), path.join(OUT, 'assets', f)));
 /* sitemap + robots */
 write(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${written.map((p) => `<url><loc>${ORIGIN}${p === '/' ? '/' : p}</loc><lastmod>${VERSION}</lastmod>${p === '/gallery' ? GALLERY.slice(0, 200).map((g) => `<image:image><image:loc>${esc(fullUrl(g.src))}</image:loc></image:image>`).join('') : ''}</url>`).join('\n')}\n</urlset>\n`);
 write(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);

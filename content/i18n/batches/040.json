@@ -1,0 +1,353 @@
+{
+ "ids": {},
+ "extra": {
+  "Inland": [
+   "Unutrašnjost",
+   "Hinterland"
+  ],
+  "Coast": [
+   "Obala",
+   "Küste"
+  ],
+  "Turn for the facts": [
+   "Okrenite za pojedinosti",
+   "Umdrehen für die Details"
+  ],
+  "A stone estate in the Dalmatian hinterland": [
+   "Kameno imanje u dalmatinskom zaleđu",
+   "Ein Steingut im dalmatinischen Hinterland"
+  ],
+  "A boutique hotel on the Makarska riviera": [
+   "Boutique hotel na Makarskoj rivijeri",
+   "Ein Boutiquehotel an der Makarska Riviera"
+  ],
+  "Room": [
+   "Soba",
+   "Zimmer"
+  ],
+  "Double room with a garden view": [
+   "Dvokrevetna soba s pogledom na vrt",
+   "Doppelzimmer mit Gartenblick"
+  ],
+  "Suite with a sea view": [
+   "Apartman s pogledom na more",
+   "Suite mit Meerblick"
+  ],
+  "Price basis": [
+   "Osnova cijene",
+   "Preisgrundlage"
+  ],
+  "Per room, per night": [
+   "Po sobi, po noćenju",
+   "Pro Zimmer und Nacht"
+  ],
+  "Meals": [
+   "Obroci",
+   "Mahlzeiten"
+  ],
+  "Breakfast; dinner at the estate on request": [
+   "Doručak; večera na imanju na upit",
+   "Frühstück; Abendessen auf dem Gut auf Anfrage"
+  ],
+  "Breakfast": [
+   "Doručak",
+   "Frühstück"
+  ],
+  "Fees": [
+   "Naknade",
+   "Gebühren"
+  ],
+  "Tourist tax, paid at the property": [
+   "Boravišna pristojba, plaća se u objektu",
+   "Kurtaxe, zahlbar vor Ort"
+  ],
+  "Example": [
+   "Primjer",
+   "Beispiel"
+  ],
+  "Ask for a stay like this": [
+   "Zatražite ovakav smještaj",
+   "Eine solche Unterkunft anfragen"
+  ],
+  "Examples of the two kinds of stay. Each real journey names its own two properties, with these facts in your offer.": [
+   "Primjeri dviju vrsta smještaja. Svako stvarno putovanje navodi svoja dva objekta, s ovim pojedinostima u vašoj ponudi.",
+   "Beispiele für die zwei Arten von Unterkunft. Jede echte Reise nennt ihre eigenen zwei Häuser, mit diesen Angaben in Ihrem Angebot."
+  ],
+  "Priced per room, per night. Meals and the tourist tax are stated in your offer.": [
+   "Cijena po sobi, po noćenju. Obroci i boravišna pristojba navedeni su u vašoj ponudi.",
+   "Preis pro Zimmer und Nacht. Mahlzeiten und Kurtaxe stehen in Ihrem Angebot."
+  ],
+  "Priced per villa, per night or per week. Staff and a private chef can be arranged.": [
+   "Cijena po vili, po noćenju ili tjednu. Osoblje i privatnog kuhara možemo organizirati.",
+   "Preis pro Villa, pro Nacht oder Woche. Personal und ein privater Koch lassen sich arrangieren."
+  ],
+  "Change search": [
+   "Promijenite pretragu",
+   "Suche ändern"
+  ],
+  "Villas and houses only": [
+   "Samo vile i kuće",
+   "Nur Villen und Häuser"
+  ],
+  "With a pool": [
+   "S bazenom",
+   "Mit Pool"
+  ],
+  "Narrow the results": [
+   "Suzite rezultate",
+   "Ergebnisse eingrenzen"
+  ],
+  "The two bases, as two room keys": [
+   "Dvije baze, kao dva ključa sobe",
+   "Die zwei Standorte, als zwei Zimmerschlüssel"
+  ],
+  "Villa with a pool above Primošten": [
+   "Vila s bazenom iznad Primoštena",
+   "Villa mit Pool oberhalb von Primošten"
+  ],
+  "Stone house near Supetar": [
+   "Kamena kuća kod Supetra",
+   "Steinhaus bei Supetar"
+  ],
+  "Villa on the Makarska riviera": [
+   "Vila na Makarskoj rivijeri",
+   "Villa an der Makarska Riviera"
+  ],
+  "Town house in Rovinj": [
+   "Gradska kuća u Rovinju",
+   "Stadthaus in Rovinj"
+  ],
+  "Country estate near Bale": [
+   "Seosko imanje kod Bala",
+   "Landgut bei Bale"
+  ],
+  "Harbour apartments in Hvar": [
+   "Apartmani uz luku u Hvaru",
+   "Hafenapartments in Hvar"
+  ],
+  "Vineyard villa on Pelješac": [
+   "Vila u vinogradu na Pelješcu",
+   "Weinbergvilla auf Pelješac"
+  ],
+  "Stone house in Konavle": [
+   "Kamena kuća u Konavlima",
+   "Steinhaus in Konavle"
+  ],
+  "Villa above Opatija": [
+   "Vila iznad Opatije",
+   "Villa oberhalb von Opatija"
+  ],
+  "Apartments by the sea at Petrčane": [
+   "Apartmani uz more u Petrčanima",
+   "Apartments am Meer in Petrčane"
+  ],
+  "Villa": [
+   "Vila",
+   "Villa"
+  ],
+  "House": [
+   "Kuća",
+   "Haus"
+  ],
+  "Apartment": [
+   "Apartman",
+   "Apartment"
+  ],
+  "Sample": [
+   "Uzorak",
+   "Beispiel"
+  ],
+  "2 units": [
+   "2 jedinice",
+   "2 Einheiten"
+  ],
+  "3 units": [
+   "3 jedinice",
+   "3 Einheiten"
+  ],
+  "4 units": [
+   "4 jedinice",
+   "4 Einheiten"
+  ],
+  "Primošten": [
+   "Primošten",
+   "Primošten"
+  ],
+  "Supetar, Brač": [
+   "Supetar, Brač",
+   "Supetar, Brač"
+  ],
+  "Tučepi": [
+   "Tučepi",
+   "Tučepi"
+  ],
+  "Rovinj": [
+   "Rovinj",
+   "Rovinj"
+  ],
+  "Hvar": [
+   "Hvar",
+   "Hvar"
+  ],
+  "Opatija": [
+   "Opatija",
+   "Opatija"
+  ],
+  "Bale, Istria": [
+   "Bale, Istra",
+   "Bale, Istrien"
+  ],
+  "Orebić, Pelješac": [
+   "Orebić, Pelješac",
+   "Orebić, Pelješac"
+  ],
+  "Čilipi, Konavle": [
+   "Čilipi, Konavle",
+   "Čilipi, Konavle"
+  ],
+  "Petrčane, Zadar riviera": [
+   "Petrčane, zadarska rivijera",
+   "Petrčane, Riviera von Zadar"
+  ],
+  "Villa, the whole property, up to 8 guests": [
+   "Vila, cijeli objekt, do 8 gostiju",
+   "Villa, das ganze Haus, bis zu 8 Gäste"
+  ],
+  "Villa, the whole property, up to 6 guests": [
+   "Vila, cijeli objekt, do 6 gostiju",
+   "Villa, das ganze Haus, bis zu 6 Gäste"
+  ],
+  "House, the whole property, up to 6 guests": [
+   "Kuća, cijeli objekt, do 6 gostiju",
+   "Haus, das ganze Haus, bis zu 6 Gäste"
+  ],
+  "House, the whole property, up to 4 guests": [
+   "Kuća, cijeli objekt, do 4 gosta",
+   "Haus, das ganze Haus, bis zu 4 Gäste"
+  ],
+  "Villa, 2 units, we match one to your party, up to 10 guests": [
+   "Vila, 2 jedinice, odabiremo onu koja odgovara vašoj grupi, do 10 gostiju",
+   "Villa, 2 Einheiten, wir wählen die passende für Ihre Gruppe, bis zu 10 Gäste"
+  ],
+  "Apartment, 3 units, we match one to your party, up to 4 guests": [
+   "Apartman, 3 jedinice, odabiremo onu koja odgovara vašoj grupi, do 4 gosta",
+   "Apartment, 3 Einheiten, wir wählen die passende für Ihre Gruppe, bis zu 4 Gäste"
+  ],
+  "Apartment, 4 units, we match one to your party, up to 4 guests": [
+   "Apartman, 4 jedinice, odabiremo onu koja odgovara vašoj grupi, do 4 gosta",
+   "Apartment, 4 Einheiten, wir wählen die passende für Ihre Gruppe, bis zu 4 Gäste"
+  ],
+  "Self-catering; a private chef on request": [
+   "Bez obroka; privatni kuhar na upit",
+   "Selbstverpflegung; privater Koch auf Anfrage"
+  ],
+  "Self-catering": [
+   "Bez obroka",
+   "Selbstverpflegung"
+  ],
+  "Breakfast on request": [
+   "Doručak na upit",
+   "Frühstück auf Anfrage"
+  ],
+  "Breakfast; a private chef on request": [
+   "Doručak; privatni kuhar na upit",
+   "Frühstück; privater Koch auf Anfrage"
+  ],
+  "Self-catering; wine tasting on request": [
+   "Bez obroka; degustacija vina na upit",
+   "Selbstverpflegung; Weinprobe auf Anfrage"
+  ],
+  "Outdoors": [
+   "Vanjski prostor",
+   "Außenbereich"
+  ],
+  "Private pool, sea view": [
+   "Privatni bazen, pogled na more",
+   "Privater Pool, Meerblick"
+  ],
+  "Shared pool, five minutes to the sea": [
+   "Zajednički bazen, pet minuta do mora",
+   "Gemeinsamer Pool, fünf Minuten zum Meer"
+  ],
+  "Old town, two minutes to the sea": [
+   "Stari grad, dvije minute do mora",
+   "Altstadt, zwei Minuten zum Meer"
+  ],
+  "Private pool, countryside, fifteen minutes to the sea": [
+   "Privatni bazen, selo, petnaest minuta do mora",
+   "Privater Pool, auf dem Land, fünfzehn Minuten zum Meer"
+  ],
+  "Harbour view": [
+   "Pogled na luku",
+   "Hafenblick"
+  ],
+  "Private pool, ten minutes to the sea": [
+   "Privatni bazen, deset minuta do mora",
+   "Privater Pool, zehn Minuten zum Meer"
+  ],
+  "Private pool, view over the Kvarner bay": [
+   "Privatni bazen, pogled na Kvarnerski zaljev",
+   "Privater Pool, Blick über die Kvarner-Bucht"
+  ],
+  "Shared pool, on the beach": [
+   "Zajednički bazen, na plaži",
+   "Gemeinsamer Pool, direkt am Strand"
+  ],
+  "Status": [
+   "Status",
+   "Status"
+  ],
+  "Sample in this preview. On the live site: availability from our partner, held once Adrion confirms.": [
+   "Uzorak u ovom pregledu. Na stvarnom webu: dostupnost kod našeg partnera, rezervirano kad Adrion potvrdi.",
+   "Beispiel in dieser Vorschau. Auf der echten Website: Verfügbarkeit bei unserem Partner, reserviert, sobald Adrion bestätigt."
+  ],
+  "Ask Adrion to hold this stay": [
+   "Zamolite Adrion da rezervira ovaj smještaj",
+   "Adrion bitten, diese Unterkunft zu reservieren"
+  ],
+  "Back to the list": [
+   "Natrag na popis",
+   "Zurück zur Liste"
+  ],
+  "Nothing fits yet. Turn off a filter above, or tell us what you have in mind and we will look ourselves.": [
+   "Još ništa ne odgovara. Isključite filter iznad ili nam recite što tražite pa ćemo potražiti sami.",
+   "Noch passt nichts. Schalten Sie oben einen Filter aus oder sagen Sie uns, was Sie suchen, dann schauen wir selbst."
+  ],
+  "a night": [
+   "po noćenju",
+   "pro Nacht"
+  ],
+  "for {n} nights": [
+   "za {n} noćenja",
+   "für {n} Nächte"
+  ],
+  "{n} stays fit your search.": [
+   "Smještaji koji odgovaraju pretrazi: {n}.",
+   "{n} Unterkünfte passen zu Ihrer Suche."
+  ],
+  "1 stay fits your search.": [
+   "Jedan smještaj odgovara pretrazi.",
+   "1 Unterkunft passt zu Ihrer Suche."
+  ],
+  "These are samples in this preview. The live site shows our partner's availability.": [
+   "Ovo su uzorci u pregledu. Stvarni web prikazuje dostupnost kod našeg partnera.",
+   "Dies sind Beispiele in der Vorschau. Die echte Website zeigt die Verfügbarkeit unseres Partners."
+  ],
+  "guest": [
+   "gost",
+   "Gast"
+  ],
+  "{p} a night for the property, {t} for {n} nights": [
+   "{p} po noćenju za cijeli objekt, {t} za {n} noćenja",
+   "{p} pro Nacht für das Haus, {t} für {n} Nächte"
+  ],
+  "nights": [
+   "noćenja",
+   "Nächte"
+  ],
+  "guests, for 2 to 4": [
+   "gosta",
+   "Gäste"
+  ]
+ }
+}
