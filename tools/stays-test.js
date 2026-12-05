@@ -64,11 +64,63 @@ const shown = (pg) => pg.evaluate(() => [...document.querySelectorAll('.sr-card'
     ok(`[${vp}] panel lists amenities`, /Pool/.test(P.has), P.has);
     ok(`[${vp}] hold link carries the stay`, /source=stay/.test(P.href) && /Makarska/.test(P.href));
     ok(`[${vp}] hold button text is dark on gold`, P.color === 'rgb(20, 20, 20)', P.color);
-    ok(`[${vp}] pin lit, panel placed`, P.pin && P.parent === (vp === 'd' ? 'sr-side' : 'sr-slot'), P.parent);
-    await pg.screenshot({ path: `${OUT}/c20c-results-${vp}.png` });
-    if (vp === 'm') { const el = await pg.$('#sr-panel'); await el.screenshot({ path: `${OUT}/c20c-panel-m.png` }); }
+    ok(`[${vp}] pin lit`, P.pin);
+    // Change 20d: gallery + layout of the open stay
+    const G = async () => pg.evaluate(() => { const f = document.querySelector('#sr-panel .sr-facts:not([hidden])'); return { i: f.querySelector('[data-i]').textContent, n: f.querySelectorAll('.sg__slide').length }; });
+    const g0 = await G(); ok(`[${vp}] gallery shows photo 1 of 6`, g0.i === '1' && g0.n === 6, JSON.stringify(g0));
+    if (vp === 'd') {
+      const D = await pg.evaluate(() => ({ map: getComputedStyle(document.querySelector('.sr-mapwrap')).display, inSide: document.getElementById('sr-panel').parentElement.classList.contains('sr-side'), top: Math.round(document.getElementById('sr-panel').getBoundingClientRect().top) }));
+      ok('[d] open stay replaces the map in the right column, in view where the map was', D.map === 'none' && D.inSide && D.top < 500, JSON.stringify(D));
+      await pg.click('#sr-panel .sr-facts:not([hidden]) .sg__next'); await pg.waitForTimeout(700);
+      ok('[d] next arrow moves to photo 2', (await G()).i === '2');
+      await pg.click('#sr-panel .sr-facts:not([hidden]) .sg__thumb[data-to="3"]'); await pg.waitForTimeout(700);
+      ok('[d] thumbnail jumps to photo 4', (await G()).i === '4');
+      await pg.focus('#sr-panel .sr-facts:not([hidden]) .sg__track'); await pg.keyboard.press('ArrowRight'); await pg.waitForTimeout(700);
+      ok('[d] arrow key moves to photo 5', (await G()).i === '5');
+    } else {
+      const M = await pg.evaluate(() => { const pn = document.getElementById('sr-panel'); const r = pn.getBoundingClientRect(); const a = pn.querySelector('.sr-p__actions').getBoundingClientRect(); return { pos: getComputedStyle(pn).position, cover: r.top === 0 && Math.round(r.height) >= innerHeight - 1, holdBottom: Math.round(innerHeight - a.bottom), lock: document.documentElement.classList.contains('sr-sheet-open'), sw: getComputedStyle(document.querySelector('.sr-switch')).display }; });
+      ok('[m] stay opens as a full-screen sheet with the hold button fixed at the bottom', M.pos === 'fixed' && M.cover && M.holdBottom <= 1 && M.lock && M.sw === 'none', JSON.stringify(M));
+      await pg.evaluate(() => { const t = document.querySelector('#sr-panel .sr-facts:not([hidden]) .sg__track'); t.scrollTo({ left: t.clientWidth, behavior: 'auto' }); }); await pg.waitForTimeout(400);
+      ok('[m] swiping the gallery moves to photo 2', (await G()).i === '2');
+      await pg.goBack(); await pg.waitForTimeout(500);
+      const B = await pg.evaluate(() => ({ hidden: document.getElementById('sr-panel').hidden, results: document.querySelector('main').classList.contains('is-results') }));
+      ok('[m] phone Back closes the sheet and stays in the results', B.hidden && B.results, JSON.stringify(B));
+      await pg.click('.sr-card[data-id="s3"] .sr-card__btn'); await pg.waitForTimeout(400);
+    }
+    await pg.screenshot({ path: `${OUT}/c20d-results-${vp}.png` });
+    
     await pg.keyboard.press('Escape'); await pg.waitForTimeout(150);
     ok(`[${vp}] Escape closes the panel`, await pg.$eval('#sr-panel', (x) => x.hidden));
+    if (vp === 'd') {
+      await pg.click('.sr-card[data-id="s1"] .sr-card__btn'); await pg.waitForTimeout(300);
+      await pg.click('#sr-panel [data-back]'); await pg.waitForTimeout(300);
+      ok('[d] "Back to the map" brings the map back', (await pg.evaluate(() => getComputedStyle(document.querySelector('.sr-mapwrap')).display)) !== 'none' && (await pg.$eval('#sr-panel', (x) => x.hidden)));
+      await pg.evaluate(() => document.querySelector('[data-pin="s7"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))); await pg.waitForTimeout(300);
+      ok('[d] clicking a pin opens that stay', (await pg.evaluate(() => document.querySelector('#sr-panel .sr-facts:not([hidden])').dataset.for)) === 's7');
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(200);
+    } else {
+      const sw0 = await pg.evaluate(() => { const b = document.querySelector('.sr-switch'); const r = b.getBoundingClientRect(); return { pos: getComputedStyle(b).position, vis: r.bottom <= innerHeight && r.top > innerHeight - 120, label: b.textContent.trim() }; });
+      ok('[m] floating Map switch visible at the bottom', sw0.pos === 'fixed' && sw0.vis && /Map/.test(sw0.label), JSON.stringify(sw0));
+      const ckT = await pg.evaluate(async () => { const c = document.querySelector('aside.cookie'); c.hidden = false; await new Promise((r) => setTimeout(r, 120)); const s = document.querySelector('.sr-switch').getBoundingClientRect(), k = c.getBoundingClientRect(); const res = s.bottom <= k.top + 1; c.hidden = true; await new Promise((r) => setTimeout(r, 120)); return res; });
+      ok('[m] switch sits above the cookie banner while it is open', ckT);
+      await pg.evaluate(() => window.scrollTo(0, 2000)); await pg.waitForTimeout(200);
+      ok('[m] switch still visible after scrolling the list', await pg.evaluate(() => { const r = document.querySelector('.sr-switch').getBoundingClientRect(); return r.bottom <= innerHeight && r.top > 0; }));
+      await pg.click('.sr-switch'); await pg.waitForTimeout(400);
+      const MV = await pg.evaluate(() => ({ list: getComputedStyle(document.querySelector('.sr-list')).display, map: getComputedStyle(document.querySelector('.sr-mapwrap')).display, strip: [...document.querySelectorAll('.sr-sc')].filter((x) => !x.hidden).length, mapH: Math.round(document.querySelector('.sr-map').getBoundingClientRect().height), label: document.querySelector('.sr-switch').textContent.trim() }));
+      ok('[m] map view: list hidden, map large, strip with the 7 stays, switch says List', MV.list === 'none' && MV.map !== 'none' && MV.strip === 7 && MV.mapH > 300 && /List/.test(MV.label), JSON.stringify(MV));
+      await pg.screenshot({ path: `${OUT}/c20d-mapview-m.png` });
+      await pg.evaluate(() => { const s = document.querySelector('.sr-strip'); const c = document.querySelector('[data-sc="s3"]'); s.scrollTo({ left: c.offsetLeft - (s.clientWidth - c.offsetWidth) / 2, behavior: 'auto' }); }); await pg.waitForTimeout(500);
+      ok('[m] swiping the strip lights that stay on the map', await pg.evaluate(() => document.querySelector('[data-pin="s3"]').classList.contains('is-on')));
+      await pg.evaluate(() => document.querySelector('[data-pin="s8"]').dispatchEvent(new MouseEvent('click', { bubbles: true }))); await pg.waitForTimeout(800);
+      const PS = await pg.evaluate(() => { const s = document.querySelector('.sr-strip').getBoundingClientRect(); const c = document.querySelector('[data-sc="s8"]').getBoundingClientRect(); return { centred: Math.abs((c.left + c.width / 2) - (s.left + s.width / 2)) < 30, on: document.querySelector('[data-sc="s8"]').classList.contains('is-on') }; });
+      ok('[m] tapping a pin brings its card into the strip', PS.centred && PS.on, JSON.stringify(PS));
+      await pg.click('[data-sc="s8"]'); await pg.waitForTimeout(400);
+      ok('[m] tapping a strip card opens the stay sheet', (await pg.evaluate(() => document.querySelector('#sr-panel .sr-facts:not([hidden])').dataset.for)) === 's8');
+      await pg.screenshot({ path: `${OUT}/c20d-sheet-m.png` });
+      await pg.click('#sr-panel [data-close]'); await pg.waitForTimeout(500);
+      ok('[m] close button closes the sheet, back on the map view', (await pg.$eval('#sr-panel', (x) => x.hidden)) && (await pg.evaluate(() => document.querySelector('.sr-grid').classList.contains('is-map'))));
+      await pg.click('.sr-switch'); await pg.waitForTimeout(300);
+    }
     // browser Back returns to the page, Forward to results
     await pg.goBack(); await pg.waitForTimeout(500);
     ok(`[${vp}] browser Back returns to the page`, !(await pg.evaluate(() => document.querySelector('main').classList.contains('is-results'))) && (await pg.$eval('#stay-results', (x) => x.hidden)));

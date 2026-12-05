@@ -1,0 +1,281 @@
+{
+ "ids": {},
+ "extra": {
+  "Back to the map": [
+   "Natrag na kartu",
+   "Zurück zur Karte"
+  ],
+  "Map": [
+   "Karta",
+   "Karte"
+  ],
+  "List": [
+   "Popis",
+   "Liste"
+  ],
+  "Stays on the map": [
+   "Smještaji na karti",
+   "Unterkünfte auf der Karte"
+  ],
+  "Stay details": [
+   "Pojedinosti smještaja",
+   "Details zur Unterkunft"
+  ],
+  "Close": [
+   "Zatvori",
+   "Schließen"
+  ],
+  "Previous photo": [
+   "Prethodna fotografija",
+   "Vorheriges Foto"
+  ],
+  "Next photo": [
+   "Sljedeća fotografija",
+   "Nächstes Foto"
+  ],
+  "Photo 1": [
+   "Fotografija 1",
+   "Foto 1"
+  ],
+  "Photo 2": [
+   "Fotografija 2",
+   "Foto 2"
+  ],
+  "Photo 3": [
+   "Fotografija 3",
+   "Foto 3"
+  ],
+  "Photo 4": [
+   "Fotografija 4",
+   "Foto 4"
+  ],
+  "Photo 5": [
+   "Fotografija 5",
+   "Foto 5"
+  ],
+  "Photo 6": [
+   "Fotografija 6",
+   "Foto 6"
+  ],
+  "Photos: Villa with a pool above Primošten": [
+   "Fotografije: Vila s bazenom iznad Primoštena",
+   "Fotos: Villa mit Pool oberhalb von Primošten"
+  ],
+  "Villa with a pool above Primošten, photo 1": [
+   "Vila s bazenom iznad Primoštena, fotografija 1",
+   "Villa mit Pool oberhalb von Primošten, Foto 1"
+  ],
+  "Villa with a pool above Primošten, photo 2": [
+   "Vila s bazenom iznad Primoštena, fotografija 2",
+   "Villa mit Pool oberhalb von Primošten, Foto 2"
+  ],
+  "Villa with a pool above Primošten, photo 3": [
+   "Vila s bazenom iznad Primoštena, fotografija 3",
+   "Villa mit Pool oberhalb von Primošten, Foto 3"
+  ],
+  "Villa with a pool above Primošten, photo 4": [
+   "Vila s bazenom iznad Primoštena, fotografija 4",
+   "Villa mit Pool oberhalb von Primošten, Foto 4"
+  ],
+  "Villa with a pool above Primošten, photo 5": [
+   "Vila s bazenom iznad Primoštena, fotografija 5",
+   "Villa mit Pool oberhalb von Primošten, Foto 5"
+  ],
+  "Photos: Stone house near Supetar": [
+   "Fotografije: Kamena kuća kod Supetra",
+   "Fotos: Steinhaus bei Supetar"
+  ],
+  "Stone house near Supetar, photo 1": [
+   "Kamena kuća kod Supetra, fotografija 1",
+   "Steinhaus bei Supetar, Foto 1"
+  ],
+  "Stone house near Supetar, photo 2": [
+   "Kamena kuća kod Supetra, fotografija 2",
+   "Steinhaus bei Supetar, Foto 2"
+  ],
+  "Stone house near Supetar, photo 3": [
+   "Kamena kuća kod Supetra, fotografija 3",
+   "Steinhaus bei Supetar, Foto 3"
+  ],
+  "Stone house near Supetar, photo 4": [
+   "Kamena kuća kod Supetra, fotografija 4",
+   "Steinhaus bei Supetar, Foto 4"
+  ],
+  "Photos: Villa on the Makarska riviera": [
+   "Fotografije: Vila na Makarskoj rivijeri",
+   "Fotos: Villa an der Makarska Riviera"
+  ],
+  "Villa on the Makarska riviera, photo 1": [
+   "Vila na Makarskoj rivijeri, fotografija 1",
+   "Villa an der Makarska Riviera, Foto 1"
+  ],
+  "Villa on the Makarska riviera, photo 2": [
+   "Vila na Makarskoj rivijeri, fotografija 2",
+   "Villa an der Makarska Riviera, Foto 2"
+  ],
+  "Villa on the Makarska riviera, photo 3": [
+   "Vila na Makarskoj rivijeri, fotografija 3",
+   "Villa an der Makarska Riviera, Foto 3"
+  ],
+  "Villa on the Makarska riviera, photo 4": [
+   "Vila na Makarskoj rivijeri, fotografija 4",
+   "Villa an der Makarska Riviera, Foto 4"
+  ],
+  "Villa on the Makarska riviera, photo 5": [
+   "Vila na Makarskoj rivijeri, fotografija 5",
+   "Villa an der Makarska Riviera, Foto 5"
+  ],
+  "Villa on the Makarska riviera, photo 6": [
+   "Vila na Makarskoj rivijeri, fotografija 6",
+   "Villa an der Makarska Riviera, Foto 6"
+  ],
+  "Photos: Town house in Rovinj": [
+   "Fotografije: Gradska kuća u Rovinju",
+   "Fotos: Stadthaus in Rovinj"
+  ],
+  "Town house in Rovinj, photo 1": [
+   "Gradska kuća u Rovinju, fotografija 1",
+   "Stadthaus in Rovinj, Foto 1"
+  ],
+  "Town house in Rovinj, photo 2": [
+   "Gradska kuća u Rovinju, fotografija 2",
+   "Stadthaus in Rovinj, Foto 2"
+  ],
+  "Town house in Rovinj, photo 3": [
+   "Gradska kuća u Rovinju, fotografija 3",
+   "Stadthaus in Rovinj, Foto 3"
+  ],
+  "Town house in Rovinj, photo 4": [
+   "Gradska kuća u Rovinju, fotografija 4",
+   "Stadthaus in Rovinj, Foto 4"
+  ],
+  "Photos: Country estate near Bale": [
+   "Fotografije: Seosko imanje kod Bala",
+   "Fotos: Landgut bei Bale"
+  ],
+  "Country estate near Bale, photo 1": [
+   "Seosko imanje kod Bala, fotografija 1",
+   "Landgut bei Bale, Foto 1"
+  ],
+  "Country estate near Bale, photo 2": [
+   "Seosko imanje kod Bala, fotografija 2",
+   "Landgut bei Bale, Foto 2"
+  ],
+  "Country estate near Bale, photo 3": [
+   "Seosko imanje kod Bala, fotografija 3",
+   "Landgut bei Bale, Foto 3"
+  ],
+  "Country estate near Bale, photo 4": [
+   "Seosko imanje kod Bala, fotografija 4",
+   "Landgut bei Bale, Foto 4"
+  ],
+  "Country estate near Bale, photo 5": [
+   "Seosko imanje kod Bala, fotografija 5",
+   "Landgut bei Bale, Foto 5"
+  ],
+  "Photos: Harbour apartments in Hvar": [
+   "Fotografije: Apartmani uz luku u Hvaru",
+   "Fotos: Hafenapartments in Hvar"
+  ],
+  "Harbour apartments in Hvar, photo 1": [
+   "Apartmani uz luku u Hvaru, fotografija 1",
+   "Hafenapartments in Hvar, Foto 1"
+  ],
+  "Harbour apartments in Hvar, photo 2": [
+   "Apartmani uz luku u Hvaru, fotografija 2",
+   "Hafenapartments in Hvar, Foto 2"
+  ],
+  "Harbour apartments in Hvar, photo 3": [
+   "Apartmani uz luku u Hvaru, fotografija 3",
+   "Hafenapartments in Hvar, Foto 3"
+  ],
+  "Harbour apartments in Hvar, photo 4": [
+   "Apartmani uz luku u Hvaru, fotografija 4",
+   "Hafenapartments in Hvar, Foto 4"
+  ],
+  "Photos: Vineyard villa on Pelješac": [
+   "Fotografije: Vila u vinogradu na Pelješcu",
+   "Fotos: Weinbergvilla auf Pelješac"
+  ],
+  "Vineyard villa on Pelješac, photo 1": [
+   "Vila u vinogradu na Pelješcu, fotografija 1",
+   "Weinbergvilla auf Pelješac, Foto 1"
+  ],
+  "Vineyard villa on Pelješac, photo 2": [
+   "Vila u vinogradu na Pelješcu, fotografija 2",
+   "Weinbergvilla auf Pelješac, Foto 2"
+  ],
+  "Vineyard villa on Pelješac, photo 3": [
+   "Vila u vinogradu na Pelješcu, fotografija 3",
+   "Weinbergvilla auf Pelješac, Foto 3"
+  ],
+  "Vineyard villa on Pelješac, photo 4": [
+   "Vila u vinogradu na Pelješcu, fotografija 4",
+   "Weinbergvilla auf Pelješac, Foto 4"
+  ],
+  "Vineyard villa on Pelješac, photo 5": [
+   "Vila u vinogradu na Pelješcu, fotografija 5",
+   "Weinbergvilla auf Pelješac, Foto 5"
+  ],
+  "Photos: Stone house in Konavle": [
+   "Fotografije: Kamena kuća u Konavlima",
+   "Fotos: Steinhaus in Konavle"
+  ],
+  "Stone house in Konavle, photo 1": [
+   "Kamena kuća u Konavlima, fotografija 1",
+   "Steinhaus in Konavle, Foto 1"
+  ],
+  "Stone house in Konavle, photo 2": [
+   "Kamena kuća u Konavlima, fotografija 2",
+   "Steinhaus in Konavle, Foto 2"
+  ],
+  "Stone house in Konavle, photo 3": [
+   "Kamena kuća u Konavlima, fotografija 3",
+   "Steinhaus in Konavle, Foto 3"
+  ],
+  "Stone house in Konavle, photo 4": [
+   "Kamena kuća u Konavlima, fotografija 4",
+   "Steinhaus in Konavle, Foto 4"
+  ],
+  "Photos: Villa above Opatija": [
+   "Fotografije: Vila iznad Opatije",
+   "Fotos: Villa oberhalb von Opatija"
+  ],
+  "Villa above Opatija, photo 1": [
+   "Vila iznad Opatije, fotografija 1",
+   "Villa oberhalb von Opatija, Foto 1"
+  ],
+  "Villa above Opatija, photo 2": [
+   "Vila iznad Opatije, fotografija 2",
+   "Villa oberhalb von Opatija, Foto 2"
+  ],
+  "Villa above Opatija, photo 3": [
+   "Vila iznad Opatije, fotografija 3",
+   "Villa oberhalb von Opatija, Foto 3"
+  ],
+  "Villa above Opatija, photo 4": [
+   "Vila iznad Opatije, fotografija 4",
+   "Villa oberhalb von Opatija, Foto 4"
+  ],
+  "Photos: Apartments by the sea at Petrčane": [
+   "Fotografije: Apartmani uz more u Petrčanima",
+   "Fotos: Apartments am Meer in Petrčane"
+  ],
+  "Apartments by the sea at Petrčane, photo 1": [
+   "Apartmani uz more u Petrčanima, fotografija 1",
+   "Apartments am Meer in Petrčane, Foto 1"
+  ],
+  "Apartments by the sea at Petrčane, photo 2": [
+   "Apartmani uz more u Petrčanima, fotografija 2",
+   "Apartments am Meer in Petrčane, Foto 2"
+  ],
+  "Apartments by the sea at Petrčane, photo 3": [
+   "Apartmani uz more u Petrčanima, fotografija 3",
+   "Apartments am Meer in Petrčane, Foto 3"
+  ],
+  "Apartments by the sea at Petrčane, photo 4": [
+   "Apartmani uz more u Petrčanima, fotografija 4",
+   "Apartments am Meer in Petrčane, Foto 4"
+  ]
+ }
+}
