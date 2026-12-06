@@ -998,7 +998,7 @@ if (PENDING.size) console.log('Legal pages waiting for company data: ' + [...PEN
 }
 /* CSS + JS assets (original stylesheets kept at their original paths) */
 for (const f of CSS_FILES) write(path.join(OUT, f.url), f.css);
-for (const f of ['enhance.css', 'site.js', 'transfers.css', 'transfers.js', 'customise.css', 'customise.js', 'finder.css', 'finder.js', 'stays.css', 'stays.js']) fs.copyFileSync(path.join(ROOT, 'assets', f), (fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true }), path.join(OUT, 'assets', f)));
+for (const f of ['enhance.css', 'site.js', 'transfers.css', 'transfers.js', 'customise.css', 'customise.js', 'finder.css', 'finder.js', 'stays.css', 'stays.js', 'vendor/supercluster.js']) fs.copyFileSync(path.join(ROOT, 'assets', f), (fs.mkdirSync(path.dirname(path.join(OUT, 'assets', f)), { recursive: true }), path.join(OUT, 'assets', f)));
 /* sitemap + robots */
 write(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${written.map((p) => `<url><loc>${ORIGIN}${p === '/' ? '/' : p}</loc><lastmod>${VERSION}</lastmod>${p === '/gallery' ? GALLERY.slice(0, 200).map((g) => `<image:image><image:loc>${esc(fullUrl(g.src))}</image:loc></image:image>`).join('') : ''}</url>`).join('\n')}\n</urlset>\n`);
 write(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);

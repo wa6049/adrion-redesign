@@ -16,7 +16,7 @@ const norm = (s) => s.replace(/\s+/g, ' ').trim();
 function inlineOnly(el) {
   for (const c of el.childNodes) {
     if (c.nodeType === 1) {
-      if (!INLINE.has(c.tagName) || SKIP.has(c.tagName)) return false;
+      if (!INLINE.has(c.tagName) || SKIP.has(c.tagName) || c.getAttribute('translate') === 'no') return false;
       if (!inlineOnly(c)) return false;
     }
   }
@@ -59,7 +59,7 @@ function detokenize(str, tags) {
 /* visit text blocks: fn(kind, payload) */
 function units(root, fn) {
   const visit = (el) => {
-    if (SKIP.has(el.tagName)) return;
+    if (SKIP.has(el.tagName) || el.getAttribute('translate') === 'no') return; // proper names (stays, places) stay as they are
     if (el.childNodes.length && inlineOnly(el) && hasWords(el.textContent)) { fn('block', el); return; }
     for (const c of [...el.childNodes]) {
       if (c.nodeType === 1) visit(c);
@@ -67,7 +67,7 @@ function units(root, fn) {
     }
   };
   visit(root);
-  root.querySelectorAll('*').forEach((e) => ATTRS.forEach((a) => { const v = e.getAttribute(a); if (v && hasWords(v)) fn('attr', [e, a]); }));
+  root.querySelectorAll('*').forEach((e) => !(e.closest && e.closest('[translate="no"]')) && ATTRS.forEach((a) => { const v = e.getAttribute(a); if (v && hasWords(v)) fn('attr', [e, a]); }));
 }
 
 function extract(html) {
